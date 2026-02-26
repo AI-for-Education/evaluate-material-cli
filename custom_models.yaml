@@ -1,0 +1,38 @@
+Google:
+  Api_Interface: GoogleGenAI
+  Max_Token_Arg_Name: max_output_tokens
+  Api_Key_Env_Var: GEMINI_API_KEY
+  models:
+    gemini-3-flash:
+      Api_Model_Name: gemini-3-flash-preview
+      Vision: True
+      Document: True
+      Token_Window: 1048576
+      Token_Limit_Completion: 65536
+
+Anthropic:
+  Api_Interface: Anthropic
+  Max_Token_Arg_Name: max_tokens
+  Flexible_SysMsg: False
+  Token_Window: 200000
+  Tool_Use: True
+  Vision: True
+  Document: True
+  models:
+    claude-sonnet-4-6:
+      Token_Limit_Completion: 64000
+
+OpenAI:
+  Api_Interface: OpenAI
+  Token_Window: 400000
+  Token_Limit_Completion: 128000
+  Tool_Use: True
+  Vision: True
+  Document: True
+  Client_Args:
+    timeout: 7200
+  models:
+    gpt-5-mini-2025-08-07-medium:
+      Api_Model_Name: gpt-5-mini-2025-08-07
+      Call_Args:
+        reasoning_effort: medium

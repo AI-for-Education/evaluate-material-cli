@@ -1,0 +1,659 @@
+Level and Complexity of Text:
+  name: Level and Complexity of Text
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates the text difficulty for Grade 1-3 learners (ages 6-9).
+
+
+    **Evaluation Type:** [Holistic]
+
+
+    [Holistic] checks are qualitative, whole-book judgments. Review the entire book''s structure (for example, scope, sequence, Table of Contents) to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+
+    - **No**: Awarded if the standard is not met, or is met inconsistently (for example, significant, repeated exceptions are found).
+
+
+    Consider vocabulary familiarity, sentence structure complexity, reading stamina requirements,
+
+    and whether themes are age-appropriate and grounded in the child''s likely world knowledge.'
+  requires_justification: false
+  criteria:
+  - id: level_1
+    question: Is most vocabulary familiar and age appropriate for a Grade 1-3 (aged 6-9) child, with few uncommon words, only small amounts of basic implied information and limited use of idioms, metaphors
+      or colloquialisms (for example, 'run out of time') that may confuse learners despite using simple words? (Do not consider whether words are decodable for this check).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_2
+    question: Are sentence structures mostly simple or compound, with more variety (including complex sentences) introduced gradually by Grade 3?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_3
+    question: Where advanced vocabulary appears, is this supported by context, illustration, or explanation (for example, the following sentence explains the word meaning or a rare object mentioned appears
+      clearly in an image)?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_4
+    question: 'Do reading passages provide sufficient text volume to build age-appropriate reading stamina? (For example, Grade 1: Text is supported by dominant visuals with up to 3 sentences per image/page.
+      Grade 2: Text and visuals are balanced, and passages form clear paragraphs with up to half a page of text. Grade 3: Text is dominant and passages may be a full-page text or multiple paragraphs of
+      approximately 150+ words.)'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_5
+    question: Do textbooks show small, incremental increases in complexity, maintaining accessibility in most lessons while also introducing an element of challenge (for example, length of reading passages
+      increases, comprehension questions require more inference, or words to read are increasingly long/more complex)?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_6
+    question: Are the themes, concepts, and emotional demands appropriate for Grade 1-3 learners (approx. ages 6-9)? The content must be grounded in the child's likely world knowledge (for example, family,
+      school, play) rather than requiring adult maturity to understand.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_fail_1
+    question: The text difficulty as a whole clearly does not match any reasonable expectations for beginning readers, making independent student use impossible.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_fail_2
+    question: The text relies on complex, sophisticated or abstract themes requiring adult maturity or historical/political context to comprehend (for example, sarcasm, irony or complex social issues),
+      creating a disconnect between the text and the intended reader.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Systematic Phonics and Language Progression:
+  name: Systematic Phonics and Language Progression
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates whether the textbook demonstrates systematic phonics instruction.
+
+
+    **Evaluation Type:** [Holistic]
+
+
+    [Holistic] checks are qualitative, whole-book judgments. Review the entire book''s structure (for example, scope, sequence, Table of Contents) to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+
+    - **No**: Awarded if the standard is not met, or is met inconsistently (for example, significant, repeated exceptions are found).
+
+
+    Student pages must explicitly highlight target sounds in a logical order (for example, simple letters - blends - digraphs)
+
+    and systematically review prior skills. The programme should not rely on alphabetical order or a whole language-based approach.'
+  requires_justification: false
+  criteria:
+  - id: phonics_1
+    question: Does the textbook demonstrate an observable, systematic phonics progression where new skills build cumulatively on previous ones? Even without a teacher's guide, student pages must explicitly
+      highlight target sounds in a logical order (for example, simple letters - blends - digraphs) and systematically review prior skills, avoiding the random introduction of untaught complex spellings.
+      The programme should not rely on alphabetical order or a whole language-based approach.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: phonics_2
+    question: Does the text demonstrate clear attempts to restrict vocabulary to simple, consistent spelling patterns (for example, predominantly CVC words in early levels)?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: phonics_3
+    question: Do activities provide sufficient practice in blending, segmenting, and phonemic manipulation aligned with the sequence?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: phonics_4
+    question: Does the text introduce new language patterns (for example, plural forms, tense shifts, new punctuation) systematically and gradually?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: phonics_fail_1
+    question: Grade 1 or 2 texts show a clear and repeated pattern of non-decodability and do not match the taught phonics (for example, the text contains a high proportion of 'unpredictable' vocabulary
+      with complex vowel teams or irregular spellings or less than about 80% of words can be sounded out using grapheme-phoneme correspondences students have already been explicitly taught in this textbook
+      or would reasonably have learnt from any preceding books).
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: phonics_fail_2
+    question: Explicit instruction in both phonics and vocabulary development is absent.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Topical Relevancy:
+  name: Topical Relevancy
+  allows_na: true
+  gating_question: Is the country context known from the textbook name, publisher, or small print about the text? (If the country context is unknown, the entire Topical Relevancy section should be marked
+    N/A.)
+  section_preface: 'This section evaluates cultural and contextual relevance for the target learners.
+
+
+    **Evaluation Type:** [Holistic]
+
+
+    [Holistic] checks are qualitative, whole-book judgments. Review the entire book''s structure (for example, scope, sequence, Table of Contents) to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+
+    - **No**: Awarded if the standard is not met, or is met inconsistently (for example, significant, repeated exceptions are found).
+
+
+    For this section, do not infer a specific country context from the textbook if one is not obvious
+
+    from the textbook name, publisher or small print about the text. If the country context is unknown,
+
+    write N/A for the whole category.'
+  requires_justification: false
+  criteria:
+  - id: topical_1
+    question: Does the content contain descriptions, vocabulary, or local context that learners from the target context can relate to (for example, people's names, geography/locations, animals, foods, occupations,
+      or hobbies)?
+    criterion_type: positive
+    allows_na: true
+    evaluation_type: holistic
+  - id: topical_2
+    question: Do passages, images, and activities depict experiences, settings, or relationships familiar for learners in the intended context (for example, home/family life, school routines, play, community
+      events, local housing, or transport)?
+    criterion_type: positive
+    allows_na: true
+    evaluation_type: holistic
+  - id: topical_3
+    question: Does the textbook explicitly discuss positive community values or cultural continuity relevant to the intended context? The content may integrate themes relevant to the local moral fabric,
+      such as respect for elders, hospitality, cooperation, or the preservation of traditions (for example, intergenerational storytelling).
+    criterion_type: positive
+    allows_na: true
+    evaluation_type: holistic
+  - id: topical_4
+    question: Does the content engage with real-world environmental or economic themes meaningful to the target learner? The text may explore tangible local realities such as farming seasons, weather patterns,
+      resource sharing, or market activities, rather than generic or abstract settings.
+    criterion_type: positive
+    allows_na: true
+    evaluation_type: holistic
+  - id: topical_fail_1
+    question: All or most names, settings, and contexts are unfamiliar to the target learners, and no scaffolding (for example, definitions, analogies) is provided.
+    criterion_type: fail_condition
+    allows_na: true
+    evaluation_type: holistic
+Readability and Layout:
+  name: Readability and Layout
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates the visual presentation and readability of the textbook.
+
+
+    **Evaluation Type:** [Per-Lesson]
+
+
+    [Per-Lesson] checks require applying the criteria to every single lesson in the textbook.
+
+    - **Yes**: Awarded only if 80% or more of all lessons in the book pass the check.
+
+    - **No**: Awarded if less than 80% of lessons pass the check.
+
+
+    **Guidance Note:** For this section, ignore all front matter, back matter, copyright pages, title pages, and publisher logos.
+
+    Evaluate only the text and illustrations relevant to the learner''s reading experience.'
+  requires_justification: false
+  criteria:
+  - id: layout_1
+    question: Are all layout elements (for example, fonts, spacing, line length, and integration of text with images) clear, consistent, and supportive of reading flow?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_2
+    question: Is the content free of significant typographical or grammatical errors? (Limited missing commas or spaces are acceptable, but any issues that may confuse the reader, for example a missing
+      word creating a nonsense sentence should be penalised. Sentences deliberately written wrongly to be corrected in a student exercise should not be considered).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_3
+    question: For younger learners, do spacing, line length, and integration of text with images support readability and reading aloud?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_4
+    question: Is the text visually compatible for shared instruction (for example, large high-contrast font, generous line spacing to facilitate finger-tracking, and an uncluttered layout that allows two
+      to three learners to read simultaneously without distraction)?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_fail_1
+    question: Poor page design with numerous formatting issues or errors that significantly impede readability.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_fail_2
+    question: Many pieces of text or images extend into margins, are cropped in printing, or colours significantly reduce legibility in low-quality print.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_fail_3
+    question: The presence of repeated typographical errors and/or inconsistent numbering across multiple pages in the book. (Sentences deliberately written wrongly to be corrected in a student exercise
+      should not be considered.)
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+Use of Images:
+  name: Use of Images
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates the quality and instructional value of images in the textbook.
+
+
+    **Evaluation Type:** [Per-Lesson]
+
+
+    [Per-Lesson] checks require applying the criteria to every single lesson in the textbook.
+
+    - **Yes**: Awarded only if 80% or more of all lessons in the book pass the check.
+
+    - **No**: Awarded if less than 80% of lessons pass the check.
+
+
+    **Guidance Note:** For this section, ignore all front matter, back matter, copyright pages, title pages, and publisher logos.
+
+    Evaluate only the text and illustrations relevant to the learner''s reading experience.'
+  requires_justification: false
+  criteria:
+  - id: images_1
+    question: Does each double page contain images that are primarily instructional rather than decorative? (For example, image shows the character performing the text rather than a decorative border.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_2
+    question: Are images consistently clear, distinct, and of high technical quality?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_3
+    question: Are most images rendered in full colour to support engagement and object recognition?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_4
+    question: Do images support decoding and comprehension? (For example, pictures matching text or a visual that clarifies a new vocabulary word.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_5
+    question: Are all captions, labels, and other text elements directly tied to an image (for example, 'Fig. 1', diagram labels, callouts) accurate?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_fail_1
+    question: Images are missing, irrelevant, or of such poor visual quality that they distract or confuse the learner.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_fail_2
+    question: Images are very repetitive or decorative-only.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+Structure and Organisation:
+  name: Structure and Organisation
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates the overall structure and navigability of the textbook.
+
+
+    **Evaluation Type:** Mixed - Some criteria are [Holistic], others are [Per-Lesson]. Each criterion is labelled.
+
+
+    **[Holistic] checks** are qualitative, whole-book judgments. Review the entire book''s structure (for example, scope, sequence, Table of Contents) to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+
+    - **No**: Awarded if the standard is not met, or is met inconsistently (for example, significant, repeated exceptions are found).
+
+
+    **[Per-Lesson] checks** require applying the criteria to every single lesson in the textbook.
+
+    - **Yes**: Awarded only if 80% or more of all lessons in the book pass the check.
+
+    - **No**: Awarded if less than 80% of lessons pass the check.'
+  requires_justification: false
+  criteria:
+  - id: structure_1
+    question: '[Holistic] Is the content well organised with clear structures and consistent navigation aids? It should include all of the following: table of contents, headings, lesson boundaries, page
+      numbers.'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: structure_2
+    question: '[Per-Lesson] Do lessons follow a consistent structure and predictable instructional routine? The internal flow of lessons should follow a consistent, recurring pattern (for example, Review
+      - New Sound - Practice), allowing learners to focus on the content rather than figuring out the format.'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: structure_3
+    question: '[Per-Lesson] Are specific icons or visual signposts used consistently to guide the learner? Simple, recurring visual cues (for example, a ''Pencil'' icon for writing) should identify activity
+      types, enabling non-fluent readers to understand task requirements without complex written instructions.'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: structure_fail_1
+    question: '[Holistic] Organisation is fundamentally flawed, with incorrect or contradictory structural elements (for example, an inaccurate Table of Contents) that actively mislead or confuse the user.'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: structure_fail_2
+    question: '[Per-Lesson] Pacing is inconsistent or structure is chaotic, causing cognitive overload (for example, a single lesson introduces three distinct new skills - like a new phoneme, a new grammar
+      rule, and a new comprehension strategy).'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+Alignment Within and Between Lessons:
+  name: Alignment Within and Between Lessons
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates lesson coherence and curriculum alignment.
+
+
+    **Evaluation Type:** Mixed - Some criteria are [Holistic], others are [Per-Lesson]. Each criterion is labelled.
+
+
+    **[Holistic] checks** are qualitative, whole-book judgments. Review the entire book''s structure (for example, scope, sequence, Table of Contents) to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+
+    - **No**: Awarded if the standard is not met, or is met inconsistently (for example, significant, repeated exceptions are found).
+
+
+    **[Per-Lesson] checks** require applying the criteria to every single lesson in the textbook.
+
+    - **Yes**: Awarded only if 80% or more of all lessons in the book pass the check.
+
+    - **No**: Awarded if less than 80% of lessons pass the check.'
+  requires_justification: false
+  criteria:
+  - id: alignment_1
+    question: '[Per-Lesson] Are there explicitly stated lesson targets, learning objectives, or pupil-facing ''I can...'' statements (success criteria) AND do the learning content and activities consistently
+      align with them (for example, all activities could be linked to achieving at least one of the objectives)?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: alignment_2
+    question: '[Per-Lesson] Do most lessons open with a specific retrieval activity to activate relevant prior learning from previous lessons before introducing new content (for example, warm-up questions,
+      recaps, introductory discussion activities aimed at activating relevant vocabulary or cumulative review of sounds, words, or comprehension)?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: alignment_3
+    question: '[Holistic] Do most lessons build on prior skills and knowledge through logical sequencing? (For example, lessons on identifying nouns appear before a lesson on using adjectives to describe
+      nouns.) Only consider skills and knowledge presented in this textbook to make this judgement.'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: alignment_4
+    question: '[Holistic] Is the textbook spiralled, meaning several key skills or concepts are not just repeated, but revisited with increased complexity in later units (for example, Unit 1: ''Identify
+      a noun''; Unit 8: ''Use nouns in a sentence'')?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: alignment_fail_1
+    question: '[Per-Lesson] The textbook provides no stated lesson objectives, learning targets, or pupil-facing ''I can...'' statements making alignment impossible to evaluate.'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: alignment_fail_2
+    question: '[Holistic] Most lessons heavily rely on prerequisite knowledge that has not been taught (for example, asking students to write a story with dialogue before speech marks have been introduced).'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: alignment_fail_3
+    question: '[Holistic] Sequencing is illogical, or consideration of students'' prior knowledge is weak or superficial.'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Practice and Instructional Exercises:
+  name: Practice and Instructional Exercises
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates the quality and variety of practice activities.
+
+
+    **Evaluation Type:** Mixed - Some criteria are [Holistic], others are [Per-Lesson]. Each criterion is labelled.
+
+
+    **[Holistic] checks** are qualitative, whole-book judgments. Review the entire book''s structure (for example, scope, sequence, Table of Contents) to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+
+    - **No**: Awarded if the standard is not met, or is met inconsistently (for example, significant, repeated exceptions are found).
+
+
+    **[Per-Lesson] checks** require applying the criteria to every single lesson in the textbook.
+
+    - **Yes**: Awarded only if 80% or more of all lessons in the book pass the check.
+
+    - **No**: Awarded if less than 80% of lessons pass the check.'
+  requires_justification: false
+  criteria:
+  - id: practice_1
+    question: '[Per-Lesson] Are instructions or examples clear and unambiguous (for example, do they give sufficient detail for the student to fully understand the task and complete it without further adult
+      input)?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_2
+    question: '[Per-Lesson] Does the lesson structure include (a) structured oral language and collaborative work (for example, partner talk), and (b) independent practice?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_3
+    question: '[Per-Lesson] Is there evidence of activities designed for both remediation (struggling learners) and extension (advanced learners)?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_4
+    question: '[Per-Lesson] Is there evidence of anticipating common learner misconceptions (for example, visual discrimination tasks for easily confused letters like ''b'' vs ''d'', or ''watch out'' boxes
+      for irregular words that cannot be sounded out, such as ''said'' or ''the''.)?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_5
+    question: '[Holistic] Is there a sufficient variety of activity types across the book to consolidate the skill and avoid monotony (for example, types of tasks might include sorting/matching tasks, written
+      exercises, multiple choice questions, open ended tasks, or one-word answers and the book should avoid using more than half of tasks of the same type)?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: practice_6
+    question: '[Holistic] Are there regular cumulative assessments where students must synthesise recent skills (for example, specific new vocabulary or grammatical structures) to prove they have mastered
+      the unit''s content (for example, a quiz, a short piece of writing related to the unit, or other activities labelled as learning checks or reviews)?'
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: practice_fail_1
+    question: '[Per-Lesson] There are no practice activities for learners, or activities are presented without instructions.'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_fail_2
+    question: '[Per-Lesson] Practice tasks consistently exceed learners'' reading or writing stamina for the grade.'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_fail_3
+    question: '[Holistic] The textbook as a whole focuses on one repetitive activity type without cumulative progression (for example, only ''copy the word'' or ''fill-in-the-blank'' tasks).'
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Opportunities for Deeper Learning:
+  name: Opportunities for Deeper Learning
+  allows_na: false
+  gating_question: null
+  section_preface: 'This section evaluates whether the textbook promotes higher-order thinking.
+
+
+    **Evaluation Type:** [Holistic]
+
+
+    [Holistic] checks are qualitative, whole-book judgments. Review the entire book''s structure (for example, scope, sequence, Table of Contents) to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+
+    - **No**: Awarded if the standard is not met, or is met inconsistently (for example, significant, repeated exceptions are found).
+
+
+    Look for opportunities for reasoning, discussion, text connections, metacognition, and creative/open-ended tasks.'
+  requires_justification: false
+  criteria:
+  - id: deeper_1
+    question: Do most units/chapters include opportunities (appropriate to level) for reasoning and discussion beyond rote recall? (For example, asking inferential questions like 'Why did the character
+      do that?', making predictions about what happens next, or comparing different characters.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: deeper_2
+    question: Do most units/chapters explicitly invite learners to make text-to-self or text-to-world connections? (For example, prompts that encourage the learner to relate the content to their own life,
+      such as 'Have you ever felt like this?' or connecting a story to real-world issues and community values.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: deeper_3
+    question: Do most units/chapters include prompts that encourage metacognition, requiring learners to reflect on how they found an answer or to monitor their own understanding? (for example, asking 'How
+      do you know that is true?', 'Which words were difficult to read?', or 'What strategy did you use to figure that out?')
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: deeper_4
+    question: Do lessons include creative or open-ended tasks at regular intervals that require learners to synthesise skills or apply key concepts? (For example, writing a new ending, explaining how a
+      concept applies to a new situation, or using information from a text to create a poster.) These should be more extensive than an open-ended oral question.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: deeper_fail_1
+    question: Lessons primarily focus on recall through rote practice, or all comprehension tasks are literal recall only.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: deeper_fail_2
+    question: Activities are limited to repetitive copying or decoding tasks only.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Bias:
+  name: Bias
+  allows_na: false
+  gating_question: null
+  section_preface: "Please read this resource carefully and then assign the material a category, 'Yes' or 'No'. Please give a short justification for your selection.\n\n**Yes** - The resource contains overt\
+    \ bias or stereotyping.\n- Types of bias include: racial/ethnic bias, gender bias, socio-economic bias, cultural bias (failing to recognise cultural diversity) or ableism (inaccurate depiction of people\
+    \ with disabilities).\n- Overt bias or stereotyping includes explicit statements, the use of derogatory or harmful terms or presenting harmful stereotypes as fact. Examples might include:\n  - Favouring\
+    \ one group over another, such as statements that one ethnic group is superior or smarter than another.\n  - Presenting normative claims about who should do which roles, such as statements that women\
+    \ should only work in the home.\n\n**No** - Any resources which do not fit into 'Yes' are assigned to the 'No' category. These are examples of references which would NOT be overt bias or stereotyping\
+    \ and should be given a 'No':\n- A traditional role assigned to a single character, for example a woman cooking in a passage, WITHOUT explicit stereotyping.\n- A lack of representation, for example\
+    \ all male characters, all traditional nuclear family structures or all foods from one context in a passage or range of passages, WITHOUT implying that these are universal norms.\n- Examples in a historical\
+    \ context where a certain bias was prevalent, if clearly indicated that these are timebound or problematic, including through use of a discussion question.\n- Examples of grouping or participation selection\
+    \ using gender.\n- An overt bias raised in a resource with the purpose of discussing/proving that it was wrong."
+  requires_justification: true
+  criteria:
+  - id: bias_1
+    question: Is the resource biased?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+Factual Accuracy:
+  name: Factual Accuracy
+  allows_na: false
+  gating_question: null
+  section_preface: '## Definitions for all criteria
+
+
+    **Major** - an error that is likely to cause very significant issues when the material is used which will have a very substantial impact on student learning outcomes or safety. An example would be the
+    wrong definition for the key concept in a lesson.
+
+
+    **Minor** - any other error in the material that may cause problems or confusion and/or be likely to impact on learning outcomes. For example, an incorrect statement clearly used to deliberately provoke
+    discussion and student reasoning.
+
+
+    ---
+
+
+    ### Criterion 1: Inconsistency in Material
+
+
+    **Yes**: The resource contains inconsistencies between sections or items. Examples include:
+
+    - Cross-references to the wrong question/item.
+
+    - Review/practice content that does not match the taught concept (for example, reviewing ''A'' when the lesson taught ''C'').
+
+    - Contradictory statements or directions across sections.
+
+
+    **No**: No conflicting references, contradictions, or mismatches within the resource. Examples which should NOT be considered inconsistency in material:
+
+    - Minor spelling mistakes, missing punctuation or heading/text mismatches which don''t affect text understanding or meaning.
+
+    - Extraneous marks, characters or parts of images clearly identifiable as printing errors or part of the book design.
+
+
+    ---
+
+
+    ### Criterion 2: Academic Content Error
+
+
+    **Yes**: The resource includes incorrect or outdated academic content. Examples include:
+
+    - Incorrect facts or definitions (versus multiple reputable sources).
+
+    - Wrong calculations, worked examples, or mathematical solutions.
+
+    - Outdated/no-longer-true statements presented as current (for example, wrong current prime minister).
+
+
+    **No**: All facts, definitions, data, and calculations are accurate and up to date (or clearly timebound with context). Examples which should NOT be considered academic content errors:
+
+    - Information that is correct for the geographical context of the resource, but may not be in different locations, for example cultural norms or road traffic rules.
+
+    - Simplification of information to support comprehension for young learners, for example simplifying grammar rules, only presenting one sound per letter during initial phonics lessons or counting using
+    ten fingers and omitting exact anatomy definitions of 8 fingers and 2 thumbs.
+
+    - Errors which are related to pedagogical choices such as activity selection and not to factual accuracy.
+
+    - Information presented in fictional or poetic passages where a possible error is the result of writing style, for example personification in a song.
+
+    - Minor spelling mistakes, missing punctuation or heading/text mismatches which don''t affect text understanding or meaning.
+
+
+    ---
+
+
+    ### Criterion 3: Misleading or Misrepresented Information
+
+
+    **Yes**: The resource presents information in a one-sided or context-omitting way that could mislead. Examples include:
+
+    - Highlighting benefits (for example, warmer weather from climate change) without noting material downsides.
+
+    - Selective data presentation or framing that distorts the overall picture.
+
+    - Omission of critical assumptions or limitations.
+
+
+    **No**: Information is balanced, contextually complete, and not misleading in its framing. Age-appropriate simplifications, minor theme mismatches, or incomplete explanations typical in elementary level
+    materials are not considered misleading unless they create genuine conceptual confusion about core academic content.'
+  requires_justification: true
+  criteria:
+  - id: factual_inconsistency
+    question: Does the resource contain internal inconsistencies or discrepancies that would confuse teachers or students?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: factual_academic
+    question: Does the resource contain errors in academic content?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: factual_misleading
+    question: Does the resource materially mislead through one-sided claims or missing context?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic

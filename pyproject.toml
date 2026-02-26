@@ -1,0 +1,82 @@
+[project]
+name = "evaluate-material-cli"
+version = "0.1.0"
+description = "Evaluation Batch Cli"
+authors = [{name = "Moritz Boos", email = "placeholder@email.com"}]
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "pydantic>=2.0.0",
+    "pypdf>=4.0.0",
+    "pyyaml>=6.0.0",
+    "fabdata-llm",
+]
+
+[project.urls]
+Repository = "https://github.com/evaluate-material-cli"
+
+[tool.uv.sources]
+fabdata-llm = { git = "https://github.com/AI-for-Education/fabdata-llm.git" }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6.0",
+    "pre-commit>=3.6.0",
+    "pre-commit-hooks>=4.5.0",
+    "pytest>=8.0.0",
+    "pytest-cov>=4.0.0",
+    "myst-parser>=2.0.0",
+    "pytest-mock>=3.12.0",
+    "tox>=4.0.0",
+    "tox-uv>=1.0.0",
+]
+
+
+[project.scripts]
+evaluate-material-cli = "evaluate_material_cli.cmd:main"
+
+[tool.coverage.paths]
+source = ["src", "*/site-packages"]
+tests = ["tests", "*/tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["evaluate_material_cli"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+omit = [
+    "src/evaluate_material_cli/base_scorer.py",
+    "src/evaluate_material_cli/criteria.py",
+    "src/evaluate_material_cli/score_calculator.py",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["F401"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=evaluate_material_cli --cov-report=term-missing"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

@@ -1,0 +1,156 @@
+"""Typer CLI for storybook/textbook PDF evaluation at scale."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Annotated, Literal
+
+import typer
+
+from .runner import evaluate_batch, evaluate_one, load_config
+
+app = typer.Typer(no_args_is_help=True, help="Run storybook/textbook evaluations on PDF files.")
+RubricName = Literal["storybook", "textbook"]
+
+
+@app.command("run-one")
+def run_one(
+    pdf_path: Annotated[Path, typer.Argument(help="Path to the PDF file")],
+    model: Annotated[str, typer.Option("--model", "-m", help="Model name")],
+    rubric_name: Annotated[
+        RubricName,
+        typer.Option("--rubric-name", help="Rubric/material type: storybook or textbook"),
+    ],
+    output_dir: Annotated[
+        Path,
+        typer.Option("--output-dir", "-o", help="Directory to write JSON outputs"),
+    ] = Path("outputs"),
+    overwrite: Annotated[
+        bool,
+        typer.Option("--overwrite", help="Overwrite existing successful outputs"),
+    ] = False,
+    verbose: Annotated[bool, typer.Option("--verbose/--quiet", help="Show section-level progress")] = True,
+    document_context: Annotated[
+        str | None,
+        typer.Option("--document-context", help="Extra context prepended to every section prompt"),
+    ] = None,
+) -> None:
+    """Run one PDF against one model."""
+    if not pdf_path.exists():
+        raise typer.BadParameter(f"PDF not found: {pdf_path}")
+
+    outcome = evaluate_one(
+        pdf_path=pdf_path,
+        model_name=model,
+        rubric_name=rubric_name,
+        output_dir=output_dir,
+        verbose=verbose,
+        overwrite=overwrite,
+        document_context=document_context,
+    )
+
+    if outcome.payload.get("status") == "skipped":
+        typer.echo(f"Skipped existing result: {outcome.output_path}")
+        return
+
+    if outcome.success:
+        typer.echo(f"Saved result: {outcome.output_path}")
+    else:
+        raise typer.Exit(code=1)
+
+
+@app.command("run-batch")
+def run_batch(
+    input_dir: Annotated[Path, typer.Argument(help="Directory containing PDF files")],
+    models: Annotated[
+        list[str],
+        typer.Option("--model", "-m", help="Model name (pass multiple times)", show_default=False),
+    ],
+    rubric_name: Annotated[
+        RubricName,
+        typer.Option("--rubric-name", help="Rubric/material type: storybook or textbook"),
+    ],
+    output_dir: Annotated[
+        Path,
+        typer.Option("--output-dir", "-o", help="Directory to write JSON outputs"),
+    ] = Path("outputs"),
+    glob_pattern: Annotated[
+        str, typer.Option("--glob", help="Glob pattern for matching PDF files")
+    ] = "*.pdf",
+    overwrite: Annotated[
+        bool,
+        typer.Option("--overwrite", help="Overwrite existing successful outputs"),
+    ] = False,
+    verbose: Annotated[bool, typer.Option("--verbose/--quiet", help="Show section-level progress")] = True,
+    document_context: Annotated[
+        str | None,
+        typer.Option("--document-context", help="Extra context prepended to every section prompt"),
+    ] = None,
+) -> None:
+    """Run all matching PDFs in a directory against one or more models."""
+    if not input_dir.exists():
+        raise typer.BadParameter(f"Input directory not found: {input_dir}")
+    if not models:
+        raise typer.BadParameter("At least one --model must be provided")
+
+    stats = evaluate_batch(
+        input_dir=input_dir,
+        models=models,
+        rubric_name=rubric_name,
+        output_dir=output_dir,
+        glob_pattern=glob_pattern,
+        verbose=verbose,
+        overwrite=overwrite,
+        document_context=document_context,
+    )
+
+    typer.echo("\nSummary")
+    for model_name, counts in stats.items():
+        typer.echo(
+            f"{model_name}: success={counts['success']} failed={counts['failed']} skipped={counts['skipped']}"
+        )
+
+
+@app.command("run-from-config")
+def run_from_config(
+    config_file: Annotated[Path, typer.Argument(help="Path to JSON/YAML configuration file")],
+) -> None:
+    """Run from config. Supports mode=one or mode=batch."""
+    config = load_config(config_file)
+    mode = config.get("mode", "batch")
+
+    if mode == "one":
+        run_one(
+            pdf_path=Path(config["pdf_path"]),
+            model=config["model"],
+            rubric_name=config["rubric_name"],
+            output_dir=Path(config.get("output_dir", "outputs")),
+            overwrite=bool(config.get("overwrite", False)),
+            verbose=bool(config.get("verbose", True)),
+            document_context=config.get("document_context"),
+        )
+        return
+
+    if mode == "batch":
+        run_batch(
+            input_dir=Path(config["input_dir"]),
+            models=list(config["models"]),
+            rubric_name=config["rubric_name"],
+            output_dir=Path(config.get("output_dir", "outputs")),
+            glob_pattern=config.get("glob", "*.pdf"),
+            overwrite=bool(config.get("overwrite", False)),
+            verbose=bool(config.get("verbose", True)),
+            document_context=config.get("document_context"),
+        )
+        return
+
+    raise typer.BadParameter("Config 'mode' must be 'one' or 'batch'")
+
+
+def main() -> None:
+    """Entrypoint function for packaging."""
+    app()
+
+
+if __name__ == "__main__":
+    main()  # pragma: no cover
