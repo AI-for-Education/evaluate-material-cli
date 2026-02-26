@@ -1,5 +1,6 @@
 """CLI tests."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -56,16 +57,16 @@ def test_run_from_config_batch(monkeypatch: pytest.MonkeyPatch, runner: CliRunne
 
     config_path = tmp_path / "config.json"
     config_path.write_text(
-        """
-{
-  "mode": "batch",
-  "input_dir": "INPUT_DIR",
-  "models": ["gemini-3-flash"],
-  "rubric_name": "textbook",
-  "output_dir": "OUTPUT_DIR",
-  "verbose": false
-}
-""".replace("INPUT_DIR", str(input_dir)).replace("OUTPUT_DIR", str(tmp_path / "outputs")),
+        json.dumps(
+            {
+                "mode": "batch",
+                "input_dir": str(input_dir),
+                "models": ["gemini-3-flash"],
+                "rubric_name": "textbook",
+                "output_dir": str(tmp_path / "outputs"),
+                "verbose": False,
+            }
+        ),
         encoding="utf-8",
     )
 
@@ -180,11 +181,14 @@ def test_run_from_config_one_mode(monkeypatch: pytest.MonkeyPatch, runner: CliRu
     pdf_path.write_bytes(b"%PDF-1.4\\n%stub")
     config_path = tmp_path / "config.json"
     config_path.write_text(
-        (
-            "{"
-            f'"mode":"one","pdf_path":"{pdf_path}","model":"gemini-3-flash",'
-            '"rubric_name":"storybook","verbose":false'
-            "}"
+        json.dumps(
+            {
+                "mode": "one",
+                "pdf_path": str(pdf_path),
+                "model": "gemini-3-flash",
+                "rubric_name": "storybook",
+                "verbose": False,
+            }
         ),
         encoding="utf-8",
     )
