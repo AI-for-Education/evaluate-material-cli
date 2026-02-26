@@ -27,6 +27,13 @@ jobs:
     - name: Run tests
       run: uv run tox -e py312
 
+    - name: Upload coverage reports to Codecov
+      if: matrix.os == 'ubuntu-latest'
+      uses: codecov/codecov-action@v5
+      with:
+        token: ${{ secrets.CODECOV_TOKEN }}
+        slug: AI-for-Education/evaluate-material-cli
+
     - name: Run pre-commit (non-Windows only)
       if: matrix.os != 'windows-latest'
       run: uv run tox -e pre-commit

@@ -1,4 +1,5 @@
 # Evaluation Batch CLI
+[![codecov](https://codecov.io/gh/AI-for-Education/evaluate-material-cli/graph/badge.svg?token=9VZADG2Z9S)](https://codecov.io/gh/AI-for-Education/evaluate-material-cli)
 
 Standalone command-line tool to run storybook or textbook PDF evaluations at scale.
 
