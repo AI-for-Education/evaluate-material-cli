@@ -14,6 +14,10 @@ __pycache__/
 # for DVC
 .dvc/config.local
 
+# Local evaluation materials and generated results
+/scripts/inputs/
+/scripts/outputs/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
