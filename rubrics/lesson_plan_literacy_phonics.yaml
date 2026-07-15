@@ -1,0 +1,39 @@
+Literacy Subject-Specific Checks - Phonics Decoding Phonological Awareness:
+  name: Literacy Subject-Specific Checks - Phonics Decoding Phonological Awareness
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: literacy_phonics_1
+    question: Does the plan include review of previously taught sounds or skills (for example, a warm-up revisiting prior letter-sounds) rather than only new content?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_phonics_2
+    question: Does the lesson teach the target letter-sound correspondence explicitly so that the correct letter-sound links are clearly demonstrated for children?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_phonics_3
+    question: Does the lesson give planned practice in blending sounds to read words and segmenting words to spell, using the correspondences being taught?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_phonics_4
+    question: Do students read or write words, sentences, or a short text that is decodable using correspondences they have already been taught, so the skill is applied rather than guessed or only practiced as isolated drills?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_phonics_5
+    question: Does the lesson use the correct terminology for phonics terms (for example, sound/phoneme, letter/grapheme, blend, digraph)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_phonics_6
+    question: Does the lesson include opportunities for oral and phonological practice that support phonics (for example, where students work with sounds aloud before mapping them to letters in their writing or play games with rhyming words or syllables)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_phonics_fail_1
+    question: The lesson encourages multi-cueing or guessing strategies for unknown words (for example, "guess from the picture" or "look at the first letter and guess") rather than decoding.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: literacy_phonics_fail_2
+    question: The lesson relies on letter names rather than sounds when students decode or encode (for example, prompting "em" instead of the sound /m/).
+    criterion_type: fail_condition
+    allows_na: false

@@ -54,7 +54,8 @@ def test_validate_pdf_pages_early_returns(monkeypatch: pytest.MonkeyPatch, tmp_p
     monkeypatch.setattr(runner, "PdfReader", ShouldNotBeCalled)
 
     monkeypatch.setattr(runner, "_load_supported_models", lambda: {})
-    runner._validate_pdf_pages_for_model(pdf, "missing")
+    with pytest.raises(ValueError, match="Unsupported model"):
+        runner._validate_pdf_pages_for_model(pdf, "missing")
 
     monkeypatch.setattr(runner, "_load_supported_models", lambda: {"m": {"max_pages": "many"}})
     runner._validate_pdf_pages_for_model(pdf, "m")
@@ -81,7 +82,7 @@ def test_evaluate_one_skips_existing(monkeypatch: pytest.MonkeyPatch, tmp_path: 
     pdf = tmp_path / "book.pdf"
     pdf.write_text("x", encoding="utf-8")
 
-    monkeypatch.setattr(runner, "is_successful_result", lambda _path: True)
+    monkeypatch.setattr(runner, "_complete_result", lambda *_args: True)
 
     outcome = runner.evaluate_one(
         pdf_path=pdf,
@@ -109,6 +110,7 @@ def test_evaluate_one_success_writes_file(monkeypatch: pytest.MonkeyPatch, tmp_p
     monkeypatch.setattr(runner, "evaluate_resource", fake_eval_resource)
     monkeypatch.setattr(runner, "calculate_scores_from_results", lambda *_: object())
     monkeypatch.setattr(runner, "scores_to_dict", lambda *_: {"final_score": 99.0})
+    monkeypatch.setattr(runner, "_score_report", lambda **_kwargs: "report")
 
     outcome = runner.evaluate_one(
         pdf_path=pdf,
@@ -152,26 +154,26 @@ def test_evaluate_one_failure_writes_error(monkeypatch: pytest.MonkeyPatch, tmp_
 def test_evaluate_batch_and_stats(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     input_dir = tmp_path / "in"
     input_dir.mkdir()
-    (input_dir / "a.pdf").write_text("x", encoding="utf-8")
-    (input_dir / "b.pdf").write_text("x", encoding="utf-8")
+    (input_dir / "a.pdf").write_text("a", encoding="utf-8")
+    (input_dir / "b.pdf").write_text("b", encoding="utf-8")
 
     calls: list[tuple[str, str]] = []
 
-    def fake_evaluate_one(**kwargs):
-        pdf_name = Path(kwargs["pdf_path"]).name
-        model = kwargs["model_name"]
-        calls.append((pdf_name, model))
-        if pdf_name == "a.pdf" and model == "m1":
-            return runner.EvaluationOutcome(True, tmp_path / "x.json", {"status": "skipped"})
-        if model == "m2":
-            return runner.EvaluationOutcome(False, tmp_path / "x.json", {"error_type": "ValueError"})
-        return runner.EvaluationOutcome(True, tmp_path / "x.json", {"sections": {}})
+    def fake_eval_resource(**kwargs):
+        calls.append((Path(kwargs["pdf_path"]).name, kwargs["model_name"]))
+        if kwargs["model_name"] == "gemini-3-flash":
+            return {"sections": {"A": []}, "failed_sections": []}
+        raise ValueError("item failure")
 
-    monkeypatch.setattr(runner, "evaluate_one", fake_evaluate_one)
+    monkeypatch.setattr(runner, "evaluate_resource", fake_eval_resource)
+    monkeypatch.setattr(runner, "_validate_pdf_pages_for_model", lambda *_args: None)
+    monkeypatch.setattr(runner, "calculate_scores_from_results", lambda *_args: object())
+    monkeypatch.setattr(runner, "scores_to_dict", lambda *_args: {"final_score": 99.0})
+    monkeypatch.setattr(runner, "_score_report", lambda **_kwargs: "report")
 
     stats = runner.evaluate_batch(
         input_dir=input_dir,
-        models=["m1", "m2"],
+        models=["gemini-3-flash", "gpt-5-mini-2025-08-07-medium"],
         rubric_name="storybook",
         output_dir=tmp_path / "out",
         glob_pattern="*.pdf",
@@ -180,8 +182,18 @@ def test_evaluate_batch_and_stats(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     )
 
     assert len(calls) == 4
-    assert stats["m1"] == {"success": 1, "failed": 0, "skipped": 1}
-    assert stats["m2"] == {"success": 0, "failed": 2, "skipped": 0}
+    assert stats["gemini-3-flash"] == {
+        "success": 2,
+        "incomplete": 0,
+        "failed": 0,
+        "skipped": 0,
+    }
+    assert stats["gpt-5-mini-2025-08-07-medium"] == {
+        "success": 0,
+        "incomplete": 0,
+        "failed": 2,
+        "skipped": 0,
+    }
 
 
 def test_evaluate_batch_no_files(tmp_path: Path) -> None:

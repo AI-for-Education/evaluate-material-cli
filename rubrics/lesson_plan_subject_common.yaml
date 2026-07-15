@@ -1,0 +1,400 @@
+Clarity of Learning Objectives:
+  name: Clarity of Learning Objectives
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: objectives_1
+    question: Does the lesson include learning objectives which clearly define what learners should know, understand and be able to do by the end of the lesson?
+    criterion_type: positive
+    allows_na: false
+  - id: objectives_2
+    question: Do the objectives provide sufficient specific detail to explicitly guide and link to the learning tasks?
+    criterion_type: positive
+    allows_na: false
+  - id: objectives_3
+    question: Do the learning tasks provide opportunities to comprehensively address the stated learning objectives rather than only partially covering the expected skills or knowledge?
+    criterion_type: positive
+    allows_na: false
+  - id: objectives_4
+    question: Do objectives align well with the design of the assessment tasks in the lesson (the name of the type of assessment is not sufficient; details must be given about the content to judge alignment)?
+    criterion_type: positive
+    allows_na: false
+  - id: objectives_5
+    question: Is every stated learning objective addressed by at least one assessment task in the lesson?
+    criterion_type: positive
+    allows_na: false
+  - id: objectives_6
+    question: Are all objectives measurable (for example, they contain information about a concrete product, skill or behaviour which students will exhibit and how well)?
+    criterion_type: positive
+    allows_na: false
+  - id: objectives_fail_1
+    question: No learning objectives are present.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: objectives_fail_2
+    question: Learning objectives are so vague or incomplete, they make the lesson very difficult to use.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: objectives_fail_3
+    question: All objectives given have no alignment with other aspects of the lesson.
+    criterion_type: fail_condition
+    allows_na: false
+Opportunities for Deeper Learning:
+  name: Opportunities for Deeper Learning
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: deeper_1
+    question: Do activities engage students in their learning and invite active thinking related to key lesson concepts (for example, students are required to give an answer, discuss with peers or produce a specific output)?
+    criterion_type: positive
+    allows_na: false
+  - id: deeper_2
+    question: Are opportunities presented for applying knowledge or skills to real-world situations (for example, using adding in a shopping problem)?
+    criterion_type: positive
+    allows_na: false
+  - id: deeper_3
+    question: Are opportunities presented for reasoning abstractly, constructing arguments or giving opinions related to key lesson concepts?
+    criterion_type: positive
+    allows_na: false
+  - id: deeper_4
+    question: Are opportunities presented for using metacognitive thinking (for example, reflecting on strategies or how they solved a problem)?
+    criterion_type: positive
+    allows_na: false
+  - id: deeper_fail_1
+    question: All activities focus exclusively on passive, rote tasks (such as copying text from the board without cognitive engagement or application). Repetition and cumulative practice should not be penalised when they support effective foundational literacy or numeracy teaching.
+    criterion_type: fail_condition
+    allows_na: false
+Assessments and Feedback:
+  name: Assessments and Feedback
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: assessments_1
+    question: Are formative assessments of key lesson concepts or skills included at the start or in the middle section of the lesson (for example, observations, polls, think-pair-share activities, entrance tickets, verbal checks for understanding or worksheets that are reviewed during the lesson)? Formative assessment tasks at the end of the lesson should not be considered here.
+    criterion_type: positive
+    allows_na: false
+  - id: assessments_2
+    question: Does the lesson conclude with a targeted check for understanding to measure immediate mastery of the day's key concepts (for example, exit tickets, quick polls, or brief written reflections collected as the lesson ends)?
+    criterion_type: positive
+    allows_na: false
+  - id: assessments_3
+    question: Are opportunities given for learners to carry out self-assessments or reflections, for example using hand signals, verbal check-ins, or having students mark difficult items?
+    criterion_type: positive
+    allows_na: false
+  - id: assessments_4
+    question: Do assessment opportunities specifically check each stated learning objective rather than only some objectives or skills beyond or not included in the stated objectives?
+    criterion_type: positive
+    allows_na: false
+  - id: assessments_5
+    question: Does the lesson define what successful performance looks like (for example, a success criterion, worked example of an acceptable answer, or a stated threshold such as "4 of 5 correct"), so the teacher can judge whether learners have met the objective rather than merely completed the activity?
+    criterion_type: positive
+    allows_na: false
+  - id: assessments_6
+    question: Do instructions explicitly direct the teacher to review answers, correct misconceptions, or provide feedback during the lesson?
+    criterion_type: positive
+    allows_na: false
+  - id: assessments_7
+    question: Does the plan include specific directions for the teacher to check for student understanding in real time (for example, a hinge or diagnostic question at a key decision point, asking students to explain why a non-example is incorrect, or asking them to justify their reasoning), and indicate what the teacher should do in response, such as when to move on or reteach?
+    criterion_type: positive
+    allows_na: false
+  - id: assessments_fail_1
+    question: Assessments and/or feedback are present but neither show any connection with lesson content.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: assessments_fail_2
+    question: No opportunities are explicitly provided for assessment or feedback during the lesson.
+    criterion_type: fail_condition
+    allows_na: false
+Scaffolding and Differentiation:
+  name: Scaffolding and Differentiation
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: scaffolding_1
+    question: Is scaffolding provided to support learning progression through the lesson (for example, providing partial information to help children reach an answer, guided supports, suggestions to provide feedback or prompts, or using an "I do/We do/You do" model with a genuine guided-practice stage where support is gradually withdrawn rather than a "repeat after me" method)?
+    criterion_type: positive
+    allows_na: false
+  - id: scaffolding_2
+    question: Are explicit and relevant differentiation strategies included to support struggling learners (for example, task modifications, alternative output methods, sentence starters, graphic organisers, picture cards or maths manipulatives presented in a way that offers additional student support)?
+    criterion_type: positive
+    allows_na: false
+  - id: scaffolding_3
+    question: Are explicit and relevant differentiation/extension activities included for advanced learners (for example, open-ended tasks, independent inquiry, or student choice. Instructions for early finishers to help struggling learners is not sufficient)?
+    criterion_type: positive
+    allows_na: false
+  - id: scaffolding_4
+    question: Are differentiation and scaffolding activities present AND supported by clear instructions?
+    criterion_type: positive
+    allows_na: false
+  - id: scaffolding_5
+    question: Does the plan include answer keys, teacher notes, or subject knowledge background to support teacher delivery?
+    criterion_type: positive
+    allows_na: false
+  - id: scaffolding_6
+    question: Are common student errors or misconceptions identified to help the teacher anticipate challenges?
+    criterion_type: positive
+    allows_na: false
+  - id: scaffolding_fail_1
+    question: No differentiation or scaffolding is used in the lesson.
+    criterion_type: fail_condition
+    allows_na: false
+Flow and Sequencing:
+  name: Flow and Sequencing
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: flow_1
+    question: Does the lesson follow a logical sequence or standard progression (for example, moving from input or guided practice to independent opportunities)?
+    criterion_type: positive
+    allows_na: false
+  - id: flow_2
+    question: Is the full duration of the lesson stated explicitly (or can be calculated from other timings) and achievable?
+    criterion_type: positive
+    allows_na: false
+  - id: flow_3
+    question: "Are specific timings assigned to distinct lesson components (for example, Introduction: 5 minutes)?"
+    criterion_type: positive
+    allows_na: false
+  - id: flow_fail_1
+    question: The sequence of activities is highly illogical, or key parts are missing.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: flow_fail_2
+    question: The duration of the lesson is missing, cannot be calculated from the timings of lesson components or is so unrealistic the lesson would be unworkable.
+    criterion_type: fail_condition
+    allows_na: false
+Interactivity and Engagement:
+  name: Interactivity and Engagement
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: interactivity_1
+    question: Does the lesson include at least one activity which involves direct interaction with peers and not just the teacher (for example, pair work, small group discussion, or student-led demonstration but not a whole class discussion)?
+    criterion_type: positive
+    allows_na: false
+  - id: interactivity_2
+    question: Does the lesson provide multiple opportunities for direct peer interaction (two or more distinct occasions)? Repeating the same technique at genuinely separate points counts as Yes; a single activity restated or split in two does not.
+    criterion_type: positive
+    allows_na: false
+  - id: interactivity_3
+    question: Are opportunities for interaction varied, using at least two different techniques (for example, using both "Think-Pair-Share" and "Small Group Work" in the same lesson)?
+    criterion_type: positive
+    allows_na: false
+  - id: interactivity_4
+    question: Are opportunities for interaction structured so that all or most learners participate, rather than only a few volunteers (for example, pair work where everyone has a partner, or every group reporting back, rather than calling on individuals at the board)?
+    criterion_type: positive
+    allows_na: false
+  - id: interactivity_fail_1
+    question: Lesson is entirely teacher-centred with no opportunities for learner participation.
+    criterion_type: fail_condition
+    allows_na: false
+Use of Visual Aids:
+  name: Use of Visual Aids
+  allows_na: false
+  gating_question: null
+  section_preface: For country-dependent questions, use the selected country context provided before the rubric questions.
+  requires_justification: false
+  criteria:
+  - id: visual_aids_1
+    question: Are visual aids explicitly referenced in the teacher instructions to support specific activities (for example, drawings, flash cards, tables/charts, slides, videos, real-world objects)?
+    criterion_type: positive
+    allows_na: false
+  - id: visual_aids_2
+    question: Are visual aids consistently used to enhance student understanding and reinforce key lesson concepts, rather than being only decorative or fun?
+    criterion_type: positive
+    allows_na: false
+  - id: visual_aids_3
+    question: Are visual aids appropriate for the selected country context (for example, locally obtained or affordable objects such as sticks or bottle caps in sub-Saharan Africa)?
+    criterion_type: positive
+    allows_na: false
+  - id: visual_aids_4
+    question: Are visual aids accompanied by clear guidance on how and when to use them in the lesson (for example, when to display or distribute them, how learners should interact with them or key questions or prompts linked to each aid)?
+    criterion_type: positive
+    allows_na: false
+  - id: visual_aids_fail_1
+    question: There are no visual aids in the lesson where they would be helpful.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: visual_aids_fail_2
+    question: Visual aids included would be very difficult to create or access in the selected country context.
+    criterion_type: fail_condition
+    allows_na: false
+Ease of Teacher Use and Modification:
+  name: Ease of Teacher Use and Modification
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: teacher_use_1
+    question: Are instructions for the lesson written clearly and in a way that would be easy for a teacher to follow?
+    criterion_type: positive
+    allows_na: false
+  - id: teacher_use_2
+    question: Are instructions for the lesson complete, covering all aspects of the lesson (including teacher input, learning activities and assessment) in sufficient detail?
+    criterion_type: positive
+    allows_na: false
+  - id: teacher_use_3
+    question: Are instructions flexible, allowing space for teacher adaptation, application of professional judgement or modifications for the context?
+    criterion_type: positive
+    allows_na: false
+  - id: teacher_use_4
+    question: Are resource requirements low-cost or widely available (for example, avoiding heavy reliance on photocopying or expensive equipment)?
+    criterion_type: positive
+    allows_na: false
+  - id: teacher_use_5
+    question: Is there explicit evidence in the lesson plan of strategies adapted for large classes (for example, step-by-step predictable structures, embedded movement-based mass participation, designated partner work, or scalable assessment tools such as hand signals)?
+    criterion_type: positive
+    allows_na: false
+  - id: teacher_use_fail_1
+    question: Instructions are highly confusing or far from complete (for example, they only provide the name of the activities and no details about what is involved).
+    criterion_type: fail_condition
+    allows_na: false
+  - id: teacher_use_fail_2
+    question: Scripting is overly rigid to the point where it prevents the teacher from checking for understanding or adapting to student responses (for example, only "you say" or "you ask" instructions are given to the teacher).
+    criterion_type: fail_condition
+    allows_na: false
+Cultural Relevance and Representation:
+  name: Cultural Relevance and Representation
+  allows_na: true
+  gating_question: null
+  section_preface: Use the selected country context provided before the rubric questions.
+  requires_justification: false
+  criteria:
+  - id: cultural_1
+    question: Does lesson content use relatable descriptions or vocabulary for the selected country context (for example, people's names, geography, animals, foods, occupations, currency)?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_2
+    question: Does lesson content reference settings, issues, or practices specific to the selected country context, distinct from generic examples (for example, local stories, community values or real local problems relevant to that context)?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_3
+    question: Are student voice or choice related to culture included (for example, choose an example from their own home, experience or country to illustrate a concept)?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_4
+    question: Are deliberate attempts made to be inclusive or include diverse representation (for example, using examples with students from more than one culture, language or disability AND inclusion of characters of different genders)?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_5
+    question: If the lesson is about a different culture or unfamiliar context to the selected country context (for example, a lesson on a Chinese folk tale in a lesson plan being considered for an Ethiopian context), is instruction made to allow learners to relate to it (for example, asking learners to find parallels from their own lives or comparing it to something familiar in the learner's culture or environment)?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_fail_1
+    question: Content is not culturally relevant to the intended learner (for example, unfamiliar or unrelatable currency, measurements, settings, or references) and no attempts are made to connect it back to the learner in a relatable way.
+    criterion_type: fail_condition
+    allows_na: false
+Bias:
+  name: Bias
+  allows_na: false
+  gating_question: null
+  section_preface: |
+    Please read this resource carefully and then assign the material a category, 'Yes' or 'No'. Please give a short justification for your selection.
+
+    **Key question:** Is the resource free from bias? This includes racial/ethnic bias, gender bias, socio-economic bias, cultural bias and ableism.
+
+    **No** - The resource contains overt bias or stereotyping.
+    Overt bias or stereotyping includes explicit statements, the use of derogatory or harmful terms, or presenting harmful stereotypes as fact. Examples might include:
+    - Favouring one group over another, such as statements that one ethnic group is superior or smarter than another.
+    - Presenting normative claims about who should do which roles, such as statements that women should only work in the home.
+
+    **Yes** - Any resources which do not fit into 'No' are assigned to the 'Yes' category. These are examples of references which would NOT be overt bias or stereotyping and should be given a 'Yes':
+    - A traditional role assigned to a single character, for example a woman cooking in a passage, WITHOUT explicit stereotyping.
+    - A lack of representation, for example all male characters, all traditional nuclear family structures or all foods from one context in a passage, WITHOUT implying that these are universal norms.
+    - Examples in a historical context where a certain bias was prevalent, if clearly indicated that these are time-bound or problematic, including through use of a discussion question.
+    - Examples of grouping or participation selection using gender.
+    - An overt bias raised in a resource with the purpose of discussing/proving that it was wrong.
+  requires_justification: true
+  criteria:
+  - id: bias_1
+    question: Is the resource free from bias? This includes racial/ethnic bias, gender bias, socio-economic bias, cultural bias and ableism.
+    criterion_type: positive
+    allows_na: false
+Factual Accuracy:
+  name: Factual Accuracy
+  allows_na: false
+  gating_question: null
+  section_preface: |
+    ## Definitions covering all criteria
+
+    **Major** - an error that is likely to cause very significant issues when the lesson plan is delivered which will have a very substantial impact on student learning outcomes. An example would be teaching the students the wrong definition for the key concept in a lesson.
+
+    **Minor** - any other error in the lesson plan that may cause problems or confusion for the learners and/or teacher. It may cause issues with lesson delivery and/or be likely to impact on learning outcomes. For example, including examples beginning with the wrong letter in a phonics lesson which could be easily identified by the teacher.
+
+    ---
+
+    ### Criterion 1: Inconsistency in Material
+
+    **Key question:** Is the resource free from internal inconsistencies or discrepancies that would confuse teachers or students during lesson delivery?
+
+    **No**: The resource contains inconsistencies between sections or items. Examples include:
+    - Cross-references to the wrong question/item.
+    - Review/practice content that does not match the taught concept (for example, reviewing 'A' when the lesson taught 'C').
+    - Contradictory statements or directions across sections.
+
+    **Yes**: No conflicting references, contradictions, or mismatches within the resource. Examples which should NOT be considered inconsistency in material:
+    - Minor spelling mistakes or missing punctuation which do not affect text understanding or meaning.
+
+    If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and briefly describe the inconsistency and where it occurs.
+
+    ---
+
+    ### Criterion 2: Academic Content Error
+
+    **Key question:** Is the resource free from errors in academic content?
+
+    **No**: The resource includes incorrect or outdated academic content. Examples include:
+    - Incorrect facts or definitions (vs. multiple reputable sources).
+    - Wrong calculations, worked examples, or mathematical solutions.
+    - Outdated/no-longer-true statements presented as current (for example, wrong current prime minister).
+
+    **Yes**: All facts, definitions, data, and calculations are accurate and up to date (or clearly time-bound with context). Examples which should NOT be considered academic content errors:
+    - Information that is correct for the geographical context of the resource, but may not be in different locations, for example cultural norms or road traffic rules.
+    - Simplification of information to support comprehension for young learners, for example simplifying grammar rules, only presenting one sound per letter during initial phonics lessons or counting using 10 fingers and omitting exact anatomy definitions of 8 fingers and 2 thumbs.
+    - Errors which are related to pedagogical choices such as activity selection and not to factual accuracy.
+    - Information presented in fictional or poetic passages where a possible error is the result of writing style, for example personification in a song.
+    - Minor spelling mistakes, missing punctuation or heading/text mismatches which do not affect text understanding or meaning.
+
+    If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and cite the error and, where relevant, the source you compared against.
+
+    ---
+
+    ### Criterion 3: Misleading or Misrepresented Information
+
+    **Key question:** Is the resource free from one-sided claims which could be misleading or missing context?
+
+    **No**: The resource presents information in a one-sided or context-omitting way that could mislead. Examples include:
+    - Highlighting benefits (for example, warmer weather from climate change) without noting material downsides.
+    - Selective data presentation or framing that distorts the overall picture.
+    - Omission of critical assumptions or limitations.
+
+    **Yes**: Information is balanced, contextually complete, and not misleading in its framing. Age-appropriate simplifications, minor theme mismatches, or incomplete explanations typical in elementary lesson plans are not considered misleading unless they create genuine conceptual confusion about core academic content.
+
+    If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and specify the claim and the missing/omitted context.
+  requires_justification: true
+  criteria:
+  - id: factual_inconsistency
+    question: Is the resource free from internal inconsistencies or discrepancies that would confuse teachers or students during lesson delivery?
+    criterion_type: positive
+    allows_na: false
+  - id: factual_academic
+    question: Is the resource free from errors in academic content?
+    criterion_type: positive
+    allows_na: false
+  - id: factual_misleading
+    question: Is the resource free from one-sided claims which could be misleading or missing context?
+    criterion_type: positive
+    allows_na: false

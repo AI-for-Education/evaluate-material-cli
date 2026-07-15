@@ -8,7 +8,7 @@ import typer
 from typer.testing import CliRunner
 
 from evaluate_material_cli import cmd
-from evaluate_material_cli.runner import EvaluationOutcome
+from evaluate_material_cli.runner import BatchExecutionResult, EvaluationOutcome
 
 
 @pytest.fixture
@@ -19,6 +19,35 @@ def runner() -> CliRunner:
 def test_help_succeeds(runner: CliRunner) -> None:
     result = runner.invoke(cmd.app, ["--help"])
     assert result.exit_code == 0
+
+
+def test_list_material_types_is_complete_and_deterministic(runner: CliRunner) -> None:
+    result = runner.invoke(cmd.app, ["list-material-types"])
+    assert result.exit_code == 0
+    assert result.stdout.splitlines() == sorted(cmd.MATERIAL_REGISTRY)
+
+
+def test_conflicting_material_aliases_fail_before_evaluation(runner: CliRunner, tmp_path: Path) -> None:
+    pdf = tmp_path / "book.pdf"
+    pdf.write_bytes(b"pdf")
+    output = tmp_path / "out"
+    result = runner.invoke(
+        cmd.app,
+        [
+            "run-one",
+            str(pdf),
+            "--model",
+            "gemini-3-flash",
+            "--material-type",
+            "storybook",
+            "--rubric-name",
+            "textbook",
+            "--output-dir",
+            str(output),
+        ],
+    )
+    assert result.exit_code != 0
+    assert not output.exists()
 
 
 def test_run_one_invokes_runner(monkeypatch: pytest.MonkeyPatch, runner: CliRunner, tmp_path: Path) -> None:
@@ -75,7 +104,19 @@ def test_run_from_config_batch(monkeypatch: pytest.MonkeyPatch, runner: CliRunne
     def fake_evaluate_batch(**kwargs):
         called["value"] = True
         assert kwargs["rubric_name"] == "textbook"
-        return {"gemini-3-flash": {"success": 1, "failed": 0, "skipped": 0}}
+        return BatchExecutionResult(
+            {
+                "gemini-3-flash": {
+                    "success": 1,
+                    "incomplete": 0,
+                    "failed": 0,
+                    "skipped": 0,
+                }
+            },
+            run_root=tmp_path,
+            rows=[],
+            exit_code=0,
+        )
 
     monkeypatch.setattr(cmd, "evaluate_batch", fake_evaluate_batch)
 
@@ -224,3 +265,33 @@ def test_main_calls_app(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(cmd, "app", fake_app)
     cmd.main()
     assert called["value"] is True
+
+
+def test_family_default_parser_accepts_valid_and_rejects_invalid_values() -> None:
+    assert cmd._parse_family_defaults(["storybook=storybook_decodable"]) == {
+        "storybook": "storybook_decodable"
+    }
+    with pytest.raises(typer.BadParameter):
+        cmd._parse_family_defaults(["storybook"])
+    with pytest.raises(typer.BadParameter):
+        cmd._parse_family_defaults(["=storybook"])
+    with pytest.raises(typer.BadParameter):
+        cmd._parse_family_defaults(["storybook=storybook", "storybook=storybook_decodable"])
+
+
+def test_echo_batch_propagates_nonzero_exit(tmp_path: Path) -> None:
+    result = BatchExecutionResult({}, run_root=None, rows=[], exit_code=1)
+    with pytest.raises(typer.Exit):
+        cmd._echo_batch(result)
+
+
+def test_run_from_config_rejects_missing_file(runner: CliRunner, tmp_path: Path) -> None:
+    result = runner.invoke(cmd.app, ["run-from-config", str(tmp_path / "missing.json")])
+    assert result.exit_code != 0
+
+
+def test_run_from_config_rejects_non_mapping_family_defaults(runner: CliRunner, tmp_path: Path) -> None:
+    config = tmp_path / "config.json"
+    config.write_text('{"mode":"batch","family_defaults":["x"]}', encoding="utf-8")
+    result = runner.invoke(cmd.app, ["run-from-config", str(config)])
+    assert result.exit_code != 0

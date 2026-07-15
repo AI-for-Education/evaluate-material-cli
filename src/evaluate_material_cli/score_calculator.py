@@ -19,9 +19,64 @@ from typing import Any, Literal
 
 from .criteria import (
     CriterionType,
+    load_lesson_plan_criteria,
+    load_lesson_plan_literacy_grammar_criteria,
+    load_lesson_plan_literacy_handwriting_criteria,
+    load_lesson_plan_literacy_phonics_criteria,
+    load_lesson_plan_literacy_reading_comprehension_criteria,
+    load_lesson_plan_literacy_vocabulary_criteria,
+    load_lesson_plan_literacy_writing_criteria,
+    load_lesson_plan_numeracy_criteria,
     load_storybook_criteria,
+    load_storybook_decodable_criteria,
+    load_storybook_picture_adult_criteria,
+    load_storybook_picture_child_criteria,
     load_textbook_criteria,
+    load_textbook_literacy_independent_use_criteria,
+    load_textbook_literacy_teacher_mediated_criteria,
+    load_textbook_numeracy_independent_use_criteria,
+    load_textbook_numeracy_teacher_mediated_criteria,
 )
+
+MaterialType = Literal[
+    "storybook",
+    "storybook_decodable",
+    "storybook_picture_child",
+    "storybook_picture_adult",
+    "textbook",
+    "textbook_numeracy_independent_use",
+    "textbook_numeracy_teacher_mediated",
+    "textbook_literacy_independent_use",
+    "textbook_literacy_teacher_mediated",
+    "lesson_plan",
+    "lesson_plan_numeracy",
+    "lesson_plan_literacy_phonics",
+    "lesson_plan_literacy_vocabulary",
+    "lesson_plan_literacy_grammar",
+    "lesson_plan_literacy_writing",
+    "lesson_plan_literacy_reading_comprehension",
+    "lesson_plan_literacy_handwriting",
+]
+
+CRITERIA_LOADERS: dict[MaterialType, Callable[[], dict[str, Any]]] = {
+    "storybook": load_storybook_criteria,
+    "storybook_decodable": load_storybook_decodable_criteria,
+    "storybook_picture_child": load_storybook_picture_child_criteria,
+    "storybook_picture_adult": load_storybook_picture_adult_criteria,
+    "textbook": load_textbook_criteria,
+    "textbook_numeracy_independent_use": load_textbook_numeracy_independent_use_criteria,
+    "textbook_numeracy_teacher_mediated": load_textbook_numeracy_teacher_mediated_criteria,
+    "textbook_literacy_independent_use": load_textbook_literacy_independent_use_criteria,
+    "textbook_literacy_teacher_mediated": load_textbook_literacy_teacher_mediated_criteria,
+    "lesson_plan": load_lesson_plan_criteria,
+    "lesson_plan_numeracy": load_lesson_plan_numeracy_criteria,
+    "lesson_plan_literacy_phonics": load_lesson_plan_literacy_phonics_criteria,
+    "lesson_plan_literacy_vocabulary": load_lesson_plan_literacy_vocabulary_criteria,
+    "lesson_plan_literacy_grammar": load_lesson_plan_literacy_grammar_criteria,
+    "lesson_plan_literacy_writing": load_lesson_plan_literacy_writing_criteria,
+    "lesson_plan_literacy_reading_comprehension": load_lesson_plan_literacy_reading_comprehension_criteria,
+    "lesson_plan_literacy_handwriting": load_lesson_plan_literacy_handwriting_criteria,
+}
 
 
 class SuitabilityRating(Enum):
@@ -71,6 +126,31 @@ class EvaluationScores:
 
 # Sections to exclude from final score calculation (kept as separate indicators)
 INDICATOR_SECTIONS = {"Bias", "Factual Accuracy"}
+STORYBOOK_MATERIAL_TYPES = {
+    "storybook",
+    "storybook_decodable",
+    "storybook_picture_child",
+    "storybook_picture_adult",
+}
+LESSON_PLAN_MATERIAL_TYPES = {
+    "lesson_plan",
+    "lesson_plan_numeracy",
+    "lesson_plan_literacy_phonics",
+    "lesson_plan_literacy_vocabulary",
+    "lesson_plan_literacy_grammar",
+    "lesson_plan_literacy_writing",
+    "lesson_plan_literacy_reading_comprehension",
+    "lesson_plan_literacy_handwriting",
+}
+UPDATED_TEXTBOOK_MATERIAL_TYPES = {
+    "textbook_numeracy_independent_use",
+    "textbook_numeracy_teacher_mediated",
+    "textbook_literacy_independent_use",
+    "textbook_literacy_teacher_mediated",
+}
+ISSUE_FREE_INDICATOR_MATERIAL_TYPES = (
+    STORYBOOK_MATERIAL_TYPES | LESSON_PLAN_MATERIAL_TYPES | UPDATED_TEXTBOOK_MATERIAL_TYPES
+)
 
 
 def get_suitability_rating(score: float) -> SuitabilityRating:
@@ -181,14 +261,18 @@ def calculate_section_score(
 def extract_bias_factual_indicator(
     section_name: str,
     responses: list[dict],
+    issue_response: str = "Yes",
 ) -> BiasFactualIndicator:
     """Extract bias or factual accuracy indicator from responses.
 
-    For these sections, "Yes" means an issue was found (bad).
+    For legacy indicators, "Yes" means an issue was found. Updated storybook
+    and lesson-plan indicators use issue-free wording, so "No" means an
+    issue was found.
 
     Args:
         section_name: Either "Bias" or "Factual Accuracy".
         responses: List of response dicts.
+        issue_response: Response value that means an issue was found.
 
     Returns:
         BiasFactualIndicator with issues found.
@@ -197,7 +281,7 @@ def extract_bias_factual_indicator(
     has_issues = False
 
     for resp in responses:
-        if resp["response"] == "Yes":
+        if resp["response"] == issue_response:
             has_issues = True
             issue = {
                 "criterion_id": resp["criterion_id"],
@@ -215,22 +299,18 @@ def extract_bias_factual_indicator(
 
 def calculate_scores_from_results(
     results: dict,
-    resource_type: Literal["storybook", "textbook"] = "storybook",
+    resource_type: MaterialType = "storybook",
 ) -> EvaluationScores:
     """Calculate all scores from raw evaluation results.
 
     Args:
         results: Raw evaluation results dict with sections key.
-        resource_type: Either "storybook" or "textbook" to load correct criteria.
+        resource_type: Material type to load correct criteria.
 
     Returns:
         EvaluationScores with all calculated values.
     """
-    # Load criteria definitions
-    if resource_type == "storybook":
-        criteria_loader = load_storybook_criteria
-    else:
-        criteria_loader = load_textbook_criteria
+    criteria_loader = CRITERIA_LOADERS[resource_type]
 
     criterion_type_lookup = _build_criterion_type_lookup(criteria_loader)
 
@@ -241,12 +321,21 @@ def calculate_scores_from_results(
     sections_excluded_na = []
 
     sections_data = results.get("sections", {})
+    indicator_issue_response = "No" if resource_type in ISSUE_FREE_INDICATOR_MATERIAL_TYPES else "Yes"
 
     for section_name, responses in sections_data.items():
         if section_name == "Bias":
-            bias_indicator = extract_bias_factual_indicator(section_name, responses)
+            bias_indicator = extract_bias_factual_indicator(
+                section_name,
+                responses,
+                issue_response=indicator_issue_response,
+            )
         elif section_name == "Factual Accuracy":
-            factual_indicator = extract_bias_factual_indicator(section_name, responses)
+            factual_indicator = extract_bias_factual_indicator(
+                section_name,
+                responses,
+                issue_response=indicator_issue_response,
+            )
         else:
             # Calculate pedagogical section score
             section_score = calculate_section_score(section_name, responses, criterion_type_lookup)
@@ -283,13 +372,13 @@ def calculate_scores_from_results(
 
 def load_and_calculate_scores(
     json_path: Path | str,
-    resource_type: Literal["storybook", "textbook"] = "storybook",
+    resource_type: MaterialType = "storybook",
 ) -> EvaluationScores:
     """Load results from JSON and calculate scores.
 
     Args:
         json_path: Path to the JSON results file.
-        resource_type: Either "storybook" or "textbook".
+        resource_type: Material type.
 
     Returns:
         EvaluationScores with all calculated values.
@@ -530,6 +619,8 @@ def calculate_scores_from_df(df):
             - response (str): "Yes", "No", "N/A", or NaN/None
             - criterion_type (str): "Positive" or "Fail"
             - severity (str, optional): "Minor", "Major", or NaN
+            - material_type (str, optional): used to identify issue-free
+              indicators where "No" means an issue was found
 
     Returns:
         Wide-format pandas DataFrame with one row per (book_name, model),
@@ -548,12 +639,16 @@ def calculate_scores_from_df(df):
     for (book_name, model), group in df.groupby(["book_name", "model"]):
         row = {"book_name": book_name, "model": model}
         section_scores = {}
+        material_type = (
+            str(group["material_type"].dropna().iloc[0]) if "material_type" in group.columns else ""
+        )
+        indicator_issue_response = "No" if material_type in ISSUE_FREE_INDICATOR_MATERIAL_TYPES else "Yes"
 
         for section, sec_df in group.groupby("section"):
             if section in INDICATOR_SECTIONS:
                 # Bias / Factual Accuracy indicator
                 # Use hardcoded column names to match batch_scores_to_dataframe()
-                issues = sec_df[sec_df["response"] == "Yes"]
+                issues = sec_df[sec_df["response"] == indicator_issue_response]
                 has_issues = len(issues) > 0
                 issue_count = len(issues)
                 if section == "Bias":

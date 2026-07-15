@@ -1,0 +1,272 @@
+Topical Interest and Story Structure:
+  name: Topical Interest and Story Structure
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: topical_1
+    question: Does the story encourage perspective-taking, for example through a clear problem, mystery, moral dilemma, or
+      motivation?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_2
+    question: Does the text follow a clear, coherent structure that builds anticipation or reinforcement appropriate to its
+      genre? For narratives, this means a logical story arc with a clear beginning, middle, and end where the main idea or
+      tension is resolved completely and there is no abrupt end.
+    criterion_type: positive
+    allows_na: false
+  - id: topical_3
+    question: Does the text capture and sustain reader engagement throughout the entire book, ensuring interest is a continuous
+      thread rather than limited to a single section or event? The text must maintain momentum from the initial hook to the
+      end (e.g. using narrative suspense, anticipation, or a persistent puzzle). Note that this check should focus on reader
+      interest, but should not consider overall story structure.
+    criterion_type: positive
+    allows_na: false
+  - id: topical_4
+    question: Does the story build reader interest by anchoring the narrative in background knowledge which would be relatable
+      in a child's everyday life (for example, familiar daily routines, recognisable childhood dilemmas, common play scenarios
+      or comparisons to familiar objects such as a complex machine to a bicycle), allowing the learner to personally connect
+      with the events in the text?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_5
+    question: Does it include inclusive or diverse representation (for example, showing more than one culture, language, or
+      disability in the text or illustrations)? (Ignore all front matter, back matter, copyright pages, title pages, and publisher
+      logos. Evaluate ONLY the story text and story illustrations relevant to the learner's reading experience. Do not consider
+      gender for this question).
+    criterion_type: positive
+    allows_na: false
+  - id: topical_6
+    question: Does it include characters of different genders in the text or illustrations? (Characters can include animals.
+      Ignore all front matter, back matter, copyright pages, title pages, and publisher logos. Evaluate ONLY the story text
+      and story illustrations relevant to the learner's reading experience.)
+    criterion_type: positive
+    allows_na: false
+  - id: topical_7
+    question: Does it show emotional resonance related to a problem, activity, desire, or question (for example, friendship,
+      bravery, loss, joy) through actions or visuals rather than explicit labels? Emotions must be clear reactions to the
+      context (for example, joy from a game won) rather than generic, static expressions.
+    criterion_type: positive
+    allows_na: false
+  - id: topical_8
+    question: Does the text use engaging linguistic or participatory features (for example, a strong beat or call-and-response
+      throughout the whole text, or multiple incidents of rhyme, alliteration, or onomatopoeia used to engage the reader)?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_9
+    question: Does at least one character demonstrate a clear change in behaviour, understanding, or emotional state by the
+      resolution (for example, learn a lesson following bad behaviour, overcome a fear, or make a realisation about the world)?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_fail_1
+    question: The text consists of connected sentences but is purely descriptive/expository, OR fails to provide any cognitive
+      or emotional stimulation (for example, it lacks narrative tension, a central problem, or emotional stakes).
+    criterion_type: fail_condition
+    allows_na: false
+  - id: topical_fail_2
+    question: The story lacks a clear beginning, middle, and end, or ends abruptly with no resolution, for example something
+      which is lost has not been found or a quest is incomplete.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: topical_fail_3
+    question: The text only lists or labels items (for example, single words or unrelated sentences per page) without a connected
+      narrative.
+    criterion_type: fail_condition
+    allows_na: false
+Cultural Relevancy:
+  name: Cultural Relevancy
+  allows_na: true
+  gating_question: null
+  section_preface: Use the selected country context provided before the rubric questions.
+  requires_justification: false
+  criteria:
+  - id: cultural_1
+    question: Is the story’s content relatable to a child’s everyday experiences and routines (for example, morning routine,
+      going to school, visiting a shop) when judged against the country selected?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_2
+    question: Are key animals, objects, foods, or other cultural symbols (for example, games, clothing) recognised and included
+      in relatable situations for the chosen country, or are unfamiliar ones clearly explained or shown visually?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_3
+    question: Are BOTH the names of central people AND settings included relevant to the chosen country to aid understanding
+      and identification, or are unfamiliar ones clearly supported by context?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_4
+    question: Does the story actively demonstrate a moral or social lesson aligned with community values relevant to the country
+      selected (for example, kindness, honesty, respect, cooperation) through the narrative outcome, rather than just depicting
+      incidental polite behaviour?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_5
+    question: Does it use locally recognised forms of language for the country selected, either by telling the story in the
+      form of a traditional local story or myth, or by adding local language or well-known expressions?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_6
+    question: If the story is about a different culture or unfamiliar context to the country selected (for example, a Chinese
+      folk tale in a story being considered for an Ethiopian context), are explanations or supporting illustrations of unfamiliar
+      content included or explicit bridges made to allow learners to relate to it (for example, making comparisons to something
+      familiar in the chosen culture)?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_7
+    question: Do the illustrations reflect the selected country (for example, depicting recognisable local architecture, native
+      flora and fauna, culturally appropriate clothing, or familiar daily environments) so that the learner can readily identify
+      with the visuals?
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_fail_1
+    question: The story’s core content, setting, or names are so culturally specific (to a context outside the one selected)
+      that they create a very significant barrier to comprehension, and the story provides no scaffolding (for example, analogies,
+      definitions, or clear visual cues) to make them accessible.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: cultural_fail_2
+    question: The story has no recognisable human or cultural connections (for example, abstract worlds or characters acting
+      without relatable motives). This fail does NOT apply to fantasy stories where characters have clearly recognisable human
+      motivations (e.g., a story about a dragon who wants to make friends).
+    criterion_type: fail_condition
+    allows_na: false
+Opportunities for Discussion:
+  name: Opportunities for Discussion
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: discussion_1
+    question: Does the story include events, themes, or dilemmas that can prompt rich discussion?
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_2
+    question: Does the text include emotionally charged or surprising events that invite discussion or reflection?
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_3
+    question: Do the illustrations include significant emotional or contextual details that could reasonably prompt discussion
+      or reflection (for example, facial expression, body language, indications of time and place, the presence of additional
+      clues not in the text or detailed physical attributes that encourage observation and comparison)?
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_4
+    question: Does the book include explicit adult or teacher guidance (for example, questions, reading tips, or reflective
+      prompts), which is clearly linked to the story rather than being generic? Generic guidance should score 'No' here.
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_5
+    question: If adult discussion prompts or questions are present, are the majority designed to promote higher-order thinking
+      (for example, inference, empathy, reasoning, prediction) (answer ‘No’ if no discussion questions are present)?
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_fail_1
+    question: There are no meaningful opportunities for discussion in the story or illustrations. For example, the book is
+      purely a mechanical reading exercise with no cohesive narrative arc or theme development.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: discussion_fail_2
+    question: The book contains only single words or labels per page.
+    criterion_type: fail_condition
+    allows_na: false
+Level and Complexity of Text:
+  name: Level and Complexity of Text
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: level_1
+    question: Is most vocabulary familiar and age appropriate for a Grade 1–3 (aged 6–9) child, with few uncommon words, only
+      small amounts of basic implied information and limited use of idioms, metaphors, or colloquialisms (for example, “run
+      out of time”) that may confuse learners despite using simple words? Score 'yes' if the vocabulary is consistent in the
+      majority of areas mentioned. Minor deviations in one area should not mean a book scores a 'no'.
+    criterion_type: positive
+    allows_na: false
+  - id: level_2
+    question: Are punctuation, grammar, and capitalisation accurate and consistent?
+    criterion_type: positive
+    allows_na: false
+  - id: level_3
+    question: Are the themes, concepts, and emotional demands appropriate for Grade 1–3 learners (approx. ages 6–9)? The content
+      must be grounded in the child’s likely world knowledge (for example, family, school, play) rather than requiring adult
+      maturity to understand.
+    criterion_type: positive
+    allows_na: false
+  - id: level_fail_1
+    question: The story contains multiple significant punctuation, grammar, or capitalisation errors (not stylistic).
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_2
+    question: The font or spacing makes text visually impossible or almost impossible to read or decode.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_3
+    question: Archaic or obsolete language is widespread or necessary to understand the story.
+    criterion_type: fail_condition
+    allows_na: false
+Use of Illustrations:
+  name: Use of Illustrations
+  allows_na: false
+  gating_question: null
+  section_preface: For this section, ignore all front matter, back matter, copyright pages, title pages, and publisher logos.
+    Evaluate ONLY the story text and story illustrations relevant to the learner's reading experience.
+  requires_justification: false
+  criteria:
+  - id: illustrations_1
+    question: Does every story page or double page spread include an illustration?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_2
+    question: Where illustrations are present, do they depict the content described in the text on the same page or spread,
+      without contradicting or omitting key elements?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_3
+    question: Do the illustrations enhance the meaning in the text rather than repeat it (by adding emotion, atmosphere, symbolism,
+      or narrative context)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_4
+    question: Are all images visually appealing, utilising either high-quality colour or intentional, well-executed monochrome
+      (such as high-contrast grayscale or black-and-white)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_5
+    question: Do the illustrations include sufficient details and context to aid comprehension (for example, clear facial
+      expressions where characters are present, environmental details, visual cues)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_6
+    question: Is the illustration style consistent across the book (e.g. technique, palette, line work, and level of detail),
+      suggesting a single artistic vision rather than illustrations drawn from different artists or sources? Score 'yes',
+      if the illustrations are consistent in the majority of the dimensions listed above. Minor deviations in one area do
+      not disrupt the single artistic vision.
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_7
+    question: Are recurring visual elements (characters, settings, objects, or motifs) consistent across the book, such that
+      a young reader could reliably identify them as the same element when they reappear? For characters specifically, this
+      includes physical features, clothing, and relative proportions.
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_8
+    question: Are illustrations free from visible errors (awkward poses, missing parts, distortions, or splits across pages
+      where this was not intended)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_fail_1
+    question: Several two-page spreads lack an illustration.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: illustrations_fail_2
+    question: Multiple illustrations are highly confusing, contradictory, or misleading.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: illustrations_fail_3
+    question: Multiple illustrations are irrelevant or of such poor quality they hinder comprehension.
+    criterion_type: fail_condition
+    allows_na: false

@@ -1,0 +1,35 @@
+Literacy Subject-Specific Checks - Writing Composition:
+  name: Literacy Subject-Specific Checks - Writing Composition
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: literacy_writing_1
+    question: Does the lesson plan include explicit, direct instruction where the teacher clearly models the target writing skill (for example, demonstrating writing a strong topic sentence, thinking aloud while drafting an introduction, or showing how to revise a run-on sentence) before expecting students to do it themselves?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_writing_2
+    question: Does the lesson plan include a guided practice phase (a "we do" step) where the teacher and students compose writing together (for example, co-constructing a sentence, paragraph, or applying the target writing skill collaboratively) before students write independently?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_writing_3
+    question: Is there oral rehearsal or planning before students begin writing (for example, talking or planning the sentence or idea aloud before committing it to paper)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_writing_4
+    question: Does the task require students to compose their own meaning, generating ideas, sentences, or a text, rather than only copying, tracing, or gap-filling?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_writing_5
+    question: Is transcription supported so it does not bottleneck composition (for example, spelling or handwriting help, word banks, or scaffolds that free attention for ideas)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_writing_fail_1
+    question: The "writing" is limited to copying, tracing, or gap-filling, with no composition of the student's own meaning.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: literacy_writing_fail_2
+    question: The lesson teaches or models incorrect content as if it were correct (for example, a spelling). Errors deliberately included for students to find or correct do not count.
+    criterion_type: fail_condition
+    allows_na: false
