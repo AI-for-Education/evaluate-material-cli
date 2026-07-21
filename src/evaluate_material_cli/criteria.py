@@ -1,8 +1,7 @@
 """Unified criteria module: Pydantic models and YAML loader for rubrics.
 
-Replaces storybook_binary_criteria.py and textbook_binary_criteria.py with
-a single module that loads rubric definitions from YAML files and validates
-them with Pydantic models.
+Loads legacy storybook, textbook, and lesson-plan rubric definitions from YAML
+files and validates them with Pydantic models.
 """
 
 from enum import Enum
@@ -71,12 +70,19 @@ def load_rubric(path: Path) -> dict[str, Section]:
 
 def load_storybook_criteria() -> dict[str, Section]:
     """Load the storybook binary evaluation criteria from YAML."""
-    return load_rubric(_RUBRICS_DIR / "storybook.yaml")
+    sections = load_rubric(_RUBRICS_DIR / "storybook.yaml")
+    sections.update(load_rubric(_RUBRICS_DIR / "storybook_common.yaml"))
+    return sections
 
 
 def load_textbook_criteria() -> dict[str, Section]:
     """Load the textbook binary evaluation criteria from YAML."""
     return load_rubric(_RUBRICS_DIR / "textbook.yaml")
+
+
+def load_lesson_plan_criteria() -> dict[str, Section]:
+    """Load the legacy lesson-plan binary evaluation criteria from YAML."""
+    return load_rubric(_RUBRICS_DIR / "lesson_plan.yaml")
 
 
 def get_all_criteria(sections: dict[str, Section]) -> list[Criterion]:

@@ -27,7 +27,7 @@ def test_run_one_invokes_runner(monkeypatch: pytest.MonkeyPatch, runner: CliRunn
     output_path = tmp_path / "out.json"
 
     def fake_evaluate_one(**kwargs):
-        assert kwargs["rubric_name"] == "storybook"
+        assert kwargs["material_type"] == "storybook"
         assert kwargs["model_name"] == "gemini-3-flash"
         return EvaluationOutcome(success=True, output_path=output_path, payload={"sections": {}})
 
@@ -40,11 +40,37 @@ def test_run_one_invokes_runner(monkeypatch: pytest.MonkeyPatch, runner: CliRunn
             str(pdf_path),
             "--model",
             "gemini-3-flash",
-            "--rubric-name",
+            "--material-type",
             "storybook",
             "--output-dir",
             str(tmp_path),
             "--quiet",
+        ],
+    )
+
+    assert result.exit_code == 0
+
+
+def test_run_one_accepts_legacy_lesson_plan_material(
+    monkeypatch: pytest.MonkeyPatch, runner: CliRunner, tmp_path: Path
+) -> None:
+    pdf_path = tmp_path / "lesson.pdf"
+    pdf_path.write_bytes(b"%PDF-1.4\n%stub")
+
+    def fake_evaluate_one(**kwargs):
+        assert kwargs["material_type"] == "lesson_plan"
+        return EvaluationOutcome(success=True, output_path=tmp_path / "out.json", payload={"sections": {}})
+
+    monkeypatch.setattr(cmd, "evaluate_one", fake_evaluate_one)
+    result = runner.invoke(
+        cmd.app,
+        [
+            "run-one",
+            str(pdf_path),
+            "--model",
+            "gemini-3-flash",
+            "--material-type",
+            "lesson_plan",
         ],
     )
 
@@ -62,7 +88,7 @@ def test_run_from_config_batch(monkeypatch: pytest.MonkeyPatch, runner: CliRunne
                 "mode": "batch",
                 "input_dir": str(input_dir),
                 "models": ["gemini-3-flash"],
-                "rubric_name": "textbook",
+                "material_type": "textbook",
                 "output_dir": str(tmp_path / "outputs"),
                 "verbose": False,
             }
@@ -74,7 +100,7 @@ def test_run_from_config_batch(monkeypatch: pytest.MonkeyPatch, runner: CliRunne
 
     def fake_evaluate_batch(**kwargs):
         called["value"] = True
-        assert kwargs["rubric_name"] == "textbook"
+        assert kwargs["material_type"] == "textbook"
         return {"gemini-3-flash": {"success": 1, "failed": 0, "skipped": 0}}
 
     monkeypatch.setattr(cmd, "evaluate_batch", fake_evaluate_batch)
@@ -197,7 +223,7 @@ def test_run_from_config_one_mode(monkeypatch: pytest.MonkeyPatch, runner: CliRu
 
     def fake_evaluate_one(**kwargs):
         called["value"] = True
-        assert kwargs["rubric_name"] == "storybook"
+        assert kwargs["material_type"] == "storybook"
         return EvaluationOutcome(success=True, output_path=tmp_path / "x.json", payload={"sections": {}})
 
     monkeypatch.setattr(cmd, "evaluate_one", fake_evaluate_one)
@@ -211,7 +237,7 @@ def test_run_batch_function_rejects_empty_models(tmp_path: Path) -> None:
         cmd.run_batch(
             input_dir=tmp_path,
             models=[],
-            rubric_name="storybook",
+            material_type="storybook",
         )
 
 

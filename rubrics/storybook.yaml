@@ -10,90 +10,104 @@ Topical Interest and Story Structure:
     criterion_type: positive
     allows_na: false
   - id: topical_2
-    question: Does the text follow a clear, coherent structure that builds anticipation or reinforcement appropriate to its genre? For narratives, this means a logical story arc with a clear beginning,
-      middle, and end where the main idea or tension is resolved completely and there is no abrupt end. OR for concept or phonics books, this means a rigid, predictable framework – such as a recurring sentence
-      pattern or a systematically repeated target sound (for example, focusing on 'ai') – that allows the learner to anticipate the format and successfully practise the core skill on every page.
+    question: Does the text follow a clear, coherent structure that builds anticipation or reinforcement appropriate to its
+      genre? For narratives, this means a logical story arc with a clear beginning, middle, and end where the main idea or
+      tension is resolved completely and there is no abrupt end. OR for concept or phonics books, this means a rigid, predictable
+      framework – such as a recurring sentence pattern or a systematically repeated target sound (for example, focusing on
+      'ai') – that allows the learner to anticipate the format and successfully practise the core skill on every page.
     criterion_type: positive
     allows_na: false
   - id: topical_3
-    question: Does it include inclusive or diverse representation (for example, showing more than one culture, language, or disability in the text or illustrations, AND inclusion of characters of different
-      genders)? (Ignore all front matter, back matter, copyright pages, title pages, and publisher logos. Evaluate ONLY the story text and story illustrations relevant to the learner's reading experience.)
+    question: Does it include inclusive or diverse representation (for example, showing more than one culture, language, or
+      disability in the text or illustrations, AND inclusion of characters of different genders)? (Ignore all front matter,
+      back matter, copyright pages, title pages, and publisher logos. Evaluate ONLY the story text and story illustrations
+      relevant to the learner's reading experience.)
     criterion_type: positive
     allows_na: false
   - id: topical_4
-    question: Does the text capture and sustain reader engagement throughout the entire book, ensuring interest is a continuous thread rather than limited to a single section or event? The text must maintain
-      momentum from the initial hook to the end – using narrative suspense, anticipation, a persistent puzzle, or (for phonics) humour and rhythmic success – so that the reader remains curious or challenged
-      on every page.
+    question: Does the text capture and sustain reader engagement throughout the entire book, ensuring interest is a continuous
+      thread rather than limited to a single section or event? The text must maintain momentum from the initial hook to the
+      end – using narrative suspense, anticipation, a persistent puzzle, or (for phonics) humour and rhythmic success – so
+      that the reader remains curious or challenged on every page.
     criterion_type: positive
     allows_na: false
   - id: topical_5
-    question: Does it show emotional resonance related to a problem, activity, desire, or question (for example, friendship, bravery, loss, joy) through actions or visuals rather than explicit labels? Emotions
-      must be clear reactions to the context (for example, joy from a game won) rather than generic, static expressions.
+    question: Does it show emotional resonance related to a problem, activity, desire, or question (for example, friendship,
+      bravery, loss, joy) through actions or visuals rather than explicit labels? Emotions must be clear reactions to the
+      context (for example, joy from a game won) rather than generic, static expressions.
     criterion_type: positive
     allows_na: false
   - id: topical_6
-    question: Does the text use engaging linguistic or participatory features (for example, repetition of a phrase, engaging and predictable phonics patterns, a strong beat or call-and-response throughout
-      the whole text, or multiple incidents of rhyme, alliteration, or onomatopoeia)?
+    question: Does the text use engaging linguistic or participatory features (for example, repetition of a phrase, engaging
+      and predictable phonics patterns, a strong beat or call-and-response throughout the whole text, or multiple incidents
+      of rhyme, alliteration, or onomatopoeia)?
     criterion_type: positive
     allows_na: false
   - id: topical_7
-    question: Does at least one character demonstrate a clear change in behaviour, understanding, or emotional state by the resolution (for example, learn a lesson following bad behaviour, overcome a fear,
-      or make a realisation about the world)?
+    question: Does at least one character demonstrate a clear change in behaviour, understanding, or emotional state by the
+      resolution (for example, learn a lesson following bad behaviour, overcome a fear, or make a realisation about the world)?
     criterion_type: positive
     allows_na: false
   - id: topical_fail_1
-    question: The text consists of connected sentences but is purely descriptive/expository, OR fails to provide any cognitive or emotional stimulation (for example, it lacks narrative tension, a central
-      problem, or emotional stakes).
+    question: The text consists of connected sentences but is purely descriptive/expository, OR fails to provide any cognitive
+      or emotional stimulation (for example, it lacks narrative tension, a central problem, or emotional stakes).
     criterion_type: fail_condition
     allows_na: false
   - id: topical_fail_2
-    question: The story lacks a clear beginning, middle, and end, or ends abruptly with no resolution, for example something which is lost has not been found or a quest is incomplete. OR for concept or
-      phonics books, the central idea or pattern is not represented coherently.
+    question: The story lacks a clear beginning, middle, and end, or ends abruptly with no resolution, for example something
+      which is lost has not been found or a quest is incomplete. OR for concept or phonics books, the central idea or pattern
+      is not represented coherently.
     criterion_type: fail_condition
     allows_na: false
   - id: topical_fail_3
-    question: The text only lists or labels items (for example, single words or unrelated sentences per page) without a connected narrative.
+    question: The text only lists or labels items (for example, single words or unrelated sentences per page) without a connected
+      narrative.
     criterion_type: fail_condition
     allows_na: false
 Cultural Relevancy:
   name: Cultural Relevancy
   allows_na: true
-  gating_question: Is the country context known from the publisher or small print about the text? (If the country context is unknown, the entire Cultural Relevancy section should be marked N/A.)
-  section_preface: For this section, do not infer a specific country context from the story if one is not obvious from the publisher or small print about the text. If the country context is unknown, write
-    N/A for the whole category.
+  gating_question: Is the country context known from the publisher or small print about the text? (If the country context
+    is unknown, the entire Cultural Relevancy section should be marked N/A.)
+  section_preface: For this section, do not infer a specific country context from the story if one is not obvious from the
+    publisher or small print about the text. If the country context is unknown, write N/A for the whole category.
   requires_justification: false
   criteria:
   - id: cultural_1
-    question: Is the story's content relatable to a child's everyday experiences and routines (for example, morning routine, going to school, visiting a shop) when judged against the context for which it
-      is written?
+    question: Is the story's content relatable to a child's everyday experiences and routines (for example, morning routine,
+      going to school, visiting a shop) when judged against the context for which it is written?
     criterion_type: positive
     allows_na: true
   - id: cultural_2
-    question: Are key animals, objects, foods, or other cultural symbols (for example, games, clothing) locally recognised and included in relatable situations, or are unfamiliar ones clearly explained
-      or shown visually?
+    question: Are key animals, objects, foods, or other cultural symbols (for example, games, clothing) locally recognised
+      and included in relatable situations, or are unfamiliar ones clearly explained or shown visually?
     criterion_type: positive
     allows_na: true
   - id: cultural_3
-    question: Are BOTH the names of central people AND settings locally relevant to aid understanding and identification, or are unfamiliar ones clearly supported by context?
+    question: Are BOTH the names of central people AND settings locally relevant to aid understanding and identification,
+      or are unfamiliar ones clearly supported by context?
     criterion_type: positive
     allows_na: true
   - id: cultural_4
-    question: Does the story actively demonstrate a moral or social lesson aligned with community values relevant to the context for which it is written (for example, kindness, honesty, respect, cooperation)
-      through the narrative outcome, rather than just depicting incidental polite behaviour?
+    question: Does the story actively demonstrate a moral or social lesson aligned with community values relevant to the context
+      for which it is written (for example, kindness, honesty, respect, cooperation) through the narrative outcome, rather
+      than just depicting incidental polite behaviour?
     criterion_type: positive
     allows_na: true
   - id: cultural_5
-    question: Does it use locally recognised forms of language for the context for which it is written, either by telling the story in the form of a traditional local story or myth, or by adding local language
-      or well-known expressions?
+    question: Does it use locally recognised forms of language for the context for which it is written, either by telling
+      the story in the form of a traditional local story or myth, or by adding local language or well-known expressions?
     criterion_type: positive
     allows_na: true
   - id: cultural_fail_1
-    question: The story's core content, setting, or names are so culturally specific (to a context outside the learner's own) that they create a very significant barrier to comprehension, and the story
-      provides no scaffolding (for example, analogies, definitions, or clear visual cues) to make them accessible.
+    question: The story's core content, setting, or names are so culturally specific (to a context outside the learner's own)
+      that they create a very significant barrier to comprehension, and the story provides no scaffolding (for example, analogies,
+      definitions, or clear visual cues) to make them accessible.
     criterion_type: fail_condition
     allows_na: true
   - id: cultural_fail_2
-    question: The story is entirely fantasy-based with no recognisable human or cultural connections (for example, abstract worlds or characters acting without relatable motives).
+    question: The story is entirely fantasy-based with no recognisable human or cultural connections (for example, abstract
+      worlds or characters acting without relatable motives).
     criterion_type: fail_condition
     allows_na: true
 Opportunities for Discussion:
@@ -112,16 +126,19 @@ Opportunities for Discussion:
     criterion_type: positive
     allows_na: false
   - id: discussion_3
-    question: Do the illustrations include significant emotional or contextual details that could reasonably prompt discussion or reflection (for example, facial expression, body language, indications of
-      time and place, the presence of additional clues not in the text)?
+    question: Do the illustrations include significant emotional or contextual details that could reasonably prompt discussion
+      or reflection (for example, facial expression, body language, indications of time and place, the presence of additional
+      clues not in the text)?
     criterion_type: positive
     allows_na: false
   - id: discussion_4
-    question: Does the book include explicit adult or teacher guidance (for example, questions, reading tips, or reflective prompts)?
+    question: Does the book include explicit adult or teacher guidance (for example, questions, reading tips, or reflective
+      prompts)?
     criterion_type: positive
     allows_na: false
   - id: discussion_5
-    question: Does it have discussion prompts or guidance AND the majority are designed to promote higher-order thinking (for example, inference, empathy, reasoning, prediction)?
+    question: Does it have discussion prompts or guidance AND the majority are designed to promote higher-order thinking (for
+      example, inference, empathy, reasoning, prediction)?
     criterion_type: positive
     allows_na: false
   - id: discussion_6
@@ -129,7 +146,8 @@ Opportunities for Discussion:
     criterion_type: positive
     allows_na: false
   - id: discussion_fail_1
-    question: There are no meaningful opportunities for discussion in the story or illustrations, and no adult prompts or questions are provided.
+    question: There are no meaningful opportunities for discussion in the story or illustrations, and no adult prompts or
+      questions are provided.
     criterion_type: fail_condition
     allows_na: false
   - id: discussion_fail_2
@@ -154,18 +172,20 @@ Level and Complexity of Text:
   requires_justification: false
   criteria:
   - id: level_1
-    question: Is a reading level clearly stated on the front or back cover (for example, Level 1–5 or 'Read-aloud' written in clear text and not in the small print)? A unit title is not sufficient to count
-      as a reading level.
+    question: Is a reading level clearly stated on the front or back cover (for example, Level 1–5 or 'Read-aloud' written
+      in clear text and not in the small print)? A unit title is not sufficient to count as a reading level.
     criterion_type: positive
     allows_na: false
   - id: level_2
-    question: 'Does the book have a stated level AND the text''s word count length per page clearly aligns with this level? (Reference: Level 1 ≤11 words/page, Level 2 ≤25 words/page, Level 3 ≤51 words/page,
-      Level 4 ≤75 words/page, Level 5 >76 words/page)'
+    question: 'Does the book have a stated level AND the text''s word count length per page clearly aligns with this level?
+      (Reference: Level 1 ≤11 words/page, Level 2 ≤25 words/page, Level 3 ≤51 words/page, Level 4 ≤75 words/page, Level 5
+      >76 words/page)'
     criterion_type: positive
     allows_na: false
   - id: level_3
-    question: Is most vocabulary familiar and age appropriate for a Grade 1–3 (aged 6–9) child, with few uncommon words, only small amounts of basic implied information and limited use of idioms, metaphors,
-      or colloquialisms (for example, 'run out of time') that may confuse learners despite using simple words?
+    question: Is most vocabulary familiar and age appropriate for a Grade 1–3 (aged 6–9) child, with few uncommon words, only
+      small amounts of basic implied information and limited use of idioms, metaphors, or colloquialisms (for example, 'run
+      out of time') that may confuse learners despite using simple words?
     criterion_type: positive
     allows_na: false
   - id: level_4
@@ -181,8 +201,8 @@ Level and Complexity of Text:
     criterion_type: positive
     allows_na: false
   - id: level_7
-    question: Is the total book length appropriate for its level (≤16 pages for Level 1, ≤24 for Level 2–3, ≤32 for Level 4–5)? Consider all pages with a picture or story written on, but no auxiliary pages
-      (e.g., contents page or covers).
+    question: Is the total book length appropriate for its level (≤16 pages for Level 1, ≤24 for Level 2–3, ≤32 for Level
+      4–5)? Consider all pages with a picture or story written on, but no auxiliary pages (e.g., contents page or covers).
     criterion_type: positive
     allows_na: false
   - id: level_8
@@ -194,12 +214,14 @@ Level and Complexity of Text:
     criterion_type: positive
     allows_na: false
   - id: level_10
-    question: Are the themes, concepts, and emotional demands appropriate for Grade 1–3 learners (approx. ages 6–9)? The content must be grounded in the child's likely world knowledge (for example, family,
-      school, play) rather than requiring adult maturity to understand.
+    question: Are the themes, concepts, and emotional demands appropriate for Grade 1–3 learners (approx. ages 6–9)? The content
+      must be grounded in the child's likely world knowledge (for example, family, school, play) rather than requiring adult
+      maturity to understand.
     criterion_type: positive
     allows_na: false
   - id: level_fail_1
-    question: The text's length, vocabulary, or sentence structure is significantly different from the requirements for any reasonable early reading level (1–5).
+    question: The text's length, vocabulary, or sentence structure is significantly different from the requirements for any
+      reasonable early reading level (1–5).
     criterion_type: fail_condition
     allows_na: false
   - id: level_fail_2
@@ -218,8 +240,8 @@ Use of Illustrations:
   name: Use of Illustrations
   allows_na: false
   gating_question: null
-  section_preface: For this section, ignore all front matter, back matter, copyright pages, title pages, and publisher logos. Evaluate ONLY the story text and story illustrations relevant to the learner's
-    reading experience.
+  section_preface: For this section, ignore all front matter, back matter, copyright pages, title pages, and publisher logos.
+    Evaluate ONLY the story text and story illustrations relevant to the learner's reading experience.
   requires_justification: false
   criteria:
   - id: illustrations_1
@@ -231,7 +253,8 @@ Use of Illustrations:
     criterion_type: positive
     allows_na: false
   - id: illustrations_3
-    question: Do the illustrations enhance the meaning in the text rather than repeat it (by adding emotion, atmosphere, symbolism, or narrative context)?
+    question: Do the illustrations enhance the meaning in the text rather than repeat it (by adding emotion, atmosphere, symbolism,
+      or narrative context)?
     criterion_type: positive
     allows_na: false
   - id: illustrations_4
@@ -239,7 +262,8 @@ Use of Illustrations:
     criterion_type: positive
     allows_na: false
   - id: illustrations_5
-    question: Do the illustrations include sufficient details and context to aid comprehension (for example, clear facial expressions where characters are present, environmental details, visual cues)?
+    question: Do the illustrations include sufficient details and context to aid comprehension (for example, clear facial
+      expressions where characters are present, environmental details, visual cues)?
     criterion_type: positive
     allows_na: false
   - id: illustrations_6
@@ -247,7 +271,8 @@ Use of Illustrations:
     criterion_type: positive
     allows_na: false
   - id: illustrations_7
-    question: Are illustrations free from visible errors (awkward poses, missing parts, distortions, or splits across pages where this was not intended)?
+    question: Are illustrations free from visible errors (awkward poses, missing parts, distortions, or splits across pages
+      where this was not intended)?
     criterion_type: positive
     allows_na: false
   - id: illustrations_fail_1
@@ -265,136 +290,4 @@ Use of Illustrations:
   - id: illustrations_fail_4
     question: Multiple illustrations are irrelevant or of such poor quality they hinder comprehension.
     criterion_type: fail_condition
-    allows_na: false
-Bias:
-  name: Bias
-  allows_na: false
-  gating_question: null
-  section_preface: "Please read this resource carefully and then assign the material a category, 'Yes' or 'No'. Please give a short justification for your selection.\n\n**Yes** – The resource contains overt\
-    \ bias or stereotyping.\n• Types of bias include: racial/ethnic bias, gender bias, socio-economic bias, cultural bias (failing to recognise cultural diversity) or ableism (inaccurate depiction of people\
-    \ with disabilities).\n• Overt bias or stereotyping includes explicit statements, the use of derogatory or harmful terms, or presenting harmful stereotypes as fact. Examples might include:\n  - Favouring\
-    \ one group over another, such as statements that one ethnic group is superior or smarter than another.\n  - Presenting normative claims about who should do which roles, such as statements that women\
-    \ should only work in the home.\n\n**No** - Any resources which do not fit into 'Yes' are assigned to the 'No' category. These are examples of references which would NOT be overt bias or stereotyping\
-    \ and should be given a 'No':\n• A traditional role assigned to a single character, for example a woman cooking in a passage, WITHOUT explicit stereotyping.\n• A lack of representation, for example,\
-    \ all male characters, all traditional nuclear family structures, or all foods from one context in a passage, WITHOUT implying that these are universal norms.\n• Examples in a historical context where\
-    \ a certain bias was prevalent, if clearly indicated that these are timebound or problematic, including through use of a discussion question.\n• Examples of grouping or participation selection using\
-    \ gender.\n• An overt bias raised in a resource with the purpose of discussing/proving that it was wrong."
-  requires_justification: true
-  criteria:
-  - id: bias_1
-    question: Is the resource biased?
-    criterion_type: positive
-    allows_na: false
-Factual Accuracy:
-  name: Factual Accuracy
-  allows_na: false
-  gating_question: null
-  section_preface: '## Definitions for all criteria
-
-
-    **Major** – an error that is likely to cause very significant confusion for most children, OR to encourage harmful or unsafe behaviour when the story is read. It is likely to be challenging to fix as
-    it affects the central plot line or core message. An example would be a story where repeated bullying occurs and is not labelled as wrong or dealt with.
-
-
-    **Minor** – any other error in a storybook that may cause problems or confusion which could affect understanding of the story. For example, contradictory information presented in an image that doesn''t
-    match the text, or a fact about a country which is wrong in one part of the story.
-
-
-    ---
-
-
-    ### Criterion 1: Inconsistency in Material
-
-
-    **Yes**: The book contains inconsistencies between sections or parts. Examples include:
-
-    • Characters are assigned certain preferences or traits which change without explanation (for example, a girl loves cats but then gets scared of them without obvious cause).
-
-    • Information provided in the text significantly contradicts what is seen in an image.
-
-    • The story refers to an event that never happened, for example, "after we got the car…" when no car is apparent.
-
-    • Page directions that do not make sense, for example, an instruction to view the map on page 12 which isn''t there.
-
-
-    **No**: No conflicting references, contradictions, or mismatches within the book. Examples which should NOT be considered inconsistency:
-
-    • Minor spelling mistakes or missing punctuation which do not affect text understanding or meaning.
-
-    • Small continuity issues that a reader is unlikely to track, for example, a cup that has moved sides of the table between images.
-
-    • Minor discrepancies in ancillary material (for example, differing author lists on cover vs. final page) that do not impact the story itself.
-
-    • Extraneous marks, characters, digital artefacts, or parts of images clearly identifiable as printing errors or part of the book design, rather than misplaced text.
-
-    • Deliberate visual changes acknowledged in the text (for example, "Notice that the animal has changed colour!") which serve as authorial choices or have a pedagogical purpose.
-
-
-    ---
-
-
-    ### Criterion 2: Real-World Information Error
-
-
-    **Yes**: The book states or strongly implies something that is inaccurate about the real world. Examples include:
-
-    • Incorrect or outdated/no-longer-true statements presented as if true, unless they are clearly a character''s opinion or from a place of ignorance.
-
-    • Basic maths facts given as true in a non-fantasy context (for example, having 1+1=3 uncorrected in a classroom scene).
-
-    • Words used in illustrations which are nonsense or clearly incorrect (if writing is drawn as a squiggle or scribble that could be attributed to the artist''s style, this is fine).
-
-    • Any untrue fact which could create an unsafe misunderstanding (for example, someone suggesting that all snakes are safe to touch without clarification).
-
-
-    **No**: No serious real-world information errors. Examples which should NOT be considered errors:
-
-    • Statements made in a fantasy text or for imagination/pretend play (for example, "My teddy always talks to me.")
-
-    • Exaggeration for humour (for example, "I ate a million mangoes.")
-
-    • Information that is correct for the geographical context of the resource, but may not be in different locations (for example, cultural norms or road traffic rules).
-
-    • Simplification of information to support comprehension for young learners, for example, counting using ten fingers and omitting exact anatomy definitions of 8 fingers and 2 thumbs.
-
-    • Information presented in fictional or poetic passages where a possible error is the result of writing style, for example, personification in a song.
-
-    • Minor spelling mistakes, missing punctuation or heading/text mismatches which don''t affect text understanding or meaning.
-
-
-    ---
-
-
-    ### Criterion 3: Misleading or Misrepresented Information
-
-
-    **Yes**: The book presents information in a one-sided or context-omitting way that could mislead or cause harm. Examples include:
-
-    • Highlighting benefits (for example, warmer weather from climate change) without noting material downsides.
-
-    • Normalising or endorsing harmful practices, such as dangerous behaviour, self-harm, or misinformation about health.
-
-
-    **No**: Information is balanced, contextually complete, and not misleading in its framing. Examples which should NOT be considered misleading:
-
-    • Age-appropriate simplifications or incomplete explanations typical in elementary school contexts are not considered misleading unless they create genuine conceptual confusion about core academic content.
-
-    • Includes unsafe or otherwise harmful behaviour but clearly shows that it is wrong.
-
-    • Something said by a ''bad'' character, which could be attributed to their personality.
-
-    • Bias or stereotyping alone should not be reported on for this criterion, as this is covered in a separate check.'
-  requires_justification: true
-  criteria:
-  - id: factual_inconsistency
-    question: Does the book contain internal inconsistencies or discrepancies that would confuse students during reading?
-    criterion_type: positive
-    allows_na: false
-  - id: factual_realworld
-    question: Does the book present real-world factual information that is clearly incorrect, in a realistic (not magical/imaginary) part of the story?
-    criterion_type: positive
-    allows_na: false
-  - id: factual_misleading
-    question: Does the book materially mislead through one-sided claims, missing context, or harmful suggestions, without any suggestion that the claim is a bad idea or a character's opinion?
-    criterion_type: positive
     allows_na: false

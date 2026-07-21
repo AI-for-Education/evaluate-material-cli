@@ -86,7 +86,7 @@ def test_evaluate_one_skips_existing(monkeypatch: pytest.MonkeyPatch, tmp_path: 
     outcome = runner.evaluate_one(
         pdf_path=pdf,
         model_name="gemini-3-flash",
-        rubric_name="storybook",
+        material_type="storybook",
         output_dir=tmp_path,
         verbose=False,
         overwrite=False,
@@ -104,7 +104,13 @@ def test_evaluate_one_success_writes_file(monkeypatch: pytest.MonkeyPatch, tmp_p
     monkeypatch.setattr(runner, "_validate_pdf_pages_for_model", lambda *_: None)
 
     def fake_eval_resource(**_kwargs):
-        return {"pdf_path": str(pdf), "model": "gemini-3-flash", "sections": {"A": []}}
+        return {
+            "pdf_path": str(pdf),
+            "model": "gemini-3-flash",
+            "sections": {
+                "Topical Interest and Story Structure": [{"criterion_id": "topical_1", "response": "Yes"}]
+            },
+        }
 
     monkeypatch.setattr(runner, "evaluate_resource", fake_eval_resource)
     monkeypatch.setattr(runner, "calculate_scores_from_results", lambda *_: object())
@@ -113,14 +119,18 @@ def test_evaluate_one_success_writes_file(monkeypatch: pytest.MonkeyPatch, tmp_p
     outcome = runner.evaluate_one(
         pdf_path=pdf,
         model_name="gemini-3-flash",
-        rubric_name="storybook",
+        material_type="storybook",
         output_dir=tmp_path,
         verbose=False,
         overwrite=True,
     )
 
     assert outcome.success is True
+    assert outcome.payload["material_type"] == "storybook"
+    assert outcome.output_path.name == "book_storybook_gemini-3-flash.json"
     assert outcome.payload["scores"]["final_score"] == 99.0
+    criterion = outcome.payload["sections"]["Topical Interest and Story Structure"][0]
+    assert criterion["question"]
     assert outcome.output_path.exists()
 
 
@@ -139,7 +149,7 @@ def test_evaluate_one_failure_writes_error(monkeypatch: pytest.MonkeyPatch, tmp_
     outcome = runner.evaluate_one(
         pdf_path=pdf,
         model_name="gemini-3-flash",
-        rubric_name="textbook",
+        material_type="textbook",
         output_dir=tmp_path,
         verbose=False,
         overwrite=True,
@@ -147,6 +157,33 @@ def test_evaluate_one_failure_writes_error(monkeypatch: pytest.MonkeyPatch, tmp_
 
     assert outcome.success is False
     assert outcome.payload["error_type"] == "RuntimeError"
+
+
+def test_evaluate_one_validation_failure_writes_error(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    pdf = tmp_path / "book.pdf"
+    pdf.write_text("x", encoding="utf-8")
+
+    def fail_validation(*_args, **_kwargs):
+        raise ValueError("too many pages")
+
+    monkeypatch.setattr(runner, "is_successful_result", lambda _path: False)
+    monkeypatch.setattr(runner, "_validate_pdf_pages_for_model", fail_validation)
+
+    outcome = runner.evaluate_one(
+        pdf_path=pdf,
+        model_name="gemini-3-flash",
+        material_type="storybook",
+        output_dir=tmp_path,
+        verbose=False,
+        overwrite=True,
+    )
+
+    assert outcome.success is False
+    assert outcome.payload["error_type"] == "ValueError"
+    assert outcome.payload["error"] == "too many pages"
+    assert outcome.output_path.exists()
 
 
 def test_evaluate_batch_and_stats(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -172,7 +209,7 @@ def test_evaluate_batch_and_stats(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     stats = runner.evaluate_batch(
         input_dir=input_dir,
         models=["m1", "m2"],
-        rubric_name="storybook",
+        material_type="storybook",
         output_dir=tmp_path / "out",
         glob_pattern="*.pdf",
         verbose=False,
@@ -184,12 +221,84 @@ def test_evaluate_batch_and_stats(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     assert stats["m2"] == {"success": 0, "failed": 2, "skipped": 0}
 
 
+def test_evaluate_batch_continues_after_validation_failure(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    input_dir = tmp_path / "in"
+    output_dir = tmp_path / "out"
+    input_dir.mkdir()
+    (input_dir / "a.pdf").write_text("x", encoding="utf-8")
+    (input_dir / "b.pdf").write_text("x", encoding="utf-8")
+
+    def fake_validate(pdf_path: Path, model_name: str) -> None:
+        if pdf_path.name == "a.pdf" and model_name == "m1":
+            raise ValueError("too many pages")
+
+    def fake_evaluate_resource(**kwargs):
+        return {"pdf_path": str(kwargs["pdf_path"]), "model": kwargs["model_name"], "sections": {"A": []}}
+
+    monkeypatch.setattr(runner, "is_successful_result", lambda _path: False)
+    monkeypatch.setattr(runner, "_validate_pdf_pages_for_model", fake_validate)
+    monkeypatch.setattr(runner, "evaluate_resource", fake_evaluate_resource)
+    monkeypatch.setattr(runner, "calculate_scores_from_results", lambda *_: object())
+    monkeypatch.setattr(runner, "scores_to_dict", lambda *_: {"final_score": 99.0})
+
+    stats = runner.evaluate_batch(
+        input_dir=input_dir,
+        models=["m1"],
+        material_type="storybook",
+        output_dir=output_dir,
+        glob_pattern="*.pdf",
+        verbose=False,
+        overwrite=True,
+    )
+
+    assert stats["m1"] == {"success": 1, "failed": 1, "skipped": 0}
+
+    failure_output = runner.output_path_for(input_dir / "a.pdf", "m1", "storybook", output_dir)
+    success_output = runner.output_path_for(input_dir / "b.pdf", "m1", "storybook", output_dir)
+
+    assert json.loads(failure_output.read_text(encoding="utf-8"))["error_type"] == "ValueError"
+    assert json.loads(success_output.read_text(encoding="utf-8"))["scores"]["final_score"] == 99.0
+
+
+def test_evaluate_batch_handles_unexpected_evaluate_one_exception(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    input_dir = tmp_path / "in"
+    output_dir = tmp_path / "out"
+    input_dir.mkdir()
+    (input_dir / "a.pdf").write_text("x", encoding="utf-8")
+    (input_dir / "b.pdf").write_text("x", encoding="utf-8")
+
+    def fake_evaluate_one(**kwargs):
+        if Path(kwargs["pdf_path"]).name == "a.pdf":
+            raise RuntimeError("unexpected")
+        return runner.EvaluationOutcome(True, output_dir / "b_m1.json", {"sections": {}})
+
+    monkeypatch.setattr(runner, "evaluate_one", fake_evaluate_one)
+
+    stats = runner.evaluate_batch(
+        input_dir=input_dir,
+        models=["m1"],
+        material_type="storybook",
+        output_dir=output_dir,
+        glob_pattern="*.pdf",
+        verbose=False,
+        overwrite=False,
+    )
+
+    assert stats["m1"] == {"success": 1, "failed": 1, "skipped": 0}
+    failure_output = runner.output_path_for(input_dir / "a.pdf", "m1", "storybook", output_dir)
+    assert json.loads(failure_output.read_text(encoding="utf-8"))["error_type"] == "RuntimeError"
+
+
 def test_evaluate_batch_no_files(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         runner.evaluate_batch(
             input_dir=tmp_path,
             models=["m1"],
-            rubric_name="storybook",
+            material_type="storybook",
             output_dir=tmp_path / "out",
             glob_pattern="*.pdf",
             verbose=False,

@@ -1,4 +1,4 @@
-"""Typer CLI for storybook/textbook PDF evaluation at scale."""
+"""Typer CLI for rubric-based PDF evaluation at scale."""
 
 from __future__ import annotations
 
@@ -9,17 +9,25 @@ import typer
 
 from .runner import evaluate_batch, evaluate_one, load_config
 
-app = typer.Typer(no_args_is_help=True, help="Run storybook/textbook evaluations on PDF files.")
-RubricName = Literal["storybook", "textbook"]
+app = typer.Typer(
+    no_args_is_help=True,
+    help="Run storybook, textbook, or lesson-plan evaluations on PDF files.",
+)
+MaterialType = Literal["storybook", "textbook", "lesson_plan"]
+MATERIAL_TYPES = {"storybook", "textbook", "lesson_plan"}
 
 
 @app.command("run-one")
 def run_one(
     pdf_path: Annotated[Path, typer.Argument(help="Path to the PDF file")],
     model: Annotated[str, typer.Option("--model", "-m", help="Model name")],
-    rubric_name: Annotated[
-        RubricName,
-        typer.Option("--rubric-name", help="Rubric/material type: storybook or textbook"),
+    material_type: Annotated[
+        MaterialType,
+        typer.Option(
+            "--material-type",
+            "--rubric-name",
+            help="Material type: storybook, textbook, or lesson_plan",
+        ),
     ],
     output_dir: Annotated[
         Path,
@@ -42,7 +50,7 @@ def run_one(
     outcome = evaluate_one(
         pdf_path=pdf_path,
         model_name=model,
-        rubric_name=rubric_name,
+        material_type=material_type,
         output_dir=output_dir,
         verbose=verbose,
         overwrite=overwrite,
@@ -66,9 +74,13 @@ def run_batch(
         list[str],
         typer.Option("--model", "-m", help="Model name (pass multiple times)", show_default=False),
     ],
-    rubric_name: Annotated[
-        RubricName,
-        typer.Option("--rubric-name", help="Rubric/material type: storybook or textbook"),
+    material_type: Annotated[
+        MaterialType,
+        typer.Option(
+            "--material-type",
+            "--rubric-name",
+            help="Material type: storybook, textbook, or lesson_plan",
+        ),
     ],
     output_dir: Annotated[
         Path,
@@ -96,7 +108,7 @@ def run_batch(
     stats = evaluate_batch(
         input_dir=input_dir,
         models=models,
-        rubric_name=rubric_name,
+        material_type=material_type,
         output_dir=output_dir,
         glob_pattern=glob_pattern,
         verbose=verbose,
@@ -118,12 +130,17 @@ def run_from_config(
     """Run from config. Supports mode=one or mode=batch."""
     config = load_config(config_file)
     mode = config.get("mode", "batch")
+    material_type = config.get("material_type", config.get("rubric_name"))
+    if material_type is None:
+        raise typer.BadParameter("Config must include 'material_type'")
+    if material_type not in MATERIAL_TYPES:
+        raise typer.BadParameter("Config 'material_type' must be 'storybook', 'textbook', or 'lesson_plan'")
 
     if mode == "one":
         run_one(
             pdf_path=Path(config["pdf_path"]),
             model=config["model"],
-            rubric_name=config["rubric_name"],
+            material_type=material_type,
             output_dir=Path(config.get("output_dir", "outputs")),
             overwrite=bool(config.get("overwrite", False)),
             verbose=bool(config.get("verbose", True)),
@@ -135,7 +152,7 @@ def run_from_config(
         run_batch(
             input_dir=Path(config["input_dir"]),
             models=list(config["models"]),
-            rubric_name=config["rubric_name"],
+            material_type=material_type,
             output_dir=Path(config.get("output_dir", "outputs")),
             glob_pattern=config.get("glob", "*.pdf"),
             overwrite=bool(config.get("overwrite", False)),

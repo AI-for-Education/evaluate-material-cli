@@ -1,7 +1,7 @@
 """Module for calculating derived scores from binary criterion results.
 
 This module implements the scoring logic defined in the Binary Evaluation Rubrics
-for both storybooks and textbooks. It converts raw binary responses into:
+for storybooks, textbooks, and lesson plans. It converts raw binary responses into:
 - Section scores (percentage of positive criteria met)
 - Final scores (mean of section scores)
 - Suitability ratings based on score thresholds
@@ -19,9 +19,17 @@ from typing import Any, Literal
 
 from .criteria import (
     CriterionType,
+    load_lesson_plan_criteria,
     load_storybook_criteria,
     load_textbook_criteria,
 )
+
+MaterialType = Literal["storybook", "textbook", "lesson_plan"]
+CRITERIA_LOADERS: dict[MaterialType, Callable[[], dict[str, Any]]] = {
+    "storybook": load_storybook_criteria,
+    "textbook": load_textbook_criteria,
+    "lesson_plan": load_lesson_plan_criteria,
+}
 
 
 class SuitabilityRating(Enum):
@@ -71,6 +79,7 @@ class EvaluationScores:
 
 # Sections to exclude from final score calculation (kept as separate indicators)
 INDICATOR_SECTIONS = {"Bias", "Factual Accuracy"}
+ISSUE_FREE_INDICATOR_MATERIAL_TYPES = {"storybook", "lesson_plan"}
 
 
 def get_suitability_rating(score: float) -> SuitabilityRating:
@@ -181,14 +190,17 @@ def calculate_section_score(
 def extract_bias_factual_indicator(
     section_name: str,
     responses: list[dict],
+    issue_response: str = "Yes",
 ) -> BiasFactualIndicator:
     """Extract bias or factual accuracy indicator from responses.
 
-    For these sections, "Yes" means an issue was found (bad).
+    Legacy textbook indicators use "Yes" for an issue. The current legacy
+    storybook and lesson-plan rubrics use issue-free wording, so "No" is an issue.
 
     Args:
         section_name: Either "Bias" or "Factual Accuracy".
         responses: List of response dicts.
+        issue_response: Response value that means an issue was found.
 
     Returns:
         BiasFactualIndicator with issues found.
@@ -197,7 +209,7 @@ def extract_bias_factual_indicator(
     has_issues = False
 
     for resp in responses:
-        if resp["response"] == "Yes":
+        if resp["response"] == issue_response:
             has_issues = True
             issue = {
                 "criterion_id": resp["criterion_id"],
@@ -215,22 +227,18 @@ def extract_bias_factual_indicator(
 
 def calculate_scores_from_results(
     results: dict,
-    resource_type: Literal["storybook", "textbook"] = "storybook",
+    resource_type: MaterialType = "storybook",
 ) -> EvaluationScores:
     """Calculate all scores from raw evaluation results.
 
     Args:
         results: Raw evaluation results dict with sections key.
-        resource_type: Either "storybook" or "textbook" to load correct criteria.
+        resource_type: Material type used to load criteria and interpret indicators.
 
     Returns:
         EvaluationScores with all calculated values.
     """
-    # Load criteria definitions
-    if resource_type == "storybook":
-        criteria_loader = load_storybook_criteria
-    else:
-        criteria_loader = load_textbook_criteria
+    criteria_loader = CRITERIA_LOADERS[resource_type]
 
     criterion_type_lookup = _build_criterion_type_lookup(criteria_loader)
 
@@ -241,12 +249,21 @@ def calculate_scores_from_results(
     sections_excluded_na = []
 
     sections_data = results.get("sections", {})
+    indicator_issue_response = "No" if resource_type in ISSUE_FREE_INDICATOR_MATERIAL_TYPES else "Yes"
 
     for section_name, responses in sections_data.items():
         if section_name == "Bias":
-            bias_indicator = extract_bias_factual_indicator(section_name, responses)
+            bias_indicator = extract_bias_factual_indicator(
+                section_name,
+                responses,
+                issue_response=indicator_issue_response,
+            )
         elif section_name == "Factual Accuracy":
-            factual_indicator = extract_bias_factual_indicator(section_name, responses)
+            factual_indicator = extract_bias_factual_indicator(
+                section_name,
+                responses,
+                issue_response=indicator_issue_response,
+            )
         else:
             # Calculate pedagogical section score
             section_score = calculate_section_score(section_name, responses, criterion_type_lookup)
@@ -283,13 +300,13 @@ def calculate_scores_from_results(
 
 def load_and_calculate_scores(
     json_path: Path | str,
-    resource_type: Literal["storybook", "textbook"] = "storybook",
+    resource_type: MaterialType = "storybook",
 ) -> EvaluationScores:
     """Load results from JSON and calculate scores.
 
     Args:
         json_path: Path to the JSON results file.
-        resource_type: Either "storybook" or "textbook".
+        resource_type: Material type.
 
     Returns:
         EvaluationScores with all calculated values.
@@ -435,13 +452,13 @@ def scores_to_dict(scores: EvaluationScores) -> dict:
 
 def batch_calculate_scores(
     json_paths: list[Path | str],
-    resource_type: Literal["storybook", "textbook"] = "storybook",
+    resource_type: MaterialType = "storybook",
 ) -> list[EvaluationScores]:
     """Calculate scores for multiple result files.
 
     Args:
         json_paths: List of paths to JSON result files.
-        resource_type: Either "storybook" or "textbook".
+        resource_type: Material type.
 
     Returns:
         List of EvaluationScores objects.
@@ -530,6 +547,8 @@ def calculate_scores_from_df(df):
             - response (str): "Yes", "No", "N/A", or NaN/None
             - criterion_type (str): "Positive" or "Fail"
             - severity (str, optional): "Minor", "Major", or NaN
+            - material_type (str, optional): used to identify whether "No" or
+              "Yes" indicates a Bias/Factual Accuracy issue
 
     Returns:
         Wide-format pandas DataFrame with one row per (book_name, model),
@@ -548,12 +567,16 @@ def calculate_scores_from_df(df):
     for (book_name, model), group in df.groupby(["book_name", "model"]):
         row = {"book_name": book_name, "model": model}
         section_scores = {}
+        material_type = (
+            str(group["material_type"].dropna().iloc[0]) if "material_type" in group.columns else ""
+        )
+        indicator_issue_response = "No" if material_type in ISSUE_FREE_INDICATOR_MATERIAL_TYPES else "Yes"
 
         for section, sec_df in group.groupby("section"):
             if section in INDICATOR_SECTIONS:
                 # Bias / Factual Accuracy indicator
                 # Use hardcoded column names to match batch_scores_to_dataframe()
-                issues = sec_df[sec_df["response"] == "Yes"]
+                issues = sec_df[sec_df["response"] == indicator_issue_response]
                 has_issues = len(issues) > 0
                 issue_count = len(issues)
                 if section == "Bias":

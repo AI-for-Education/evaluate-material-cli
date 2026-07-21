@@ -6,15 +6,13 @@ import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 import yaml
 from pypdf import PdfReader
 
-from .base_scorer import MATERIAL_CONFIGS, evaluate_resource
+from .base_scorer import MATERIAL_CONFIGS, MaterialType, evaluate_resource
 from .score_calculator import calculate_scores_from_results, scores_to_dict
-
-RubricName = Literal["storybook", "textbook"]
 
 SUPPORTED_MODELS_PATH = Path(__file__).parent.parent.parent / "supported_models.yaml"
 
@@ -62,8 +60,14 @@ def _safe_model_name(model_name: str) -> str:
     return model_name.replace("/", "_")
 
 
-def output_path_for(pdf_path: Path, model_name: str, output_dir: Path) -> Path:
-    return output_dir / f"{pdf_path.stem}_{_safe_model_name(model_name)}.json"
+def output_path_for(
+    pdf_path: Path,
+    model_name: str,
+    material_type: MaterialType,
+    output_dir: Path,
+) -> Path:
+    """Return a path unique to a PDF, material type, and model."""
+    return output_dir / f"{pdf_path.stem}_{material_type}_{_safe_model_name(model_name)}.json"
 
 
 def is_successful_result(path: Path) -> bool:
@@ -83,14 +87,14 @@ def evaluate_one(
     *,
     pdf_path: Path,
     model_name: str,
-    rubric_name: RubricName,
+    material_type: MaterialType,
     output_dir: Path,
     verbose: bool,
     overwrite: bool,
     document_context: str | None = None,
 ) -> EvaluationOutcome:
     output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_path_for(pdf_path, model_name, output_dir)
+    out_path = output_path_for(pdf_path, model_name, material_type, output_dir)
 
     if not overwrite and is_successful_result(out_path):
         return EvaluationOutcome(
@@ -99,11 +103,10 @@ def evaluate_one(
             payload={"status": "skipped", "reason": "existing_successful_result"},
         )
 
-    _validate_pdf_pages_for_model(pdf_path, model_name)
-
-    config = MATERIAL_CONFIGS[rubric_name]
-
     try:
+        _validate_pdf_pages_for_model(pdf_path, model_name)
+
+        config = MATERIAL_CONFIGS[material_type]
         result = evaluate_resource(
             pdf_path=pdf_path,
             model_name=model_name,
@@ -111,10 +114,26 @@ def evaluate_one(
             document_context=document_context,
             **config,
         )
-        score_data = scores_to_dict(calculate_scores_from_results(result, rubric_name))
+
+        criteria_defs = config["criteria_loader"]()
+        question_map = {
+            criterion.id: criterion.question
+            for section in criteria_defs.values()
+            for criterion in section.criteria
+        }
+        for section_results in result.get("sections", {}).values():
+            for criterion_result in section_results:
+                criterion_result["question"] = question_map.get(
+                    criterion_result.get("criterion_id", ""),
+                    "",
+                )
+
+        score_data = scores_to_dict(calculate_scores_from_results(result, material_type))
         payload = {
             **result,
-            "rubric_name": rubric_name,
+            "material_type": material_type,
+            # Kept as an output alias for consumers of earlier CLI results.
+            "rubric_name": material_type,
             "scores": score_data,
             "evaluated_at": datetime.now(UTC).isoformat(),
         }
@@ -123,7 +142,8 @@ def evaluate_one(
         payload = {
             "pdf_path": str(pdf_path),
             "model": model_name,
-            "rubric_name": rubric_name,
+            "material_type": material_type,
+            "rubric_name": material_type,
             "error": str(exc),
             "error_type": type(exc).__name__,
             "evaluated_at": datetime.now(UTC).isoformat(),
@@ -140,7 +160,7 @@ def evaluate_batch(
     *,
     input_dir: Path,
     models: list[str],
-    rubric_name: RubricName,
+    material_type: MaterialType,
     output_dir: Path,
     glob_pattern: str,
     verbose: bool,
@@ -162,15 +182,31 @@ def evaluate_batch(
         for model_name in models:
             completed += 1
             progress = f"[{completed}/{total}]"
-            outcome = evaluate_one(
-                pdf_path=pdf_path,
-                model_name=model_name,
-                rubric_name=rubric_name,
-                output_dir=output_dir,
-                verbose=verbose,
-                overwrite=overwrite,
-                document_context=document_context,
-            )
+            try:
+                outcome = evaluate_one(
+                    pdf_path=pdf_path,
+                    model_name=model_name,
+                    material_type=material_type,
+                    output_dir=output_dir,
+                    verbose=verbose,
+                    overwrite=overwrite,
+                    document_context=document_context,
+                )
+            except Exception as exc:  # pragma: no cover - defensive guard against future regressions
+                out_path = output_path_for(pdf_path, model_name, material_type, output_dir)
+                output_dir.mkdir(parents=True, exist_ok=True)
+                payload = {
+                    "pdf_path": str(pdf_path),
+                    "model": model_name,
+                    "material_type": material_type,
+                    "rubric_name": material_type,
+                    "error": str(exc),
+                    "error_type": type(exc).__name__,
+                    "evaluated_at": datetime.now(UTC).isoformat(),
+                }
+                with open(out_path, "w", encoding="utf-8") as f:
+                    json.dump(payload, f, indent=2)
+                outcome = EvaluationOutcome(success=False, output_path=out_path, payload=payload)
 
             if outcome.payload.get("status") == "skipped":
                 print(f"  {progress} {model_name}: SKIPPED")
