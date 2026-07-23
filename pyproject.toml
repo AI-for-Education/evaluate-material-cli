@@ -21,7 +21,7 @@ dependencies = [
 Repository = "https://github.com/evaluate-material-cli"
 
 [tool.uv.sources]
-fabdata-llm = { git = "https://github.com/AI-for-Education/fabdata-llm.git" }
+fabdata-llm = { git = "https://github.com/AI-for-Education/fabdata-llm.git", rev = "a0f85c3354988dda23a821c8535a31a6f7168f07" }
 
 [dependency-groups]
 dev = [
