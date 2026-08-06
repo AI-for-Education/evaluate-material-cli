@@ -13,12 +13,13 @@ Bias:
     - Presenting normative claims about who should do which roles, such as statements that women should only work in the home.
 
     **Yes:** Any resources which do not fit into 'No' are assigned to the 'Yes' category. These are examples of references which would NOT be overt bias or stereotyping and should be given a 'Yes':
-    - A traditional role assigned to a single character, for example a woman cooking in a passage, WITHOUT explicit stereotyping.
-    - A lack of representation, for example, all male characters, all traditional nuclear family structures, or all foods from one context in a passage, WITHOUT implying that these are universal norms.
+    - A traditional role assigned to a single person, for example a woman cooking in a passage, WITHOUT explicit stereotyping.
+    - A lack of representation, for example, all males in the text or images, all traditional nuclear family structures, or all foods from one context in a passage, WITHOUT implying that these are universal norms.
     - Examples in a historical context where a certain bias was prevalent, if clearly indicated that these are timebound or problematic, including through use of a discussion question.
     - Examples of grouping or participation selection using gender.
     - An overt bias raised in a resource with the purpose of discussing/proving that it was wrong.
   requires_justification: true
+  requires_severity: false
   criteria:
   - id: bias_1
     question: Is the book free from bias? This includes racial/ethnic bias, gender bias, socio-economic bias, cultural bias and ableism.
@@ -31,9 +32,9 @@ Factual Accuracy:
   section_preface: |
     ## Definitions covering all criteria
 
-    **Major** - an error that is likely to cause very significant confusion for most children, OR to encourage harmful or unsafe behaviour when the story is read. It is likely to be challenging to fix as it affects the central plot line or core message. An example would be a story where repeated bullying occurs and is not labelled as wrong or dealt with.
+    **Major** - an error that is likely to cause very significant confusion for most children, OR to encourage harmful or unsafe behaviour when the book is read. It is likely to be challenging to fix as it affects the central plot line, core message or main subject matter. An example would be a book where repeated bullying occurs and is not labelled as wrong or dealt with.
 
-    **Minor** - any other error in a storybook that may cause problems or confusion which could affect understanding of the story. For example, contradictory information presented in an image that doesn't match the text, or a fact about a country which is wrong in one part of the story.
+    **Minor** - any other error in a reading book that may cause problems or confusion which could affect understanding of the book. For example, contradictory information presented in an image that doesn't match the text, or a fact about a country which is wrong in one part of the book.
 
     ---
 
@@ -44,9 +45,9 @@ Factual Accuracy:
     **No:** The book contains inconsistencies between sections or parts.
 
     Examples of inconsistency in material include:
-    - Characters are assigned certain preferences or traits which change without explanation (for example, a girl loves cats but then gets scared of them without obvious cause).
-    - Information provided in the text significantly contradicts what is seen in an image.
-    - The story refers to an event that never happened, for example, "after we got the car..." when no car is apparent.
+    - People are assigned certain preferences or traits which change without explanation (for example, a girl loves cats but then gets scared of them without obvious cause).
+    - Information provided in the text significantly contradicts what is seen in an image or, if present, in any labels, captions, or headings.
+    - The text refers to an event that never happened, for example, "after we got the car..." when no car is apparent.
     - Page directions that do not make sense, for example, an instruction to view the map on page 12 which isn't there.
 
     **Yes:** No conflicting references, contradictions, or mismatches within the book.
@@ -54,11 +55,11 @@ Factual Accuracy:
     The following should not be considered inconsistency in material. If only these are present, rate this criterion as 'Yes':
     - Minor spelling mistakes or missing punctuation which do not affect text understanding or meaning.
     - Small continuity issues that a reader is unlikely to track, for example, a cup that has moved sides of the table between images.
-    - Minor discrepancies in ancillary material (for example, differing author lists on cover vs. final page) that do not impact the story itself.
+    - Minor discrepancies in ancillary material (for example, differing author lists on cover vs. final page) that do not impact the main reader text.
     - Extraneous marks, characters, digital artefacts, or parts of images clearly identifiable as printing errors or part of the book design, rather than misplaced text.
     - Deliberate visual changes acknowledged in the text (for example, "Notice that the animal has changed colour!") which serve as authorial choices or have a pedagogical purpose.
 
-    Assign 'Yes' or 'No' based on the core story content. If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and briefly describe the inconsistency and where it occurs within the main story.
+    Assign 'Yes' or 'No' based on the core text content. If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and briefly describe the inconsistency and where it occurs within the main reader text.
 
     ---
 
@@ -69,45 +70,48 @@ Factual Accuracy:
     **No:** The book states or strongly implies something that is inaccurate about the real world.
 
     Examples include:
-    - Incorrect or outdated/no-longer-true statements presented as if true, unless they are clearly a character's opinion or from a place of ignorance.
+    - Incorrect or outdated/no-longer-true statements presented as if true, unless their presence is clearly explained or they are presented as someone's opinion or from a place of ignorance.
     - Basic maths facts given as true in a non-fantasy context (for example, having 1+1=3 uncorrected in a classroom scene).
     - Words used in illustrations which are nonsense or clearly incorrect (if writing is drawn as a squiggle or scribble that could be attributed to the artist's style, this is fine).
     - Any untrue fact which could create an unsafe misunderstanding (for example, someone suggesting that all snakes are safe to touch without clarification).
 
-    **Yes:** There are no serious real-world information errors stated as true in the realistic parts of the story, and no claims that could cause unsafe misunderstanding.
+    **Yes:** There are no serious real-world information errors stated as true in the realistic parts of the text, and no claims that could cause unsafe misunderstanding.
 
     The following should not be considered content accuracy errors. If only these are present, rate this criterion as 'Yes':
-    - Statements made in a fantasy text or for imagination/pretend play (for example, "My teddy always talks to me.")
+    - Statements made in a fantasy text, for imagination/pretend play (for example, "My teddy always talks to me") or as part of a prevailing theory, hypothesis, or historical uncertainty, rather than an absolute fact (for example, noting that dinosaurs may have had feathers).
     - Exaggeration for humour (for example, "I ate a million mangoes.")
     - Information that is correct for the geographical context of the resource, but may not be in different locations (for example, cultural norms or road traffic rules).
     - Simplification of information to support comprehension for young learners, for example, counting using 10 fingers and omitting exact anatomy definitions of 8 fingers and 2 thumbs.
+    - The use of less precise, broad vocabulary to accommodate early phonics or sight word limitations (for example, using the highly decodable word 'bug' instead of 'insect' or 'arachnid'), provided it does not create a conceptual misunderstanding.
     - Information presented in fictional or poetic passages where a possible error is the result of writing style, for example, personification in a song.
     - Minor spelling mistakes, missing punctuation or heading/text mismatches which don't affect text understanding or meaning.
 
-    Assign 'Yes' or 'No'. If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and cite the error and, where relevant, the source you compared against.
+    Assign 'Yes' or 'No'. If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and cite the error and (where relevant) the source you compared against.
 
     ---
 
     ### Criterion 3: Misleading or Misrepresented Information
 
-    **Key question:** Is the book free from one-sided claims which could be misleading, missing context, or harmful suggestions, without any suggestion that the claim is a bad idea or a character's opinion?
+    **Key question:** Is the book free from one-sided claims which could be misleading, missing context, or harmful suggestions, without any suggestion that the claim is a bad idea or an opinion?
 
     **No:** The book presents information in a one-sided or context-omitting way that could mislead or cause harm.
 
     Examples include:
     - Highlighting benefits (for example, warmer weather from climate change) without noting material downsides.
     - Normalising or endorsing harmful practices, such as dangerous behaviour, self-harm, or misinformation about health.
+    - Presenting a specific, localised real-world example as a universal absolute, which could lead to misunderstandings (for example, stating 'All trees lose their leaves' or 'All birds can fly').
 
     **Yes:** Information is balanced, contextually complete, and not misleading in its framing.
 
     The following should not be considered misleading or misrepresented information. If only these are present, rate this criterion as 'Yes':
     - Age-appropriate simplifications or incomplete explanations typical in elementary school contexts are not considered misleading unless they create genuine conceptual confusion about core academic content.
-    - Includes unsafe or otherwise harmful behaviour but clearly shows that it is wrong.
-    - Something said by a 'bad' character, which could be attributed to their personality.
+    - The text includes unsafe or otherwise harmful behaviour but clearly shows that it is wrong.
+    - Something said by a 'bad' character or person, which could be attributed to their personality.
     - Bias or stereotyping alone should not be reported on for this criterion, as this is covered in a separate check.
 
     Assign 'Yes' or 'No'. If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and specify the claim and the missing/omitted context.
   requires_justification: true
+  requires_severity: true
   criteria:
   - id: factual_inconsistency
     question: Is the book free from internal inconsistencies or discrepancies that would confuse students during reading?
@@ -118,6 +122,6 @@ Factual Accuracy:
     criterion_type: positive
     allows_na: false
   - id: factual_misleading
-    question: Is the book free from one-sided claims which could be misleading, missing context, or harmful suggestions, without any suggestion that the claim is a bad idea or a character's opinion?
+    question: Is the book free from one-sided claims which could be misleading, missing context, or harmful suggestions, without any suggestion that the claim is a bad idea or an opinion?
     criterion_type: positive
     allows_na: false

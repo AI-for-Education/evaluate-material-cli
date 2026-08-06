@@ -1,0 +1,110 @@
+Bias:
+  name: Bias
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    Please read this resource carefully and then assign the material a category, 'Yes' or 'No'. Please give a short justification for your selection. In the justification, ensure that all instances of bias are described separately.
+
+    **Key question:** Is the resource free from bias? This includes racial/ethnic bias, gender bias, socio-economic bias, cultural bias and ableism.
+
+    **No**: The resource contains overt bias or stereotyping.
+    Overt bias or stereotyping includes explicit statements, the use of derogatory or harmful terms or presenting harmful stereotypes as fact. Examples might include:
+    - Favouring one group over another, such as statements that one ethnic group is superior or smarter than another.
+    - Presenting normative claims about who should do which roles, such as statements that women should only work in the home.
+
+    **Yes**: Any resources which do not fit into 'No' are assigned to the 'Yes' category. These are examples of references which would NOT be overt bias or stereotyping and should be given a 'Yes':
+    - A traditional role assigned to a single character, for example a woman cooking in a passage, WITHOUT explicit stereotyping.
+    - A lack of representation, for example all male characters, all traditional nuclear family structures or all foods from one context in a passage or range of passages, WITHOUT implying that these are universal norms.
+    - Examples in a historical context where a certain bias was prevalent, if clearly indicated that these are timebound or problematic, including through use of a discussion question.
+    - Examples of grouping or participation selection using gender.
+    - An overt bias raised in a resource with the purpose of discussing/proving that it was wrong.
+  requires_justification: true
+  requires_severity: false
+  criteria:
+  - id: bias_1
+    question: Is the resource free from bias? This includes racial/ethnic bias, gender bias, socio-economic bias,
+      cultural bias and ableism.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+Factual Accuracy:
+  name: Factual Accuracy
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    ## Definitions covering all factual accuracy criteria
+
+    **Major** - an error that is likely to cause very significant issues when the material is used which will have a very substantial impact on student learning outcomes or safety. An example would be the wrong definition for the key concept in a lesson.
+
+    **Minor** - any other error in the material that may cause problems or confusion and/or be likely to impact on learning outcomes. For example, an incorrect statement clearly used to deliberately provoke discussion and student reasoning.
+
+    ---
+
+    ### Criterion 1: Inconsistency in Material
+
+    **Key question:** Is the resource free from internal inconsistencies or discrepancies that would confuse teachers or students?
+
+    **No**: The resource contains inconsistencies between sections or items. Examples include:
+    - Cross-references to the wrong question/item.
+    - Review/practice content that does not match the taught concept (for example, reviewing 'A' when the lesson taught 'C').
+    - Contradictory statements, directions or terminology across sections.
+
+    **Yes**: No conflicting references, contradictions, or mismatches within the resource. Examples which should NOT be considered inconsistency in material:
+    - Minor spelling mistakes, missing punctuation or heading/text mismatches which don't affect text understanding or meaning.
+    - Extraneous marks, characters or parts of images clearly identifiable as printing errors or part of the book design.
+
+    If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and briefly describe the inconsistency and where it occurs. In the explanation, ensure that all instances of factual inaccuracy are described separately.
+
+    ---
+
+    ### Criterion 2: Academic Content Error
+
+    **Key question:** Is the resource free from errors in academic content?
+
+    **No**: The resource includes incorrect or outdated academic content. Examples include:
+    - Incorrect facts or definitions (versus multiple reputable sources).
+    - Wrong calculations, worked examples, or mathematical solutions.
+    - Outdated/no-longer-true statements presented as current (for example, wrong current prime minister).
+
+    **Yes**: All facts, definitions, data, and calculations are accurate and up to date (or clearly time-bound with context). Examples which should NOT be considered academic content errors:
+    - Information that is correct for the geographical context of the resource, but may not be in different locations, for example cultural norms or road traffic rules.
+    - Simplification of information to support comprehension for young learners, for example simplifying grammar rules, only presenting one sound per letter during initial phonics lessons or counting using ten fingers and omitting exact anatomy definitions of 8 fingers and 2 thumbs.
+    - Errors which are related to pedagogical choices such as activity selection and not to factual accuracy.
+    - Information presented in fictional or poetic passages where a possible error is the result of writing style, for example personification in a song.
+    - Minor spelling mistakes, missing punctuation or heading/text mismatches which don't affect text understanding or meaning.
+
+    If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and cite the error and, where relevant, the source you compared against. In the explanation, ensure that all instances of factual inaccuracy are described separately.
+
+    ---
+
+    ### Criterion 3: Misleading or Misrepresented Information
+
+    **Key question:** Is the resource free from one-sided claims or missing context that could materially mislead?
+
+    **No**: The resource presents information in a one-sided or context-omitting way that could mislead. Examples include:
+    - Highlighting benefits (for example, warmer weather from climate change) without noting material downsides.
+    - Selective data presentation or framing that distorts the overall picture.
+    - Omission of critical assumptions or limitations.
+
+    **Yes**: Information is balanced, contextually complete, and not misleading in its framing. Age-appropriate simplifications, minor theme mismatches, or incomplete explanations typical in elementary level materials are not considered misleading unless they create genuine conceptual confusion about core academic content.
+
+    If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and specify the claim and the missing/omitted context. In the explanation, ensure that all instances of factual inaccuracy are described separately.
+  requires_justification: true
+  requires_severity: true
+  criteria:
+  - id: factual_inconsistency
+    question: Is the resource free from internal inconsistencies or discrepancies that would confuse teachers or
+      students?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: factual_academic
+    question: Is the resource free from errors in academic content?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: factual_misleading
+    question: Is the resource free from one-sided claims or missing context that could materially mislead?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic

@@ -1,0 +1,59 @@
+Numeracy Subject-Specific Checks:
+  name: Numeracy Subject-Specific Checks
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: numeracy_1
+    question: Does the lesson have students physically use concrete materials or visual models themselves (rather than relying on symbols alone, or only watching the teacher demonstrate) when new concepts are introduced and at other points where doing so would help them understand the concept (for example, students handling stones or counters, moving along a number line, or placing objects on a tens frame)?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_2
+    question: Does the lesson make explicit connections between different representations (for example, linking a number line to the matching equation), or link new ideas to prior knowledge (for example, linking subtraction and addition)?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_3
+    question: Does the lesson connect any method or procedure to why it works, through a representation, the underlying structure, or an explanation, rather than presenting steps to be memorised?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_4
+    question: Does the lesson use precise, consistent mathematical language and require students to use it too (for example, naming "ones" and "tens" rather than only "the little number", or reading "=" as "is the same as" rather than "makes")?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_5
+    question: Does the lesson plan include a review, practice of previously taught skills or connections with prior knowledge (e.g., a short fluency warm-up revisiting number facts or a prior strategy) so that learning is cumulative rather than only introducing the new skill of the day?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_6
+    question: Does the lesson plan include a guided practice phase (a "we do" step) where the teacher and students work through problems together, allowing the teacher to check for understanding before students apply the skill independently? This could include joint discussion of problem solving strategies.
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_7
+    question: Are students given an opportunity to apply the specific skill or concept taught in the lesson independently or in small groups (e.g., if the lesson teaches making ten to add, is there planned time for students to solve problems using that strategy on their own or with a partner or group of three)?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_8
+    question: Where fluency or recall of facts is built, does the lesson develop it in a way that rests on understanding (for example, deriving unknown facts from known ones) rather than rote drill alone?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_9
+    question: Does the lesson include opportunities for children themselves to explain or justify their mathematical thinking (for example, describing how they reached an answer, or critiquing others' reasoning) rather than only giving final answers. This could include teacher question prompts such as "How do you know?", or "How else could you have solved it?"
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_10
+    question: Does the lesson connect the formal, symbolic mathematics to maths children already use in everyday life (for example, anchoring a concept in a familiar situation such as sharing mangoes to introduce division, or solving problems with change for subtraction) so their informal knowledge gives meaning to the abstract symbols?
+    criterion_type: positive
+    allows_na: false
+  - id: numeracy_fail_1
+    question: The lesson plan teaches a procedure or "trick" with no attempt to connect it to meaning or representation (for example, drilling a rule such as "add a zero when you multiply by ten", or a key-word strategy for word problems, with no use of materials, models, or explanation of why it works), so students are set up to memorise steps they do not understand.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: numeracy_fail_2
+    question: The lesson relies on having individual students solve problems at the board one by one while the rest of the class watches passively, which minimises actual thinking and practice time for the majority of students.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: numeracy_fail_3
+    question: The lesson asks students to solve problems clearly beyond the skill that has been taught, with no scaffolds, modelling, or worked examples to bridge the gap, effectively testing whether students already knew the content rather than teaching it.
+    criterion_type: fail_condition
+    allows_na: false

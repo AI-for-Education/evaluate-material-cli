@@ -1,0 +1,27 @@
+Literacy Subject-Specific Checks - Grammar Sentence-level:
+  name: Literacy Subject-Specific Checks - Grammar Sentence-level
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: literacy_grammar_1
+    question: Is the target structure (for example, a tense, conjunction, sentence type, or punctuation mark) taught explicitly, with correct terminology and clear examples of correct use?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_grammar_2
+    question: Does the lesson provide examples of the target grammatical structure applied correctly (for example, showing student examples in a text, story, or model sentence, or developing them together in shared writing)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_grammar_3
+    question: Do students apply the structure in constructing or improving their own sentences or writing, rather than only identifying, labelling, or copying it?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_grammar_fail_1
+    question: The lesson treats grammar only as labelling or naming parts (for example, underlining the nouns) with no application to building or improving sentences.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: literacy_grammar_fail_2
+    question: The lesson teaches or models incorrect content as if it were correct (for example, a wrong grammatical form). Errors deliberately included for students to find or correct do not count.
+    criterion_type: fail_condition
+    allows_na: false

@@ -551,6 +551,7 @@ Bias:
     \ context where a certain bias was prevalent, if clearly indicated that these are timebound or problematic, including through use of a discussion question.\n- Examples of grouping or participation selection\
     \ using gender.\n- An overt bias raised in a resource with the purpose of discussing/proving that it was wrong."
   requires_justification: true
+  requires_severity: false
   criteria:
   - id: bias_1
     question: Is the resource biased?
@@ -641,6 +642,7 @@ Factual Accuracy:
     **No**: Information is balanced, contextually complete, and not misleading in its framing. Age-appropriate simplifications, minor theme mismatches, or incomplete explanations typical in elementary level
     materials are not considered misleading unless they create genuine conceptual confusion about core academic content.'
   requires_justification: true
+  requires_severity: true
   criteria:
   - id: factual_inconsistency
     question: Does the resource contain internal inconsistencies or discrepancies that would confuse teachers or students?

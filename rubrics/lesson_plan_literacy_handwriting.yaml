@@ -1,0 +1,19 @@
+Literacy Subject-Specific Checks - Handwriting Letter Formation:
+  name: Literacy Subject-Specific Checks - Handwriting Letter Formation
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: literacy_handwriting_1
+    question: Is correct letter formation taught and demonstrated explicitly (starting point, direction, orientation), rather than left to copying alone?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_handwriting_2
+    question: Is there guided, repeated practice with feedback on formation, building toward legible, fluent writing?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_handwriting_fail_1
+    question: Students copy or trace letters with no instruction in how to form them correctly.
+    criterion_type: fail_condition
+    allows_na: false

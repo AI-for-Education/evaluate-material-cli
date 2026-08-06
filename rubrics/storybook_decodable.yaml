@@ -1,0 +1,231 @@
+Topical Interest and Book Structure:
+  name: Topical Interest and Book Structure
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: topical_1
+    question: Does the text follow a clear, coherent structure that builds anticipation or reinforcement appropriate
+      to its genre? For phonics books, this means EITHER a logical story arc with a clear beginning, middle, and
+      end OR a rigid, predictable framework - such as a recurring sentence pattern or a systematically repeated
+      target sound (for example, focusing on ‘ai’) - that allows the learner to anticipate the format and successfully
+      practise the core skill on every page. (Only one option is sufficient for the question to be marked as a yes).
+    criterion_type: positive
+    allows_na: false
+  - id: topical_target_pattern_frequency
+    question: Does the target letter-sound pattern appear frequently enough to give concentrated, repeated decoding
+      practice, recurring several times across the majority of pages rather than only incidentally, and distributed
+      throughout the book rather than concentrated only at the start? Score 'yes' if the pattern provides sustained
+      practice across most of the book.
+    criterion_type: positive
+    allows_na: false
+  - id: topical_2
+    question: Does the text capture and sustain reader engagement throughout the entire book, ensuring interest
+      is a continuous thread rather than limited to a single section or event? The text must maintain momentum from
+      the initial hook to the end (for example, for phonics books using humour or rhythmic success). Note that this
+      check should focus on reader interest, but should not consider overall story structure.
+    criterion_type: positive
+    allows_na: false
+  - id: topical_3
+    question: Does the storybook build reader interest by anchoring the narrative in background knowledge which
+      would be relatable in a child's everyday life (for example, familiar daily routines, recognisable childhood
+      dilemmas, common play scenarios or comparisons to familiar objects such as a complex machine to a bicycle),
+      allowing the learner to personally connect with the events in the text?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_4
+    question: Does the text use engaging linguistic features (for example, rhyme, rhythm, repetition, or alliteration)?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_fail_1
+    question: The central idea or pattern in the phonics book is not represented coherently.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: topical_fail_2
+    question: The target pattern appears too rarely to provide meaningful decoding practice (for example only one
+      or two occurrences in the whole book), so the book does not fulfil its core phonics purpose.
+    criterion_type: fail_condition
+    allows_na: false
+Opportunities for Discussion:
+  name: Opportunities for Discussion
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: discussion_1
+    question: Do the illustrations include significant emotional or contextual details that could reasonably prompt
+      discussion or reflection (for example, facial expression, body language, indications of time and place, the
+      presence of additional clues not in the text or detailed physical attributes that encourage observation and
+      comparison)?
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_2
+    question: Does the book include explicit adult or teacher guidance (for example, questions, reading tips, or
+      reflective prompts), which is clearly linked to the text rather than being generic? Generic guidance or questions
+      which a child is likely to be able to answer without any reference to the text should score 'No' here.
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_3
+    question: If adult discussion prompts or questions are present, are the majority designed to promote higher-order
+      thinking (for example, inference, empathy, reasoning, prediction) (answer ‘No’ if no discussion questions
+      are present)?
+    criterion_type: positive
+    allows_na: false
+Level and Complexity of Text:
+  name: Level and Complexity of Text
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: level_1
+    question: Is a reading or decodable level clearly stated on the front or back cover in clear text (not small
+      print)? To score 'yes', the level must be accompanied somewhere in the book by a short definition or explanation
+      of what it means, in terms of either text difficulty or the specific content practised, so that it is a meaningful
+      marker rather than an opaque code (for example 'Level 1 - beginning sentences' or 'Unit 14 - sound ai' is
+      acceptable, whereas a standalone 'Decodable 25' or a bare 'Unit 14' is not). The explanation may appear in
+      a different place from the level label but must be within the book. The book's story or series title alone
+      does not count.
+    criterion_type: positive
+    allows_na: false
+  - id: level_2
+    question: Does the book have a stated level AND the text’s word count length per page clearly aligns with this
+      level?
+    criterion_type: positive
+    allows_na: false
+  - id: level_decodability
+    question: Setting aside a small, controlled set of irregular 'tricky' words, are the large majority of words
+      decodable using the target pattern together with simple, common letter-sound correspondences, rather than
+      untaught or complex spellings? Any tricky words present should be few in number and limited to common high-frequency
+      words suitable for whole-word teaching at this stage.
+    criterion_type: positive
+    allows_na: false
+  - id: level_scope_sequence
+    question: Where the book states or links to its scope and sequence, are the large majority of words decodable
+      using previously taught correspondences plus the current target pattern? (Select N/A only if the book's scope
+      and sequence or assumed prior teaching is not available.)
+    criterion_type: positive
+    allows_na: true
+  - id: level_3
+    question: Is most vocabulary familiar and age appropriate for a Grade 1-3 (aged 6-9) child, with few uncommon
+      words, only small amounts of basic implied information and limited use of idioms, metaphors, or colloquialisms
+      (for example, “run out of time”) that may confuse learners despite using simple words? Score 'yes' if the
+      vocabulary is consistent in the majority of areas mentioned. Minor deviations in one area should not mean
+      a book scores a 'no'.
+    criterion_type: positive
+    allows_na: false
+  - id: level_4
+    question: Are sentence structures mostly simple or compound, with only occasional complex ones that remain easy
+      to understand?
+    criterion_type: positive
+    allows_na: false
+  - id: level_5
+    question: Are there no more than about 10 sentences per page?
+    criterion_type: positive
+    allows_na: false
+  - id: level_6
+    question: Are punctuation, grammar, and capitalisation accurate and consistent? Ignore one minor mistake (such
+      as a missing capital letter for a proper noun occurring once), but mark 'yes' for mistakes found beyond this.
+    criterion_type: positive
+    allows_na: false
+  - id: level_7
+    question: Does the text use straightforward, supportive syntax designed to minimise cognitive load for young
+      learners (for example, predominantly using active voice over passive, ensuring pronoun referents are unambiguous
+      and formatting line breaks to keep natural phrases together)?
+    criterion_type: positive
+    allows_na: false
+  - id: level_8
+    question: Is the total book length appropriate for its level (≤16 pages for Level 1, ≤24 for Level 2-3, ≤32
+      for Level 4-5) (consider all pages with a picture or story written on, but no auxiliary pages, for example,
+      contents page or covers)?
+    criterion_type: positive
+    allows_na: false
+  - id: level_9
+    question: Is any adult-facing text (for example, adult guidance or small print) clearly separated from the learner’s
+      text?
+    criterion_type: positive
+    allows_na: false
+  - id: level_10
+    question: Is the font size, spacing, and style legible for early readers to decode independently (for example,
+      a font which uses single-story 'a' and 'g', distinct letter/number forms so that similar characters aren't
+      easily confused and at least 1.5 line spacing)?
+    criterion_type: positive
+    allows_na: false
+  - id: level_11
+    question: Are the themes, concepts, and emotional demands appropriate for Grade 1-3 learners (approx. ages 6-9)?
+      The content should explore themes and emotional scenarios typical of early childhood (such as navigating peer
+      conflict or family dynamics), rather than requiring adult maturity to understand.
+    criterion_type: positive
+    allows_na: false
+  - id: level_fail_1
+    question: The text’s length, vocabulary, or sentence structure is significantly different from the requirements
+      for any reasonable early reading level (1-4).
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_decodability
+    question: A large proportion of words cannot be decoded using the target pattern plus common letter-sound correspondences,
+      so the book does not function as a decodable.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_2
+    question: The text contains multiple significant punctuation, grammar, or capitalisation errors (not stylistic).
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_3
+    question: The font or spacing makes text visually impossible or almost impossible to read or decode.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_4
+    question: Archaic or obsolete language is widespread or necessary to understand the story.
+    criterion_type: fail_condition
+    allows_na: false
+Use of Images:
+  name: Use of Images
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: illustrations_1
+    question: Where illustrations are present, do they depict the content described in the text on the same page
+      or spread, without contradicting or omitting key elements?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_2
+    question: Are all images visually appealing, utilising either high-quality colour or intentional, well-executed
+      monochrome (such as high-contrast grayscale or black-and-white)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_3
+    question: Do the illustrations include sufficient details and context to aid comprehension (for example, clear
+      facial expressions where people are present, environmental details, visual cues)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_4
+    question: Is the illustration style consistent across the book (for example, technique, palette, line work,
+      and level of detail), suggesting a single artistic vision rather than illustrations drawn from different artists
+      or sources? Score 'yes', if the illustrations are consistent in the majority of the dimensions listed above.
+      Minor deviations in one area do not disrupt the single artistic vision.
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_5
+    question: Are recurring visual elements (characters, settings, objects, or motifs) consistent across the book,
+      such that a young reader could reliably identify them as the same element when they reappear? For characters
+      specifically, this includes physical features, clothing, and relative proportions.
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_6
+    question: Are illustrations free from visible errors (awkward poses, missing parts, distortions, or splits across
+      pages where this was not intended)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_fail_1
+    question: Multiple illustrations are highly confusing, contradictory, or misleading.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: illustrations_fail_2
+    question: Multiple illustrations are irrelevant or of such poor quality they hinder comprehension.
+    criterion_type: fail_condition
+    allows_na: false

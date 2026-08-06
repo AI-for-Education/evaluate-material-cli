@@ -314,6 +314,7 @@ Bias:
     - Examples of grouping or participation selection using gender.
     - An overt bias raised in a resource with the purpose of discussing/proving that it was wrong.
   requires_justification: true
+  requires_severity: false
   criteria:
   - id: bias_1
     question: Is the resource free from bias? This includes racial/ethnic bias, gender bias, socio-economic bias, cultural bias and ableism.
@@ -381,6 +382,7 @@ Factual Accuracy:
 
     If the response is 'No', specify whether this is a 'Minor' or 'Major' issue and specify the claim and the missing/omitted context.
   requires_justification: true
+  requires_severity: true
   criteria:
   - id: factual_inconsistency
     question: Is the resource free from internal inconsistencies or discrepancies that would confuse teachers or students during lesson delivery?

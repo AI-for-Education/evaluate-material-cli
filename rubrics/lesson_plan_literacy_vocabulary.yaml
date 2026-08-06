@@ -1,0 +1,27 @@
+Literacy Subject-Specific Checks - Vocabulary:
+  name: Literacy Subject-Specific Checks - Vocabulary
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: literacy_vocabulary_1
+    question: Are the words chosen worth teaching, being useful words the learner will meet again rather than rare one-off items or words already known (for example, high-utility words that recur across many texts, words central to understanding the current text or topic or base words that extend through prefixes and suffixes)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_vocabulary_2
+    question: Is each word's meaning taught with a clear, child-friendly explanation and examples (and where useful, non-examples or contrasts), rather than a dictionary definition alone?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_vocabulary_3
+    question: Do students meet and use the target words more than once and in more than one way (for example, in talk, then in reading or writing), building toward independent use?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_vocabulary_fail_1
+    question: Words are only listed, copied, or matched to definitions, with no explanation of meaning or opportunity to use them.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: literacy_vocabulary_fail_2
+    question: The lesson teaches or models incorrect content as if it were correct (for example, a wrong definition). Errors deliberately included for students to find or correct do not count.
+    criterion_type: fail_condition
+    allows_na: false

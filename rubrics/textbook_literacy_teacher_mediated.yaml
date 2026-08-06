@@ -1,0 +1,544 @@
+Level and Complexity of Text:
+  name: Level and Complexity of Text
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    This section is evaluated holistically. Review the entire textbook's structure, scope, sequence, and content to judge the book as a whole against each criterion.
+
+    - **Yes**: Awarded if the standard is met consistently across the book.
+    - **No**: Awarded if the standard is not met, or is met inconsistently.
+  requires_justification: false
+  criteria:
+  - id: level_1
+    question: >-
+      Are the density of words which are unlikely to be familiar for a Grade 1–3 (aged 6–9) child, implied
+      information, and figurative language (idioms, metaphors, colloquialisms like 'run out of time')
+      manageable for a teacher to scaffold during instruction? While most vocabulary should be familiar to a
+      Grade 1–3 (aged 6–9) child, occasional complex language is acceptable if introduced intentionally. (If
+      the frequency of unfamiliar elements would overwhelm the lesson or require constant teacher
+      interruption, it should be classed as a 'no'. Do not consider decodability for this check).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_2
+    question: >-
+      Are sentence structures mostly simple or compound, with only simple conjunctions (such as 'and' or
+      'but') used in Grade 1 texts, a mix of simple and compound in Grade 2 texts and more variety (including
+      complex sentences) introduced in Grade 3 texts?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_3
+    question: >-
+      Where advanced vocabulary appears (such as richer descriptive words like 'enraged' or topic-specific
+      words like 'habitat'), is the majority supported by context, illustration, or explanation (for example,
+      the following sentence explains the word meaning or a rare object mentioned appears clearly in an
+      image)?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_4
+    question: >-
+      Do reading passages provide sufficient text volume to build age-appropriate reading stamina? (For
+      example, Grade 1: Text is supported by dominant visuals with up to 1-3 full lines (or the equivalent)
+      per image/page. Grade 2: Text and visuals are balanced, and passages form clear paragraphs with up to
+      around 3-7 full lines of text (or equivalent). Grade 3: Text can be dominant and passages may be up to a
+      full-page text or multiple paragraphs of approximately 150+ words.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_5
+    question: >-
+      Are the themes, concepts, and emotional demands appropriate for Grade 1–3 learners (approx. ages 6–9)?
+      The content should explore themes and emotional scenarios typical of early childhood (such as navigating
+      peer conflict or family dynamics), rather than requiring adult maturity to understand.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: level_fail_2
+    question: >-
+      The text relies on complex, sophisticated or abstract themes requiring adult maturity or
+      historical/political context to comprehend (for example, sarcasm, irony or complex social issues),
+      creating a disconnect between the text and the intended reader.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Topical Relevancy:
+  name: Topical Relevancy
+  allows_na: true
+  gating_question: null
+  section_preface: |-
+    Use the selected country context provided before the rubric questions.
+  requires_justification: false
+  criteria:
+  - id: topical_1
+    question: >-
+      Does the content contain descriptions and vocabulary that learners from the selected country context can
+      relate to (for example, people's names and geography/locations)? For this criterion, do not consider
+      local objects, experiences or relationships, such as animals, food, family, routines or hobbies.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: topical_2
+    question: >-
+      Does the content contain local objects and elements that learners from the selected country context
+      would be familiar with (for example, animals or foods)? For this criterion, do not consider local
+      vocabulary, experiences or relationships such as people's names, locations, family, routines or hobbies.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: topical_3
+    question: >-
+      Do passages, images, and activities depict experiences or relationships familiar for learners in the
+      selected country context (for example, home/family life, school routines, play, hobbies, people working
+      in familiar occupations, community events, local housing, or transport)? For this criterion, do not
+      consider local objects, people's names or settings such as animals, food, or locations.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: topical_4
+    question: >-
+      Does the textbook draw on positive community values, cultural continuity, or locally originated material
+      relevant to the selected country context, rather than content imported with only surface localisation?
+      This includes themes from the local moral fabric (for example, respect for elders, hospitality,
+      cooperation, preservation of traditions, intergenerational storytelling) and material that reads as
+      genuinely local rather than borrowed from another context with only names or illustrations changed (for
+      example, rhymes from another tradition overlaid onto local images).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: topical_5
+    question: >-
+      Does the content engage with real-world environmental or economic themes meaningful to learners in the
+      selected country context? The text may explore tangible local realities such as farming seasons, weather
+      patterns, resource sharing, or market activities, rather than generic or abstract settings.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: topical_fail_1
+    question: >-
+      All or most names, settings, and contexts are unfamiliar to, or culturally inappropriate for, the
+      learners in the selected country context, and no scaffolding (for example, definitions, analogies) is
+      provided. (Both parts must hold for the fail to trigger: contexts are largely unfamiliar or
+      inappropriate AND no scaffolding is provided). Familiar, appropriate contexts, or unfamiliar ones that
+      are properly scaffolded, do not trigger this fail.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Readability and Layout:
+  name: Readability and Layout
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    This section is evaluated per lesson. Apply each criterion to every lesson in the textbook.
+
+    - **Yes**: Awarded only if 80% or more of all lessons in the book pass the check.
+    - **No**: Awarded if less than 80% of lessons pass the check.
+
+    Ignore front matter, back matter, copyright pages, title pages, and publisher logos unless a criterion explicitly asks about navigational structure.
+  requires_justification: false
+  criteria:
+  - id: layout_1
+    question: >-
+      Are the fonts used clear, consistent, and compliant with grade-appropriate design standards? For early
+      grades, expect a child-friendly typeface (clear, simple letterforms rather than ornate serif faces),
+      with a font size that does not drop below around 12 pt.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_2
+    question: >-
+      Is the content free of significant typographical or grammatical errors? (Limited missing commas or
+      spaces are acceptable, but any issues that may confuse the reader, for example, a missing word creating
+      a nonsense sentence, should be penalised. Sentences deliberately written wrongly to be corrected in a
+      student exercise should not be considered).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_3
+    question: >-
+      Do spacing, line length, and integration of text with images support readability and reading aloud for
+      the intended grade or reading level? (For example, is there generous word and line spacing that does not
+      drop below 1.5, and ample white space around text.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_4
+    question: >-
+      Is instructional text placed on clean, solid-colour or unshaded backgrounds, avoiding text overlaid on
+      busy photographs, watermarks, or dense patterns that would cause visual clutter or become illegible in
+      low-quality/greyscale printing?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_fail_1
+    question: >-
+      Many pieces of text or images extend into margins, are cropped in printing, or colours significantly
+      reduce legibility in low-quality print.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: layout_fail_2
+    question: >-
+      Poor page design with numerous formatting issues or errors that significantly impede readability (for
+      example, the presence of repeated typographical errors and/or inconsistent numbering across multiple
+      pages in the book. Repeated errors imply errors appearing across more than one unit, errors of more than
+      one type, or errors that affect meaning, instructions, or a teacher/learner's confidence in the text.
+      Sentences deliberately written wrongly to be corrected in a student exercise should not be considered.)
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+Use of Images:
+  name: Use of Images
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    This section is evaluated per lesson. Apply each criterion to every lesson in the textbook.
+
+    - **Yes**: Awarded only if 80% or more of all lessons in the book pass the check.
+    - **No**: Awarded if less than 80% of lessons pass the check.
+
+    Ignore front matter, back matter, copyright pages, title pages, and publisher logos unless a criterion explicitly asks about navigational structure.
+  requires_justification: false
+  criteria:
+  - id: images_1
+    question: >-
+      Do most double pages contain images that are primarily instructional rather than decorative? (For
+      example, image shows the character performing an action from the text rather than a decorative border.
+      For books not organised as double page spreads, consider the majority of single pages.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_2
+    question: >-
+      Are images consistently clear, distinct, and of high technical quality? (Do not consider colour for this
+      criterion).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_3
+    question: >-
+      Are most images rendered in full colour or high-quality greyscale to support engagement and object
+      recognition?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_4
+    question: >-
+      Do images help the learner understand words, actions, events, or ideas on the page? (For example, a
+      visual that clarifies a new vocabulary word, or illustrations that depict the events of the passage.)
+      Images should support meaning, not replace word reading: a design where the child can complete the task
+      by naming the picture rather than reading the word does not meet this check.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_5
+    question: >-
+      Are all captions, labels, and other text elements directly tied to an image (for example, “Fig. 1”,
+      diagram labels) accurate?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_fail_1
+    question: >-
+      Images are missing, irrelevant, or of such poor visual quality that they distract or confuse the
+      learner.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: images_fail_2
+    question: >-
+      Images are very repetitive or decorative-only.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+Structure and Organisation:
+  name: Structure and Organisation
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    This section includes both holistic and per-lesson criteria. Each criterion is labelled by evaluation type.
+
+    **Holistic** checks are whole-book judgments based on the textbook's structure, scope, sequence, and content.
+
+    **Per-Lesson** checks require applying the criterion to every lesson in the textbook; answer **Yes** only if 80% or more of lessons pass the check.
+  requires_justification: false
+  criteria:
+  - id: structure_1
+    question: >-
+      [Holistic] Is the content well organised with clear and consistent navigation aids? It should include
+      all of the following: table of contents, headings, lesson boundaries, page numbers.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: structure_2
+    question: >-
+      [Per-Lesson] Do units or lessons use a consistent pupil-facing structure so that learners can easily
+      navigate the textbook? (If the pupil pages show lesson structure - labelled activities, recurring
+      sections - judge consistency from what is shown: visible structure that varies unpredictably across
+      lessons is a 'no'.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: structure_3
+    question: >-
+      [Per-Lesson] Are specific icons or visual signposts used consistently to guide the learner? Simple,
+      recurring visual cues (for example, a 'Pencil' icon for writing) should identify activity types,
+      enabling non-fluent readers to understand task requirements without complex written instructions.
+      Functional equivalents count (for example, recurring activity letters A–D, colour-coding, or a fixed
+      activity order that signals the task type).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: structure_fail_1
+    question: >-
+      [Holistic] Organisation is fundamentally flawed, with incorrect or contradictory structural elements
+      (for example, an inaccurate page number in the Table of Contents) that actively mislead or confuse the
+      user.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Alignment Within and Between Lessons:
+  name: Alignment Within and Between Lessons
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    This section includes both holistic and per-lesson criteria. Each criterion is labelled by evaluation type.
+
+    **Holistic** checks are whole-book judgments based on the textbook's structure, scope, sequence, and content.
+
+    **Per-Lesson** checks require applying the criterion to every lesson in the textbook; answer **Yes** only if 80% or more of lessons pass the check.
+  requires_justification: false
+  criteria:
+  - id: alignment_1
+    question: >-
+      [Per-Lesson] Is there visible coherence among the learning content and activities around an identifiable
+      lesson focus? (Judge only the material printed in the textbook (for example, all activities clearly
+      linking to a single skill) rather than inferring a teacher's intended objective or lesson plan.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: alignment_2
+    question: >-
+      [Holistic] Do most lessons build on prior skills and knowledge through logical sequencing? (For example,
+      lessons using visual representations for single-digit addition appear before introducing abstract
+      two-digit column addition or lessons on identifying nouns appear before a lesson on using adjectives to
+      describe nouns.) Only consider skills and knowledge presented in this textbook to make this judgement.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: alignment_3
+    question: >-
+      [Holistic] Is the textbook spiralled, meaning several key skills or concepts are not just repeated, but
+      revisited with increased complexity in later units (for example, Unit 2: 'Count groups of objects using
+      pictorial arrays'; Unit 7: 'Translate groups of objects into repeated addition sentences' or Unit 1:
+      'Identify a noun'; Unit 8: 'Use nouns in a sentence')? Refer to content within units rather than just
+      unit titles to make this judgement.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: alignment_fail_2
+    question: >-
+      [Holistic] The textbook introduces sudden, unsupported jumps in difficulty, presenting problems or
+      activities that require entirely new reasoning or skills abruptly disconnected from the surrounding
+      text, visuals, or preceding questions, and with no examples or support to bridge the cognitive gap.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: alignment_fail_1
+    question: >-
+      [Holistic] Most lessons heavily rely on prerequisite knowledge that is neither reviewed nor supported in
+      the current textbook and is not clearly reasonable to assume as prior-grade knowledge (for example,
+      asking students to solve subtraction equations requiring regrouping when foundational place value
+      concepts of tens and ones have not been established or to write a story with dialogue but speech marks
+      have not been introduced).
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+Practice and Instructional Exercises:
+  name: Practice and Instructional Exercises
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    This section includes both holistic and per-lesson criteria. Each criterion is labelled by evaluation type.
+
+    **Holistic** checks are whole-book judgments based on the textbook's structure, scope, sequence, and content.
+
+    **Per-Lesson** checks require applying the criterion to every lesson in the textbook; answer **Yes** only if 80% or more of lessons pass the check.
+  requires_justification: false
+  criteria:
+  - id: practice_1
+    question: >-
+      [Per-Lesson] Does the lesson structure include opportunities for independent practice (for example,
+      tasks with explicit directions or formats that require an individual learner response such as writing,
+      matching, selecting, or completing answers independently) rather than only teacher-led activities?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_4
+    question: >-
+      [Per-Lesson] Do the activities require students to actively practise, apply, or analyse lesson content,
+      themes, or skills, rather than merely occupying the student with tasks related to the lesson's general
+      theme (for example, colouring in pictures when the target skill is not colouring, or other tasks which
+      can be completed without using or engaging with the target skill or content taught in the lesson)?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_2
+    question: >-
+      [Holistic] Does the textbook provide varied opportunities for learners to practise and apply skills
+      across the book (for example, types of tasks might include matching equations to pictorial arrays,
+      completing abstract written equations, multiple-choice questions, open-ended word problems or tasks,
+      drawing representations of concrete manipulatives, sorting/matching tasks, written exercises, or
+      one-word answers), without relying so heavily on one activity type that the work becomes repetitive or
+      narrow? (Pupil books legitimately reuse a small set of familiar formats; judge variety in proportion to
+      the book's design rather than expecting the full instructional range.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: practice_3
+    question: >-
+      [Holistic] Are there regular cumulative assessments where students must demonstrate or synthesise recent
+      skills (for example, specific calculation methods, place value concepts, vocabulary or grammatical
+      structures) to prove they have mastered the unit's content? The tasks must be deliberately included as
+      assessments rather than incidental to score 'yes' (for example, a quiz, or a multi-step word problem
+      related to the unit or other activities labelled as tests, learning checks or reviews).
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: practice_fail_1
+    question: >-
+      [Per-Lesson] There are no practice activities for learners, or activities are presented without
+      instructions.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_fail_2
+    question: >-
+      [Per-Lesson] Practice tasks consistently exceed learners' reading or writing capability or stamina for
+      the grade.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_fail_3
+    question: >-
+      [Per-Lesson] Lessons focus exclusively on memorisation or basic recall without requiring conceptual
+      understanding. Do not trigger this fail if there are opportunities for open-ended problem-solving,
+      critical analysis, or discussion.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: practice_fail_4
+    question: >-
+      [Per-Lesson] Activities are limited to repetitive copying.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+Literacy Subject Specific Checks:
+  name: Literacy Subject Specific Checks
+  allows_na: false
+  gating_question: null
+  section_preface: |-
+    This section includes both holistic and per-lesson criteria. Each criterion is labelled by evaluation type.
+
+    **Holistic** checks are whole-book judgments based on the textbook's structure, scope, sequence, and content.
+
+    **Per-Lesson** checks require applying the criterion to every lesson in the textbook; answer **Yes** only if 80% or more of lessons pass the check.
+  requires_justification: false
+  criteria:
+  - id: literacy_1
+    question: >-
+      [Holistic] Does the textbook explicitly teach phonics, with sound–symbol correspondences (letters,
+      digraphs or syllables, as suits the language's orthography) introduced a few at a time in a planned
+      order, and require learners to use them to read words, with later content recombining earlier
+      correspondences and new combinations formed only from taught elements? (Activities that merely look like
+      phonics do not count as evidence: sound-spotting tasks never used for decoding, or highlighted letters
+      inside vocabulary taught as whole words.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: literacy_2
+    question: >-
+      [Per-Lesson] Are any vocabulary words included in stories or exercises useful words the learner will
+      meet again rather than rare one-off items or words already known (for example, high-utility words that
+      recur across many texts, words central to understanding the current text or topic or base words that
+      extend through prefixes and suffixes)? For Grade 1 texts, this might include some Tier 1 words under
+      Beck and McKeown's Tiered Vocabulary definitions, but by Grade 2 and 3, vocabulary words should be
+      mainly from Tier 2.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: literacy_3
+    question: >-
+      [Holistic] After reading passages or stories, do most lessons include tasks that check understanding,
+      including both literal retrieval tasks or questions (for example, “Where did the family go?”) and
+      grade-appropriate inference (for example, “Why was the goat hungry?”)? Tasks the child could complete by
+      copying words or naming a picture, without understanding the text, do not count.
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: literacy_4
+    question: >-
+      [Holistic] Do textbooks show small, incremental increases in complexity from start to end, maintaining
+      accessibility in most lessons while also introducing an element of challenge (for example, length of
+      reading passages increases, comprehension questions require more inference, or words to read are
+      increasingly long/more complex)?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: literacy_5
+    question: >-
+      [Per-Lesson] Does the book include explicit encoding or spelling practice (for example, “write the
+      missing grapheme/word” activities, building word families, spelling target words from memory or
+      dictation, or practising specific sound-spelling patterns)? (Copying words into shape/silhouette boxes
+      does not count.)
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: literacy_6
+    question: >-
+      [Holistic] Does the text introduce new language patterns (for example, plural forms, tense shifts, new
+      punctuation) systematically and gradually, with only one new complexity added at a time and sufficient
+      repetition provided before introducing the next?
+    criterion_type: positive
+    allows_na: false
+    evaluation_type: holistic
+  - id: literacy_fail_1
+    question: >-
+      [Holistic] By the later portion of a Grade 1 or 2 textbook, texts remain largely non-decodable based on
+      the phonics or spelling patterns taught earlier in the same textbook OR if the book does not teach
+      phonics or spelling patterns, Grade 1 or 2 textbooks show a clear and repeated pattern of
+      non-decodability (for example, the text contains a high proportion of 'unpredictable' vocabulary with
+      complex vowel teams or irregular spellings). Ensure that the order in which phonics or spelling patterns
+      are presented through the textbook is closely analysed when scoring for this check. (Mark N/A for books
+      outside Grades 1–2.)
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: literacy_fail_2
+    question: >-
+      [Holistic] The programme's primary route to word reading is alphabetical order or whole-word methods
+      rather than a systematic phonics sequence. For example, letters are covered A–Z as the reading sequence
+      itself, or word reading rests mainly on memorising whole words by visual form (look-and-say lists, or
+      word-shape/silhouette boxes used as the main spelling method), guessing from pictures or context, or
+      repeated reading of ordinary texts, with any sound work peripheral and never used for decoding. (An
+      alphabet chart, or occasional shape-box practice for irregular words within a genuine phonics sequence,
+      does not trigger this fail.)
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic
+  - id: literacy_fail_3
+    question: >-
+      [Per-Lesson] The lesson teaches or models incorrect content as if it were correct (for example, a wrong
+      definition or an inaccurate descriptor like 'largest' instead of 'highest'). Errors deliberately
+      included for students to find or correct do not count.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: per_lesson
+  - id: literacy_fail_4
+    question: >-
+      [Holistic] New sounds or high-frequency (“tricky”) words are introduced in such volume, or with so
+      little review, that there is no consolidation before the next set is added.
+    criterion_type: fail_condition
+    allows_na: false
+    evaluation_type: holistic

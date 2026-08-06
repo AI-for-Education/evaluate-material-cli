@@ -1,0 +1,31 @@
+Literacy Subject-Specific Checks - Reading Comprehension:
+  name: Literacy Subject-Specific Checks - Reading Comprehension
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: literacy_reading_comprehension_1
+    question: Does the lesson build or activate the background knowledge and vocabulary needed to understand the text (for example, pre-teaching key words or discussing the topic before reading)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_reading_comprehension_2
+    question: Is at least one comprehension approach taught or prompted explicitly (for example, predicting, questioning, clarifying, summarising, or inferring), rather than only literal recall?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_reading_comprehension_3
+    question: Does the lesson give children time to engage with the passage itself (for example, reading it independently, with a partner, or by listening to an adult read it aloud) before they are asked to answer or discuss comprehension questions?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_reading_comprehension_4
+    question: Do students discuss or respond to the meaning of the text using evidence from it (for example, questions that require returning to the text)?
+    criterion_type: positive
+    allows_na: false
+  - id: literacy_reading_comprehension_fail_1
+    question: All comprehension tasks are literal recall only (locate and copy), with no inference, interpretation, or discussion of meaning.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: literacy_reading_comprehension_fail_2
+    question: The lesson relies heavily on "Round Robin" or "Popcorn" reading (one student reads aloud while the rest listen passively), minimising actual reading time, wherever reading aloud occurs.
+    criterion_type: fail_condition
+    allows_na: false

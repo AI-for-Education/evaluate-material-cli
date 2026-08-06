@@ -1,0 +1,241 @@
+Topical Interest and Book Structure:
+  name: Topical Interest and Book Structure
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: topical_1
+    question: Does the text follow a clear, coherent structure that builds anticipation or reinforcement appropriate
+      to its genre? For informational texts, this means a recognisable expository framework (for example, description,
+      sequence, question-and-answer, compare-and-contrast, or cause-and-effect) with a logical progression starting
+      with an opening that introduces the topic. It may, but is not required to, have a closing that draws it together
+      (for example, a summary, a surprising final fact, or a question inviting further thought). Note that this
+      structure may be signalled implicitly through the content pattern (for example a question followed by an answer)
+      rather than via structured headings.
+    criterion_type: positive
+    allows_na: false
+  - id: topical_2
+    question: Does the text build reader interest and support understanding by connecting the topic to knowledge
+      or experiences accessible to children, for example through familiar examples, comparisons, objects, or activities?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_3
+    question: Does the text spark and sustain curiosity or wonder about its topic (for example, through surprising
+      facts, questions posed directly to the reader, or invitations to observe, compare, or predict), rather than
+      simply presenting information to be received passively?
+    criterion_type: positive
+    allows_na: false
+  - id: topical_fail_1
+    question: The informational text presents disconnected facts with no unifying topic, logical progression, or
+      sense of completeness, so it reads as a random collection of statements rather than a coherent treatment of
+      its subject. Note that a unifying topic signalled by the book's title is insufficient to pass this criterion;
+      the logical progression and sense of completeness must be evidenced throughout the book.
+    criterion_type: fail_condition
+    allows_na: false
+Cultural Relevancy:
+  name: Cultural Relevancy
+  allows_na: true
+  gating_question: null
+  section_preface: Use the selected country context provided before the rubric questions.
+  requires_justification: false
+  criteria:
+  - id: cultural_1
+    question: Are key animals, objects, foods, or other cultural symbols (for example, games, clothing) recognised
+      and included in relatable situations for the chosen country context, or are unfamiliar ones clearly explained
+      or shown visually? (Select N/A if no country selected only).
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_2
+    question: Do the illustrations reflect the selected country context (for example, depicting recognisable local
+      architecture, native flora and fauna, culturally appropriate clothing, or familiar daily environments) so
+      that the learner can readily identify with the visuals? (Select N/A if no country selected only).
+    criterion_type: positive
+    allows_na: false
+  - id: cultural_fail_1
+    question: The story’s core content, setting, or names are so culturally specific (to a country context outside
+      the one selected) that they create a very significant barrier to comprehension, and the story provides no
+      scaffolding (for example, analogies, definitions, or clear visual cues) to make them accessible. (Select N/A
+      if no country selected only).
+    criterion_type: fail_condition
+    allows_na: false
+Opportunities for Discussion:
+  name: Opportunities for Discussion
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: discussion_1
+    question: Does the text present compelling real-world concepts, surprising facts, or meaningful human or animal
+      experiences that prompt reflection or rich discussion (for example, a text about volcanoes that frames the
+      eruption by the way it changes a community and deliberately leaves room for exploration or questions rather
+      than one that safely lists closed-ended eruption statistics)? Note that to score 'yes' the text must not just
+      contain compelling information, but present it in such a way that it prompts questions.
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_2
+    question: Do the photographs or illustrations provide engaging details that encourage close looking or conversation
+      (for example, showing how something works, making comparisons, capturing expressive real-life moments, or
+      offering visual clues that help explain new vocabulary)? Note that a 'yes' requires the illustration to support
+      conversation rather than simply supporting conceptual understanding.
+    criterion_type: positive
+    allows_na: false
+  - id: discussion_fail_1
+    question: There are no meaningful opportunities for discussion in the text or illustrations. For example, the
+      book is purely a mechanical reading exercise with no cohesive narrative arc or theme development.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: discussion_fail_2
+    question: The book contains only single words or labels per page.
+    criterion_type: fail_condition
+    allows_na: false
+Level and Complexity of Text:
+  name: Level and Complexity of Text
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: level_1
+    question: Is most vocabulary familiar and age appropriate for a Grade 1-3 (aged 6-9) child, with few uncommon
+      words, only small amounts of basic implied information and limited use of idioms, metaphors, or colloquialisms
+      (for example, “run out of time”) that may confuse learners despite using simple words? Score 'yes' if the
+      vocabulary is consistent in the majority of areas mentioned. Minor deviations in one area should not mean
+      a book scores a 'no'.
+    criterion_type: positive
+    allows_na: false
+  - id: level_2
+    question: Where topic-specific or technical vocabulary is introduced, are the majority of new terms supported
+      at or near first use (for example, defined in context, explained in a caption or glossary, supported through
+      analogy, or shown in a labelled illustration)?
+    criterion_type: positive
+    allows_na: false
+  - id: level_3
+    question: Are sentence structures mostly simple or compound, with only occasional complex ones that remain easy
+      to understand?
+    criterion_type: positive
+    allows_na: false
+  - id: level_4
+    question: Are there no more than about 10 sentences per page?
+    criterion_type: positive
+    allows_na: false
+  - id: level_5
+    question: Are punctuation, grammar, and capitalisation accurate and consistent? Ignore one minor mistake (such
+      as a missing capital letter for a proper noun occurring once), but mark 'yes' for mistakes found beyond this.
+    criterion_type: positive
+    allows_na: false
+  - id: level_6
+    question: Does the text use straightforward, supportive syntax designed to minimise cognitive load for young
+      learners (for example, predominantly using active voice over passive, ensuring pronoun referents are unambiguous
+      and formatting line breaks to keep natural phrases together)?
+    criterion_type: positive
+    allows_na: false
+  - id: level_7
+    question: Is any adult-facing text (for example, adult guidance or small print) clearly separated from the learner’s
+      text?
+    criterion_type: positive
+    allows_na: false
+  - id: level_8
+    question: Is the font size, spacing, and style legible for early readers to decode independently (for example,
+      a font which uses single-story 'a' and 'g', distinct letter/number forms so that similar characters aren't
+      easily confused and at least 1.5 line spacing)?
+    criterion_type: positive
+    allows_na: false
+  - id: level_9
+    question: Are the themes, concepts, and emotional demands appropriate for Grade 1-3 learners (approx. ages 6-9)?
+      The content should explore themes and emotional scenarios typical of early childhood (such as navigating peer
+      conflict or family dynamics), rather than requiring adult maturity to understand.
+    criterion_type: positive
+    allows_na: false
+  - id: level_10
+    question: Are ideas sequenced for learning, moving from familiar or concrete concepts to newer or more abstract
+      ones, rather than simply being organised structurally (for example, categorically, chronologically, or alphabetically)
+      without building on prior knowledge?
+    criterion_type: positive
+    allows_na: false
+  - id: level_11
+    question: Does the text use clear signposting to make the relationships between ideas explicit, rather than
+      leaving the reader to infer causal or contrastive links between bare statements? To score 'yes' the text must
+      use deliberate linking features such as simple connectives (for example, because, so, but, then), time-order
+      words for sequencing (for example, first, next, then), elaborative phrases (for example, such as), summary
+      sentences, or clear structures such as a Q&A, subheadings or bullet points.
+    criterion_type: positive
+    allows_na: false
+  - id: level_fail_1
+    question: The text’s length, vocabulary, or sentence structure is significantly different from the requirements
+      for any reasonable early reading level (1-4).
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_2
+    question: The text contains multiple significant punctuation, grammar, or capitalisation errors (not stylistic).
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_3
+    question: The font or spacing makes text visually impossible or almost impossible to read or decode.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: level_fail_4
+    question: Archaic or obsolete language is widespread or necessary to understand the story.
+    criterion_type: fail_condition
+    allows_na: false
+Use of Images:
+  name: Use of Images
+  allows_na: false
+  gating_question: null
+  section_preface: null
+  requires_justification: false
+  criteria:
+  - id: illustrations_1
+    question: Does every page or double page spread in the main text include an illustration? Do not evaluate supplementary
+      sections such as title pages, contents, or teacher instructions.
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_2
+    question: Where illustrations are present, do they depict the content described in the text on the same page
+      or spread, without contradicting or omitting key elements?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_3
+    question: Do the illustrations, diagrams, or photographs actively support concept learning (for example, specialised
+      features such as labelled parts, cross-sections, life cycles, sequences shown step by step, captions explaining
+      what is shown or techniques supporting relational understanding such as zooming in or showing scale), with
+      any labels placed on or directly beside what they name rather than in a separate key, and not serving only
+      as decoration? Give 'no' if the images are visuals with no specialised features that support conceptual understanding.
+      To score 'yes' there should be two or more images that fulfill the criterion.
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_4
+    question: Are all images visually appealing, utilising either high-quality colour or intentional, well-executed
+      monochrome (such as high-contrast grayscale or black-and-white)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_5
+    question: Do the illustrations include sufficient details and context to aid comprehension (for example, clear
+      facial expressions where people are present, environmental details, visual cues)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_6
+    question: Is the illustration style consistent across the book (for example, technique, palette, line work,
+      and level of detail), suggesting a single artistic vision rather than illustrations drawn from different artists
+      or sources? Score 'yes', if the illustrations are consistent in the majority of the dimensions listed above.
+      Minor deviations in one area do not disrupt the single artistic vision.
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_7
+    question: Are illustrations free from visible errors (awkward poses, missing parts, distortions, or splits across
+      pages where this was not intended)?
+    criterion_type: positive
+    allows_na: false
+  - id: illustrations_fail_1
+    question: Several two-page spreads lack an illustration.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: illustrations_fail_2
+    question: Multiple illustrations are highly confusing, contradictory, or misleading.
+    criterion_type: fail_condition
+    allows_na: false
+  - id: illustrations_fail_3
+    question: Multiple illustrations are irrelevant or of such poor quality they hinder comprehension.
+    criterion_type: fail_condition
+    allows_na: false
