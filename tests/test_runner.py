@@ -75,7 +75,22 @@ def test_is_successful_result_variants(tmp_path: Path) -> None:
     assert runner.is_successful_result(error_result) is False
 
     good = tmp_path / "ok.json"
-    good.write_text(json.dumps({"sections": {"A": []}}), encoding="utf-8")
+    good.write_text(
+        json.dumps(
+            {
+                "sections": {
+                    "A": [
+                        {
+                            "criterion_id": "a_1",
+                            "response": "Yes",
+                            "justification": "The activity supports this criterion.",
+                        }
+                    ]
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
     assert runner.is_successful_result(good) is True
 
 
@@ -96,6 +111,36 @@ def test_evaluate_one_skips_existing(monkeypatch: pytest.MonkeyPatch, tmp_path: 
 
     assert outcome.success is True
     assert outcome.payload["status"] == "skipped"
+
+
+@pytest.mark.parametrize("justification", [None, "", "   ", 7])
+@pytest.mark.parametrize("context", [None, {"country_context": None, "document_context_hash": None}])
+def test_saved_result_without_usable_justification_is_evaluated_again(
+    justification, context, tmp_path: Path
+) -> None:
+    report_path = tmp_path / "report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "sections": {
+                    "Objectives": [
+                        {
+                            "criterion_id": "objectives_1",
+                            "response": "Yes",
+                            "justification": justification,
+                        }
+                    ]
+                },
+                "scores": {"final_score": 100.0},
+                "failed_sections": [],
+                "country_context": None,
+                "document_context_hash": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert runner.is_successful_result(report_path, context=context) is False
 
 
 @pytest.mark.parametrize(
@@ -123,7 +168,15 @@ def test_modern_batch_result_reuse_checks_effective_context(
         return {
             "pdf_path": str(pdf),
             "model": "model",
-            "sections": {"Objectives": []},
+            "sections": {
+                "Objectives": [
+                    {
+                        "criterion_id": "objectives_1",
+                        "response": "Yes",
+                        "justification": "The lesson states a measurable objective.",
+                    }
+                ]
+            },
             "failed_sections": [],
         }
 

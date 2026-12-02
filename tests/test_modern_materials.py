@@ -31,7 +31,10 @@ def mocked_section_calls(monkeypatch):
 
     def section_answers(caller, pdf_path, section_name, criteria, **kwargs):
         return [
-            base_scorer.CriterionResult(criterion_id=criterion.id, response="Yes") for criterion in criteria
+            base_scorer.CriterionResult(
+                criterion_id=criterion.id, response="Yes", justification="Synthetic criterion evidence"
+            )
+            for criterion in criteria
         ]
 
     section_eval = Mock(side_effect=section_answers)
@@ -178,6 +181,18 @@ def test_all_section_schemas_have_provider_compatible_names_and_criterion_ids(ma
         schema = response_model.model_json_schema()
         assert 1 <= len(schema["title"]) <= 64, (material, name, schema["title"])
         assert set(schema["properties"]) == {criterion.id for criterion in section.criteria}
+        assert all(
+            "justification" in field.annotation.model_fields for field in response_model.model_fields.values()
+        )
+        prompt = base_scorer.build_section_prompt(
+            name,
+            section.criteria,
+            resource_type=material,
+            requires_justification=section.requires_justification,
+            requires_severity=section.requires_severity,
+        )
+        assert '"justification"' in prompt
+        assert "Provide a brief justification for your selection" in prompt
 
 
 @pytest.mark.parametrize(

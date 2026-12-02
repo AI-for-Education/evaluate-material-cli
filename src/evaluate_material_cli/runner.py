@@ -96,17 +96,26 @@ def is_successful_result(path: Path, *, context: dict[str, str | None] | None = 
     except (ValueError, OSError):
         return False
 
-    if not isinstance(data, dict) or "error" in data or "sections" not in data:
+    if not isinstance(data, dict) or "error" in data or data.get("failed_sections"):
         return False
+    sections = data.get("sections")
+    if not isinstance(sections, dict) or not sections:
+        return False
+    for rows in sections.values():
+        if not isinstance(rows, list) or not rows:
+            return False
+        for row in rows:
+            if not isinstance(row, dict):
+                return False
+            justification = row.get("justification")
+            if not isinstance(justification, str) or not justification.strip():
+                return False
     if not context:
         return True
 
-    sections = data["sections"]
     scores = data.get("scores")
     return (
-        isinstance(sections, dict)
-        and bool(sections)
-        and isinstance(scores, dict)
+        isinstance(scores, dict)
         and "final_score" in scores
         and data.get("failed_sections") == []
         and all(key in data and data[key] == value for key, value in context.items())

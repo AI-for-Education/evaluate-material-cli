@@ -16,12 +16,12 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from enum import Enum
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 from fdllm.helpers import get_caller
 from fdllm.llmtypes import LLMCaller, LLMDocument, LLMMessage
 from fdllm.sysutils import register_models
-from pydantic import BaseModel, create_model
+from pydantic import BaseModel, StringConstraints, create_model
 
 from ._resources import RESOURCE_ROOT
 from .criteria import (
@@ -178,11 +178,15 @@ class BinaryResponse(Enum):
     NA = "N/A"
 
 
+Justification = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
 class CriterionResult(BaseModel):
     """Result of evaluating a single criterion."""
 
     criterion_id: str
     response: Literal["Yes", "No", "N/A"]
+    justification: Justification
 
 
 class BiasFactualResult(BaseModel):
@@ -190,7 +194,7 @@ class BiasFactualResult(BaseModel):
 
     criterion_id: str
     response: Literal["Yes", "No"]
-    justification: str
+    justification: Justification
     severity: Literal["Minor", "Major"] | None = None
 
 
@@ -198,7 +202,13 @@ class CriterionResponseWithJustification(BaseModel):
     """Response schema for a single criterion requiring justification."""
 
     response: Literal["Yes", "No"]
-    justification: str
+    justification: Justification
+
+
+class CriterionResponseWithJustificationAndNA(CriterionResponseWithJustification):
+    """Response and explanation for a criterion that permits N/A."""
+
+    response: Literal["Yes", "No", "N/A"]
 
 
 class CriterionResponseWithJustificationAndSeverity(CriterionResponseWithJustification):
@@ -219,7 +229,7 @@ def create_section_response_model(
 ) -> type[BaseModel]:
     """Dynamically create a Pydantic model for a section's response schema.
 
-    Each criterion ID becomes a field with Literal type for allowed responses.
+    Each criterion ID becomes a field containing its answer and justification.
 
     Args:
         section_name: Name of the section (used for model naming).
@@ -230,10 +240,11 @@ def create_section_response_model(
     """
     fields: dict[str, Any] = {}
     for criterion in criteria:
-        if criterion.allows_na:
-            field_type = Literal["Yes", "No", "N/A"]
-        else:
-            field_type = Literal["Yes", "No"]
+        field_type = (
+            CriterionResponseWithJustificationAndNA
+            if criterion.allows_na
+            else CriterionResponseWithJustification
+        )
         fields[criterion.id] = (field_type, ...)
 
     return create_model(_section_response_model_name(section_name), **fields)
@@ -294,7 +305,7 @@ def build_section_prompt(
         criteria: List of criteria to evaluate.
         resource_type: Material type for prompt customization.
         section_preface: Optional rich context/scoring guide to include before questions.
-        requires_justification: If True, require a justification for each response.
+        requires_justification: Selects the indicator format; every criterion requires justification.
         requires_severity: If True, require Minor/Major severity when an issue is found.
         document_context: Optional context about the document (e.g., chunk info).
             Prepended to the prompt when provided.
@@ -316,43 +327,27 @@ def build_section_prompt(
 
 """
 
-    # Build response instructions based on whether justification is required
-    if requires_justification:
-        issue_response = _indicator_issue_response(resource_type, section_name)
-        clean_response = "No" if issue_response == "Yes" else "Yes"
-        severity_instruction = (
-            f'\n- If "{issue_response}", specify whether this is a "Minor" or "Major" issue'
-            if requires_severity
-            else ""
-        )
-        response_fields = (
-            f'"response", "justification", and "severity" (null if response is {clean_response})'
-            if requires_severity
-            else '"response" and "justification"'
-        )
-        response_instruction = f"""For each criterion:
-- Respond with "Yes" or "No"
+    response_instruction = 'Respond with "Yes" or "No"'
+    if not requires_justification and any(c.allows_na for c in criteria):
+        response_instruction += ', or "N/A" only for criteria whose response schema permits it'
+    issue_response = _indicator_issue_response(resource_type, section_name)
+    clean_response = "No" if issue_response == "Yes" else "Yes"
+    severity_instruction = (
+        f'\n- If "{issue_response}", specify whether this is a "Minor" or "Major" issue'
+        if requires_severity
+        else ""
+    )
+    response_fields = (
+        f'"response", "justification", and "severity" (null if response is {clean_response})'
+        if requires_severity
+        else '"response" and "justification"'
+    )
+    response_instruction = f"""For each criterion:
+- {response_instruction}
 - Provide a brief justification for your selection{severity_instruction}
 
 Respond with a JSON object where each key is the criterion ID and the value is an object \
 containing {response_fields}."""
-    else:
-        # Check if any criteria allow N/A
-        any_allows_na = any(c.allows_na for c in criteria)
-        example_id = criteria[0].id.split("_")[0] + "_1" if criteria else "criterion_1"
-        if any_allows_na:
-            response_instruction = (
-                'For each criterion, respond with exactly "Yes", "No", or "N/A" '
-                "(N/A only where indicated as allowed).\n\n"
-                f"Respond with a JSON object where each key is the criterion ID "
-                f'(e.g., "{example_id}") and the value is your response.'
-            )
-        else:
-            response_instruction = (
-                'For each criterion, respond with exactly "Yes" or "No".\n\n'
-                f"Respond with a JSON object where each key is the criterion ID "
-                f'(e.g., "{example_id}") and the value is your response.'
-            )
 
     context, doc_type = RESOURCE_CONTEXTS[resource_type]
 
@@ -394,7 +389,7 @@ def evaluate_section_batched(
         criteria: List of criteria to evaluate.
         resource_type: Material type for prompt customization.
         section_preface: Optional rich context/scoring guide to include before questions.
-        requires_justification: If True, use BiasFactualResult with justification.
+        requires_justification: If True, use the indicator result format. Every result has justification.
         requires_severity: If True, also request Minor/Major severity for issues.
         document_context: Optional context about the document (e.g., chunk info).
             Prepended to the prompt when provided.
@@ -439,31 +434,28 @@ def evaluate_section_batched(
         context_label=f"section '{section_name}'",
     )
 
+    validated_response = response_model.model_validate(result_data)
+
     # Convert to list of results
     results: list[CriterionResult] | list[BiasFactualResult] = []
     for criterion in criteria:
         criterion_id = criterion.id
+        criterion_data = getattr(validated_response, criterion_id).model_dump()
         if requires_justification:
-            default_response = (
-                "Yes" if _indicator_issue_response(resource_type, section_name) == "No" else "No"
-            )
-            criterion_data = result_data.get(
-                criterion_id, {"response": default_response, "justification": "", "severity": None}
-            )
             results.append(
                 BiasFactualResult(
                     criterion_id=criterion_id,
-                    response=criterion_data.get("response", "No"),
-                    justification=criterion_data.get("justification", ""),
+                    response=criterion_data["response"],
+                    justification=criterion_data["justification"],
                     severity=criterion_data.get("severity"),
                 )
             )
         else:
-            response_value = result_data.get(criterion_id, "No")
             results.append(
                 CriterionResult(
                     criterion_id=criterion_id,
-                    response=response_value,
+                    response=criterion_data["response"],
+                    justification=criterion_data["justification"],
                 )
             )
 
@@ -524,10 +516,10 @@ Respond in JSON format:
     return GatingQuestionResult(**result_data)
 
 
-def _make_na_results(section) -> list[dict]:
+def _make_na_results(section, justification: str) -> list[dict]:
     """Create N/A results for all criteria in a section."""
     return [
-        CriterionResult(criterion_id=criterion.id, response="N/A").model_dump()
+        CriterionResult(criterion_id=criterion.id, response="N/A", justification=justification).model_dump()
         for criterion in section.criteria
     ]
 
@@ -568,7 +560,12 @@ def _evaluate_one_section(
         and not has_country_context
         and section_name in COUNTRY_CONTEXT_REQUIRED_SECTIONS
     ):
-        return (section_name, _make_na_results(section), None, False)
+        return (
+            section_name,
+            _make_na_results(section, "No country context was provided for this country-dependent check."),
+            None,
+            False,
+        )
 
     # Handle gating if present
     gating_question = section.gating_question
@@ -577,10 +574,22 @@ def _evaluate_one_section(
             gating_result = evaluate_gating(caller, pdf_path, resource_type, gating_question)
         except Exception:
             logger.exception("Section '%s': gating evaluation failed after retries", section_name)
-            return (section_name, _make_na_results(section), None, True)
+            return (
+                section_name,
+                _make_na_results(
+                    section, "The country-context check failed, so this criterion could not be assessed."
+                ),
+                None,
+                True,
+            )
         gating_dict = gating_result.model_dump()
         if gating_result.country_context_known == "No":
-            return (section_name, _make_na_results(section), gating_dict, False)
+            return (
+                section_name,
+                _make_na_results(section, "The country context could not be identified from the document."),
+                gating_dict,
+                False,
+            )
 
     # Evaluate the section
     try:
@@ -604,7 +613,11 @@ def _evaluate_one_section(
         result_by_id = {r.criterion_id: r.model_dump() for r in criterion_results}
         section_results = [
             (
-                CriterionResult(criterion_id=criterion.id, response="N/A").model_dump()
+                CriterionResult(
+                    criterion_id=criterion.id,
+                    response="N/A",
+                    justification="No country context was provided for this country-dependent check.",
+                ).model_dump()
                 if criterion.id in forced_na_criteria
                 else result_by_id[criterion.id]
             )
@@ -613,7 +626,14 @@ def _evaluate_one_section(
         return (section_name, section_results, gating_dict, False)
     except Exception:
         logger.exception("Section '%s': evaluation failed after retries", section_name)
-        return (section_name, _make_na_results(section), gating_dict, True)
+        return (
+            section_name,
+            _make_na_results(
+                section, "The section evaluation failed, so this criterion could not be assessed."
+            ),
+            gating_dict,
+            True,
+        )
 
 
 def evaluate_resource(

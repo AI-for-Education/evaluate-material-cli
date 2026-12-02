@@ -31,11 +31,9 @@ def model_provider(material_type: MaterialType, monkeypatch: pytest.MonkeyPatch)
                 response = "No" if material_type == "textbook" else "Yes"
             else:
                 response = "No" if criterion.criterion_type == CriterionType.FAIL_CONDITION else "Yes"
-            answer = response
-            if section.requires_justification:
-                answer = {"response": response, "justification": "Synthetic provider response"}
-                if section.requires_severity:
-                    answer["severity"] = None
+            answer = {"response": response, "justification": "Synthetic provider response"}
+            if section.requires_severity:
+                answer["severity"] = None
             answers[criterion.id] = answer
 
     def respond(messages, *, response_schema, max_tokens):
@@ -101,6 +99,7 @@ def test_run_one_saves_complete_report_for_every_rubric(
         rows = report["sections"][section_name]
         assert [row["criterion_id"] for row in rows] == [criterion.id for criterion in section.criteria]
         assert [row["question"] for row in rows] == [criterion.question for criterion in section.criteria]
+        assert all(row["justification"].strip() for row in rows)
 
     if material_type in LEGACY_MATERIAL_TYPES:
         assert report["gating"]
@@ -130,6 +129,18 @@ def test_run_one_saves_complete_report_for_every_rubric(
                     for row in report["sections"]["Use of Visual Aids"]
                     if row["response"] == "N/A"
                 } == {"visual_aids_3", "visual_aids_fail_2"}
+
+    first_rows = next(iter(report["sections"].values()))
+    del first_rows[0]["justification"]
+    report_path.write_text(json.dumps(report), encoding="utf-8")
+    previous_calls = model_provider.call.call_count
+
+    refreshed = CliRunner().invoke(cmd.app, arguments)
+
+    assert refreshed.exit_code == 0, refreshed.output
+    assert model_provider.call.call_count > previous_calls
+    updated = json.loads(report_path.read_text(encoding="utf-8"))
+    assert all(row["justification"].strip() for rows in updated["sections"].values() for row in rows)
 
 
 @pytest.mark.parametrize("material_type", ["lesson_plan_numeracy"])
@@ -177,6 +188,12 @@ def test_config_commands_save_reports_and_reuse_completed_results(
     assert all(report["country_context"] == "Kenya" for report in reports)
     assert all(report["scores"]["final_score"] == 100.0 for report in reports)
     assert all(report["failed_sections"] == [] for report in reports)
+    assert all(
+        row["justification"].strip()
+        for report in reports
+        for rows in report["sections"].values()
+        for row in rows
+    )
     calls_before_reuse = model_provider.call.call_count
 
     repeated = cli.invoke(cmd.app, ["run-from-config", str(config_path)])
