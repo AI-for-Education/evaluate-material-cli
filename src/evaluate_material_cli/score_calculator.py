@@ -1,7 +1,7 @@
 """Module for calculating derived scores from binary criterion results.
 
 This module implements the scoring logic defined in the Binary Evaluation Rubrics
-for storybooks, textbooks, and lesson plans. It converts raw binary responses into:
+for reading books, textbooks, and lesson plans. It converts raw binary responses into:
 - Section scores (percentage of positive criteria met)
 - Final scores (mean of section scores)
 - Suitability ratings based on score thresholds
@@ -15,21 +15,15 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 from .criteria import (
+    CRITERIA_LOADERS,
+    INDICATOR_SECTIONS,
+    ISSUE_FREE_INDICATOR_MATERIAL_TYPES,
     CriterionType,
-    load_lesson_plan_criteria,
-    load_storybook_criteria,
-    load_textbook_criteria,
+    MaterialType,
 )
-
-MaterialType = Literal["storybook", "textbook", "lesson_plan"]
-CRITERIA_LOADERS: dict[MaterialType, Callable[[], dict[str, Any]]] = {
-    "storybook": load_storybook_criteria,
-    "textbook": load_textbook_criteria,
-    "lesson_plan": load_lesson_plan_criteria,
-}
 
 
 class SuitabilityRating(Enum):
@@ -75,11 +69,6 @@ class EvaluationScores:
     factual_indicator: BiasFactualIndicator | None
     sections_included_in_final: list[str]
     sections_excluded_as_na: list[str]
-
-
-# Sections to exclude from final score calculation (kept as separate indicators)
-INDICATOR_SECTIONS = {"Bias", "Factual Accuracy"}
-ISSUE_FREE_INDICATOR_MATERIAL_TYPES = {"storybook", "lesson_plan"}
 
 
 def get_suitability_rating(score: float) -> SuitabilityRating:
@@ -194,8 +183,8 @@ def extract_bias_factual_indicator(
 ) -> BiasFactualIndicator:
     """Extract bias or factual accuracy indicator from responses.
 
-    Legacy textbook indicators use "Yes" for an issue. The current legacy
-    storybook and lesson-plan rubrics use issue-free wording, so "No" is an issue.
+    Legacy textbook indicators use "Yes" for an issue. The other rubrics use
+    issue-free wording, so "No" means an issue was found.
 
     Args:
         section_name: Either "Bias" or "Factual Accuracy".
@@ -233,7 +222,7 @@ def calculate_scores_from_results(
 
     Args:
         results: Raw evaluation results dict with sections key.
-        resource_type: Material type used to load criteria and interpret indicators.
+        resource_type: Material type to load correct criteria.
 
     Returns:
         EvaluationScores with all calculated values.
@@ -547,8 +536,8 @@ def calculate_scores_from_df(df):
             - response (str): "Yes", "No", "N/A", or NaN/None
             - criterion_type (str): "Positive" or "Fail"
             - severity (str, optional): "Minor", "Major", or NaN
-            - material_type (str, optional): used to identify whether "No" or
-              "Yes" indicates a Bias/Factual Accuracy issue
+            - material_type (str, optional): used to identify issue-free
+              indicators where "No" means an issue was found
 
     Returns:
         Wide-format pandas DataFrame with one row per (book_name, model),

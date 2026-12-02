@@ -1,6 +1,7 @@
-"""Base scoring module with shared code for rubric-based material evaluation.
+"""Base scoring module with shared code for rubric-based resource evaluation.
 
-This module contains common functionality used by the legacy material types, including:
+This module contains common functionality used by rubric-based resource types,
+including:
 - LLM caller setup for multiple providers
 - Response model generation
 - Section-based batched evaluation
@@ -22,35 +23,87 @@ from fdllm.llmtypes import LLMCaller, LLMDocument, LLMMessage
 from fdllm.sysutils import register_models
 from pydantic import BaseModel, create_model
 
+from ._resources import RESOURCE_ROOT
+from .criteria import (
+    CRITERIA_LOADERS,
+    INDICATOR_SECTIONS,
+    ISSUE_FREE_INDICATOR_MATERIAL_TYPES,
+    LEGACY_MATERIAL_TYPES,
+    LESSON_PLAN_MATERIAL_TYPES,
+    SELECTED_COUNTRY_CONTEXT_TYPES,
+    MaterialType,
+)
+
 logger = logging.getLogger(__name__)
 
-MaterialType = Literal["storybook", "textbook", "lesson_plan"]
-ISSUE_FREE_INDICATOR_MATERIAL_TYPES = {"storybook", "lesson_plan"}
-INDICATOR_SECTIONS = {"Bias", "Factual Accuracy"}
+COUNTRY_CONTEXT_REQUIRED_SECTIONS = {
+    "Cultural Relevance and Representation",
+    "Cultural Relevancy",
+    "Topical Relevancy",
+}
+
+COUNTRY_CONTEXT_VISUAL_AID_CRITERIA = {"visual_aids_3", "visual_aids_fail_2"}
 
 RESOURCE_CONTEXTS: dict[MaterialType, tuple[str, str]] = {
-    "storybook": ("a storybook for use in LMIC early literacy education", "storybook PDF"),
+    "storybook": (
+        "a reading book for use in LMIC early literacy education",
+        "reading book PDF",
+    ),
+    "storybook_decodable": (
+        "a decodable reading book for use in LMIC early literacy education",
+        "reading book PDF",
+    ),
+    "storybook_picture_child": (
+        "a picture book for children to read in LMIC early literacy education",
+        "reading book PDF",
+    ),
+    "storybook_picture_adult": (
+        "a picture book for adults to read aloud in LMIC early literacy education",
+        "reading book PDF",
+    ),
+    "storybook_informational_child": (
+        "an informational reading book for children to read in LMIC early literacy education",
+        "reading book PDF",
+    ),
+    "storybook_informational_adult": (
+        "an informational reading book for adults to read aloud in LMIC early literacy education",
+        "reading book PDF",
+    ),
     "textbook": (
         "a textbook for use in LMIC early literacy education (Grade 1-3)",
         "textbook PDF",
     ),
-    "lesson_plan": (
-        "a lesson plan for use in LMIC foundational learning classrooms",
-        "lesson plan PDF",
+    "textbook_numeracy_independent_use": (
+        "a numeracy textbook for independent student use in LMIC foundational learning classrooms",
+        "textbook PDF",
+    ),
+    "textbook_numeracy_teacher_mediated": (
+        "a numeracy textbook for teacher-mediated use in LMIC foundational learning classrooms",
+        "textbook PDF",
+    ),
+    "textbook_literacy_independent_use": (
+        "a literacy textbook for independent student use in LMIC foundational learning classrooms",
+        "textbook PDF",
+    ),
+    "textbook_literacy_teacher_mediated": (
+        "a literacy textbook for teacher-mediated use in LMIC foundational learning classrooms",
+        "textbook PDF",
+    ),
+    **dict.fromkeys(
+        LESSON_PLAN_MATERIAL_TYPES,
+        ("a lesson plan for use in LMIC foundational learning classrooms", "lesson plan PDF"),
     ),
 }
 
 GATING_CONTEXTS: dict[MaterialType, tuple[str, str]] = {
-    "storybook": ("a storybook for use in LMIC early literacy education", "storybook"),
-    "textbook": ("a textbook for use in LMIC early literacy education", "textbook"),
-    "lesson_plan": (
-        "a lesson plan for use in LMIC foundational learning classrooms",
-        "lesson plan",
-    ),
+    material_type: (context, doc_type.removesuffix(" PDF"))
+    for material_type, (context, doc_type) in RESOURCE_CONTEXTS.items()
 }
+# The legacy textbook country gate uses the broader education context.
+GATING_CONTEXTS["textbook"] = ("a textbook for use in LMIC early literacy education", "textbook")
 
 # Register custom models from the project's custom_models.yaml
-_CUSTOM_MODELS_PATH = Path(__file__).parent.parent.parent / "custom_models.yaml"
+_CUSTOM_MODELS_PATH = RESOURCE_ROOT / "custom_models.yaml"
 if _CUSTOM_MODELS_PATH.exists():
     register_models(_CUSTOM_MODELS_PATH)
 
@@ -133,15 +186,12 @@ class CriterionResult(BaseModel):
 
 
 class BiasFactualResult(BaseModel):
-    """Result of evaluating a bias or factual accuracy criterion.
-
-    These criteria require justification and severity rating.
-    """
+    """Result of evaluating a bias or factual accuracy criterion."""
 
     criterion_id: str
     response: Literal["Yes", "No"]
     justification: str
-    severity: Literal["Minor", "Major"] | None = None  # Required if response is Yes
+    severity: Literal["Minor", "Major"] | None = None
 
 
 class CriterionResponseWithJustification(BaseModel):
@@ -149,7 +199,18 @@ class CriterionResponseWithJustification(BaseModel):
 
     response: Literal["Yes", "No"]
     justification: str
-    severity: Literal["Minor", "Major"] | None = None
+
+
+class CriterionResponseWithJustificationAndSeverity(CriterionResponseWithJustification):
+    """Response schema for a criterion that also requires an issue severity."""
+
+    severity: Literal["Minor", "Major"] | None
+
+
+def _section_response_model_name(section_name: str) -> str:
+    """Create a stable Pydantic model name from a rubric section name."""
+    model_name = "".join(part for part in section_name.title() if part.isalnum())
+    return f"{model_name or 'Section'}Response"
 
 
 def create_section_response_model(
@@ -175,18 +236,19 @@ def create_section_response_model(
             field_type = Literal["Yes", "No"]
         fields[criterion.id] = (field_type, ...)
 
-    # Create a valid Python identifier from section name
-    model_name = section_name.replace(" ", "").replace("and", "And") + "Response"
-    return create_model(model_name, **fields)
+    return create_model(_section_response_model_name(section_name), **fields)
 
 
 def create_section_response_model_with_justification(
     section_name: str,
     criteria: list,
+    *,
+    requires_severity: bool = False,
 ) -> type[BaseModel]:
     """Dynamically create a Pydantic model for sections requiring justification.
 
-    Each criterion ID becomes a field containing response, justification, and severity.
+    Each criterion ID becomes a field containing response and justification,
+    with optional severity when required by the rubric.
 
     Args:
         section_name: Name of the section (used for model naming).
@@ -195,13 +257,16 @@ def create_section_response_model_with_justification(
     Returns:
         A dynamically created Pydantic model class.
     """
+    response_type = (
+        CriterionResponseWithJustificationAndSeverity
+        if requires_severity
+        else CriterionResponseWithJustification
+    )
     fields: dict[str, Any] = {}
     for criterion in criteria:
-        fields[criterion.id] = (CriterionResponseWithJustification, ...)
+        fields[criterion.id] = (response_type, ...)
 
-    # Create a valid Python identifier from section name
-    model_name = section_name.replace(" ", "").replace("and", "And") + "Response"
-    return create_model(model_name, **fields)
+    return create_model(_section_response_model_name(section_name), **fields)
 
 
 def _indicator_issue_response(resource_type: MaterialType, section_name: str) -> Literal["Yes", "No"]:
@@ -217,6 +282,7 @@ def build_section_prompt(
     resource_type: MaterialType = "storybook",
     section_preface: str | None = None,
     requires_justification: bool = False,
+    requires_severity: bool = False,
     document_context: str | None = None,
 ) -> str:
     """Build the prompt text for a section without making an API call.
@@ -228,7 +294,8 @@ def build_section_prompt(
         criteria: List of criteria to evaluate.
         resource_type: Material type for prompt customization.
         section_preface: Optional rich context/scoring guide to include before questions.
-        requires_justification: If True, include justification/severity instructions.
+        requires_justification: If True, require a justification for each response.
+        requires_severity: If True, require Minor/Major severity when an issue is found.
         document_context: Optional context about the document (e.g., chunk info).
             Prepended to the prompt when provided.
 
@@ -253,13 +320,22 @@ def build_section_prompt(
     if requires_justification:
         issue_response = _indicator_issue_response(resource_type, section_name)
         clean_response = "No" if issue_response == "Yes" else "Yes"
+        severity_instruction = (
+            f'\n- If "{issue_response}", specify whether this is a "Minor" or "Major" issue'
+            if requires_severity
+            else ""
+        )
+        response_fields = (
+            f'"response", "justification", and "severity" (null if response is {clean_response})'
+            if requires_severity
+            else '"response" and "justification"'
+        )
         response_instruction = f"""For each criterion:
 - Respond with "Yes" or "No"
-- Provide a brief justification for your selection
-- If "{issue_response}", specify whether this is a "Minor" or "Major" issue
+- Provide a brief justification for your selection{severity_instruction}
 
 Respond with a JSON object where each key is the criterion ID and the value is an object \
-containing "response", "justification", and "severity" (null if response is {clean_response})."""
+containing {response_fields}."""
     else:
         # Check if any criteria allow N/A
         any_allows_na = any(c.allows_na for c in criteria)
@@ -306,6 +382,7 @@ def evaluate_section_batched(
     resource_type: MaterialType = "storybook",
     section_preface: str | None = None,
     requires_justification: bool = False,
+    requires_severity: bool = False,
     document_context: str | None = None,
 ) -> list[CriterionResult] | list[BiasFactualResult]:
     """Evaluate all criteria in a section with a single API call.
@@ -317,7 +394,8 @@ def evaluate_section_batched(
         criteria: List of criteria to evaluate.
         resource_type: Material type for prompt customization.
         section_preface: Optional rich context/scoring guide to include before questions.
-        requires_justification: If True, use BiasFactualResult with justification/severity.
+        requires_justification: If True, use BiasFactualResult with justification.
+        requires_severity: If True, also request Minor/Major severity for issues.
         document_context: Optional context about the document (e.g., chunk info).
             Prepended to the prompt when provided.
 
@@ -331,6 +409,7 @@ def evaluate_section_batched(
         resource_type=resource_type,
         section_preface=section_preface,
         requires_justification=requires_justification,
+        requires_severity=requires_severity,
         document_context=document_context,
     )
 
@@ -343,7 +422,11 @@ def evaluate_section_batched(
 
     # Create dynamic response model for this section
     if requires_justification:
-        response_model = create_section_response_model_with_justification(section_name, criteria)
+        response_model = create_section_response_model_with_justification(
+            section_name,
+            criteria,
+            requires_severity=requires_severity,
+        )
     else:
         response_model = create_section_response_model(section_name, criteria)
 
@@ -365,8 +448,7 @@ def evaluate_section_batched(
                 "Yes" if _indicator_issue_response(resource_type, section_name) == "No" else "No"
             )
             criterion_data = result_data.get(
-                criterion_id,
-                {"response": default_response, "justification": "", "severity": None},
+                criterion_id, {"response": default_response, "justification": "", "severity": None}
             )
             results.append(
                 BiasFactualResult(
@@ -450,6 +532,19 @@ def _make_na_results(section) -> list[dict]:
     ]
 
 
+def _make_country_context_document_context(
+    country_context: str | None,
+    document_context: str | None,
+) -> str | None:
+    """Combine caller-supplied document context with selected country context."""
+    parts = []
+    if country_context:
+        parts.append(f"Selected country context: {country_context}")
+    if document_context:
+        parts.append(document_context)
+    return "\n\n".join(parts) if parts else None
+
+
 def _evaluate_one_section(
     caller: LLMCaller,
     pdf_path: Path | str,
@@ -457,6 +552,7 @@ def _evaluate_one_section(
     section: Any,
     resource_type: MaterialType,
     document_context: str | None,
+    country_context: str | None,
 ) -> tuple[str, list[dict], dict | None, bool]:
     """Evaluate a single section (gating + criteria).
 
@@ -464,6 +560,15 @@ def _evaluate_one_section(
         (section_name, results_list, gating_dict_or_none, is_failed)
     """
     gating_dict = None
+    has_country_context = bool(country_context)
+    uses_selected_country_context = resource_type in SELECTED_COUNTRY_CONTEXT_TYPES
+
+    if (
+        uses_selected_country_context
+        and not has_country_context
+        and section_name in COUNTRY_CONTEXT_REQUIRED_SECTIONS
+    ):
+        return (section_name, _make_na_results(section), None, False)
 
     # Handle gating if present
     gating_question = section.gating_question
@@ -479,17 +584,33 @@ def _evaluate_one_section(
 
     # Evaluate the section
     try:
+        criteria = section.criteria
+        forced_na_criteria = set()
+        if uses_selected_country_context and not has_country_context and section_name == "Use of Visual Aids":
+            forced_na_criteria = COUNTRY_CONTEXT_VISUAL_AID_CRITERIA
+            criteria = [c for c in section.criteria if c.id not in forced_na_criteria]
+
         criterion_results = evaluate_section_batched(
             caller,
             pdf_path,
             section_name,
-            section.criteria,
+            criteria,
             resource_type=resource_type,
             section_preface=section.section_preface,
             requires_justification=section.requires_justification,
+            requires_severity=section.requires_severity,
             document_context=document_context,
         )
-        return (section_name, [r.model_dump() for r in criterion_results], gating_dict, False)
+        result_by_id = {r.criterion_id: r.model_dump() for r in criterion_results}
+        section_results = [
+            (
+                CriterionResult(criterion_id=criterion.id, response="N/A").model_dump()
+                if criterion.id in forced_na_criteria
+                else result_by_id[criterion.id]
+            )
+            for criterion in section.criteria
+        ]
+        return (section_name, section_results, gating_dict, False)
     except Exception:
         logger.exception("Section '%s': evaluation failed after retries", section_name)
         return (section_name, _make_na_results(section), gating_dict, True)
@@ -503,9 +624,10 @@ def evaluate_resource(
     model_name: str = "gemini-2.5-flash",
     verbose: bool = True,
     document_context: str | None = None,
+    country_context: str | None = None,
     on_section_complete: Callable[[str, int, int], None] | None = None,
 ) -> dict:
-    """Evaluate a resource against all criteria for its material type.
+    """Evaluate a resource against all criteria.
 
     Gating logic is data-driven: any section with a non-null ``gating_question``
     in the criteria data will be gated. If the gating answer is "No", the
@@ -518,6 +640,7 @@ def evaluate_resource(
         model_name: Model to use.
         verbose: If True, print progress updates.
         document_context: Optional context about the document.
+        country_context: Optional selected country context for updated rubrics.
         on_section_complete: Optional callback after each section completes.
 
     Returns:
@@ -525,6 +648,9 @@ def evaluate_resource(
     """
     caller = get_caller(model_name)
     sections = criteria_loader()
+    country_context = (country_context or "").strip() or None
+    prompt_country_context = country_context if resource_type in SELECTED_COUNTRY_CONTEXT_TYPES else None
+    prompt_document_context = _make_country_context_document_context(prompt_country_context, document_context)
 
     results: dict[str, Any] = {
         "pdf_path": str(pdf_path),
@@ -535,6 +661,9 @@ def evaluate_resource(
         "failed_sections": [],
     }
 
+    if resource_type not in LEGACY_MATERIAL_TYPES:
+        results["country_context"] = prompt_country_context
+
     total_sections = len(sections)
 
     # Submit all sections to thread pool
@@ -542,7 +671,14 @@ def evaluate_resource(
     with ThreadPoolExecutor() as executor:
         futures = {
             executor.submit(
-                _evaluate_one_section, caller, pdf_path, name, section, resource_type, document_context
+                _evaluate_one_section,
+                caller,
+                pdf_path,
+                name,
+                section,
+                resource_type,
+                prompt_document_context,
+                country_context,
             ): name
             for name, section in sections.items()
         }
@@ -584,41 +720,7 @@ def evaluate_resource(
     return results
 
 
-# --- Resource configs ---
-
-
-def _lazy_load_storybook():
-    from .criteria import load_storybook_criteria
-
-    return load_storybook_criteria()
-
-
-def _lazy_load_textbook():
-    from .criteria import load_textbook_criteria
-
-    return load_textbook_criteria()
-
-
-def _lazy_load_lesson_plan():
-    from .criteria import load_lesson_plan_criteria
-
-    return load_lesson_plan_criteria()
-
-
-STORYBOOK_CONFIG: dict[str, Any] = {
-    "resource_type": "storybook",
-    "criteria_loader": _lazy_load_storybook,
-}
-TEXTBOOK_CONFIG: dict[str, Any] = {
-    "resource_type": "textbook",
-    "criteria_loader": _lazy_load_textbook,
-}
-LESSON_PLAN_CONFIG: dict[str, Any] = {
-    "resource_type": "lesson_plan",
-    "criteria_loader": _lazy_load_lesson_plan,
-}
 MATERIAL_CONFIGS: dict[str, dict[str, Any]] = {
-    "storybook": STORYBOOK_CONFIG,
-    "textbook": TEXTBOOK_CONFIG,
-    "lesson_plan": LESSON_PLAN_CONFIG,
+    material_type: {"resource_type": material_type, "criteria_loader": loader}
+    for material_type, loader in CRITERIA_LOADERS.items()
 }

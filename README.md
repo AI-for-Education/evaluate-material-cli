@@ -1,7 +1,7 @@
 # Evaluation Batch CLI
 [![codecov](https://codecov.io/gh/AI-for-Education/evaluate-material-cli/graph/badge.svg?token=9VZADG2Z9S)](https://codecov.io/gh/AI-for-Education/evaluate-material-cli)
 
-Standalone command-line tool to run legacy storybook, textbook, or lesson-plan PDF evaluations at scale.
+Standalone command-line tool to evaluate reading-book, textbook, and lesson-plan PDFs with Evaluation rubrics in line with the API ones.
 
 ## What It Does
 
@@ -50,30 +50,37 @@ OpenAI and Anthropic models use their standard env vars:
 
 ## Rubrics
 
-You must choose one rubric for each run:
+Choose one of the 19 material types listed by `uv run evaluate-material-cli run-one --help`.
 
-- `storybook`
-- `textbook`
-- `lesson_plan`
+- **Reading books** — five rubrics for decodable, picture, and informational books
+- **Textbooks** — four rubrics for literacy and numeracy
+- **Lesson plans** — seven subject-specific rubrics
+- **General-purpose rubrics** — `storybook`, `textbook`, and `lesson_plan`
 
-These map to:
+`--rubric-name` and `rubric_name` remain aliases for `--material-type` and `material_type`.
 
-- `rubrics/storybook.yaml` plus `rubrics/storybook_common.yaml`
-- `rubrics/textbook.yaml`
-- `rubrics/lesson_plan.yaml`
+### Country context
 
-These reproduce the three legacy material choices exposed by the Evaluation frontend. The
-`--rubric-name` option and `rubric_name` config key remain accepted as compatibility aliases.
+Country input is optional for all 19 rubrics. Set `--country-context` or `country_context` in config.
+
+- **Reading books (5), textbooks (4), and lesson plans (7).** The JSON report stores the selected
+  country as `country_context`. Of the five reading-book rubrics, the four picture and informational
+  variants use it for Cultural Relevancy. The decodable rubric needs no country. Textbooks use it
+  for Topical Relevancy, and lesson plans use it for Cultural Relevance and Representation plus two
+  Use of Visual Aids checks. These checks are `N/A` when country is blank.
+- **Legacy `storybook`, `textbook`, and `lesson_plan`.** The CLI checks the PDF. If it cannot
+  identify the country, the gated section is `N/A`.
 
 ## Command Overview
 
 ### 1. Run a single PDF
 
 ```bash
-uv run evaluate-material-cli run-one /path/to/book.pdf \
+uv run evaluate-material-cli run-one /path/to/lesson.pdf \
   --model gemini-3-flash \
-  --material-type storybook \
-  --output-dir outputs/storybooks
+  --material-type lesson_plan_numeracy \
+  --country-context Kenya \
+  --output-dir outputs/lessons
 ```
 
 Common options:
@@ -82,7 +89,7 @@ Common options:
 - `--verbose/--quiet`: toggle section progress logs
 - `--document-context "..."`: prepend extra context to prompts
 
-### 2. Run a batch folder
+### 2. Run a batch
 
 ```bash
 uv run evaluate-material-cli run-batch /path/to/pdfs \
@@ -113,6 +120,7 @@ uv run evaluate-material-cli run-from-config config.json
 ```
 
 Supports JSON and YAML.
+A batch run uses one optional country setting for all PDFs.
 
 ## Config Examples
 
@@ -123,7 +131,8 @@ Supports JSON and YAML.
   "mode": "batch",
   "input_dir": "data/textbooks",
   "models": ["gemini-3-flash", "gpt-5-mini-2025-08-07-medium"],
-  "material_type": "textbook",
+  "material_type": "textbook_literacy_independent_use",
+  "country_context": "Kenya",
   "output_dir": "outputs/textbooks",
   "glob": "*.pdf",
   "overwrite": false,
@@ -163,6 +172,8 @@ Successful outputs include:
 - material type (`rubric_name` is also retained as a compatibility alias)
 - computed scores
 - timestamp
+
+For non-legacy rubrics, changing the country used for scoring or the document context reruns the evaluation and replaces the saved JSON.
 
 Failure outputs include:
 

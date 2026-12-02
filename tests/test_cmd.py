@@ -88,7 +88,8 @@ def test_run_from_config_batch(monkeypatch: pytest.MonkeyPatch, runner: CliRunne
                 "mode": "batch",
                 "input_dir": str(input_dir),
                 "models": ["gemini-3-flash"],
-                "material_type": "textbook",
+                "material_type": "textbook_numeracy_teacher_mediated",
+                "country_context": "Kenya",
                 "output_dir": str(tmp_path / "outputs"),
                 "verbose": False,
             }
@@ -100,7 +101,8 @@ def test_run_from_config_batch(monkeypatch: pytest.MonkeyPatch, runner: CliRunne
 
     def fake_evaluate_batch(**kwargs):
         called["value"] = True
-        assert kwargs["material_type"] == "textbook"
+        assert kwargs["material_type"] == "textbook_numeracy_teacher_mediated"
+        assert kwargs["country_context"] == "Kenya"
         return {"gemini-3-flash": {"success": 1, "failed": 0, "skipped": 0}}
 
     monkeypatch.setattr(cmd, "evaluate_batch", fake_evaluate_batch)
@@ -117,6 +119,38 @@ def test_run_batch_requires_models(runner: CliRunner, tmp_path: Path) -> None:
         ["run-batch", str(tmp_path), "--rubric-name", "storybook"],
     )
     assert result.exit_code != 0
+
+
+@pytest.mark.parametrize("material_type", ["storybook_informational_child", "storybook_informational_adult"])
+def test_run_one_passes_new_rubric_and_country(
+    material_type: str, monkeypatch: pytest.MonkeyPatch, runner: CliRunner, tmp_path: Path
+) -> None:
+    pdf_path = tmp_path / "book.pdf"
+    pdf_path.write_bytes(b"%PDF-1.4\n%stub")
+
+    def fake_evaluate_one(**kwargs):
+        assert kwargs["material_type"] == material_type
+        assert kwargs["country_context"] == "Kenya"
+        assert kwargs["document_context"] == "Grade 1 reading book"
+        return EvaluationOutcome(success=True, output_path=tmp_path / "out.json", payload={})
+
+    monkeypatch.setattr(cmd, "evaluate_one", fake_evaluate_one)
+    result = runner.invoke(
+        cmd.app,
+        [
+            "run-one",
+            str(pdf_path),
+            "--model",
+            "gemini-3-flash",
+            "--rubric-name",
+            material_type,
+            "--country-context",
+            "Kenya",
+            "--document-context",
+            "Grade 1 reading book",
+        ],
+    )
+    assert result.exit_code == 0, result.output
 
 
 def test_run_from_config_invalid_mode(runner: CliRunner, tmp_path: Path) -> None:
