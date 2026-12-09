@@ -21,7 +21,7 @@ from typing import Annotated, Any, Literal
 from fdllm.helpers import get_caller
 from fdllm.llmtypes import LLMCaller, LLMDocument, LLMMessage
 from fdllm.sysutils import register_models
-from pydantic import BaseModel, StringConstraints, create_model
+from pydantic import BaseModel, StringConstraints, ValidationError, create_model
 
 from ._resources import RESOURCE_ROOT
 from .criteria import (
@@ -119,8 +119,9 @@ def _call_and_parse(
     """Call the LLM and parse the JSON response, with retries.
 
     fdllm already retries rate-limit and connection errors internally.
-    This adds retries for JSON parsing failures, context-window errors,
-    and other response-level issues.
+    This adds retries for JSON parsing failures, responses that do not match
+    ``response_schema`` (e.g. a missing criterion or empty justification),
+    context-window errors, and other response-level issues.
 
     Args:
         caller: Configured LLMCaller.
@@ -131,7 +132,7 @@ def _call_and_parse(
         max_retries: Number of retries after the initial attempt (default 2).
 
     Returns:
-        Parsed dict from the JSON response.
+        Parsed dict from the JSON response, validated against ``response_schema``.
 
     Raises:
         The last exception if all retries are exhausted.
@@ -141,11 +142,24 @@ def _call_and_parse(
     for attempt in range(1 + max_retries):
         try:
             response = caller.call(messages, response_schema=response_schema, max_tokens=max_tokens)
-            return json.loads(response.Message)
+            data = json.loads(response.Message)
+            # Providers do not all enforce schema constraints (e.g. minLength), so
+            # validate here to retry instead of failing the whole section afterwards.
+            response_schema.model_validate(data)
+            return data
         except json.JSONDecodeError as exc:
             last_exc = exc
             logger.warning(
                 "%s: JSON parse error on attempt %d/%d: %s",
+                context_label,
+                attempt + 1,
+                1 + max_retries,
+                exc,
+            )
+        except ValidationError as exc:
+            last_exc = exc
+            logger.warning(
+                "%s: response failed schema validation on attempt %d/%d: %s",
                 context_label,
                 attempt + 1,
                 1 + max_retries,
@@ -217,10 +231,20 @@ class CriterionResponseWithJustificationAndSeverity(CriterionResponseWithJustifi
     severity: Literal["Minor", "Major"] | None
 
 
+_MAX_SCHEMA_NAME_LENGTH = 64  # OpenAI's limit on response_format.json_schema.name
+
+
 def _section_response_model_name(section_name: str) -> str:
-    """Create a stable Pydantic model name from a rubric section name."""
-    model_name = "".join(part for part in section_name.title() if part.isalnum())
-    return f"{model_name or 'Section'}Response"
+    """Build a schema name for a section that is a valid identifier within provider limits.
+
+    The model name is sent as the structured-output schema name, which OpenAI restricts to
+    64 characters matching ^[a-zA-Z0-9_-]+$.
+    """
+    suffix = "Response"
+    base = section_name.replace("and", "And")
+    base = "".join(ch for ch in base if ch.isascii() and (ch.isalnum() or ch == "_"))
+    base = base[: _MAX_SCHEMA_NAME_LENGTH - len(suffix)]
+    return (base or "Section") + suffix
 
 
 def create_section_response_model(

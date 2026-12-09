@@ -224,3 +224,74 @@ def test_legacy_gate_prompts_preserve_resource_wording(material, context, docume
     )
     assert f"Question: {question}" in message.Message
     assert parse.call_args.kwargs["response_schema"] is base_scorer.GatingQuestionResult
+
+
+def test_invalid_section_response_is_retried_then_accepted(monkeypatch):
+    """An empty justification fails schema validation and is retried instead of failing the section."""
+    import json
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(base_scorer.time, "sleep", lambda _: None)
+    section = CRITERIA_LOADERS["lesson_plan_numeracy"]()["Bias"]
+    ids = [criterion.id for criterion in section.criteria]
+    invalid = {cid: {"response": "Yes", "justification": "Clear."} for cid in ids}
+    invalid[ids[0]]["justification"] = "   "
+    valid = {cid: {"response": "Yes", "justification": "Clear."} for cid in ids}
+    caller = Mock()
+    caller.call.side_effect = [
+        SimpleNamespace(Message=json.dumps(invalid)),
+        SimpleNamespace(Message=json.dumps(valid)),
+    ]
+    monkeypatch.setattr(
+        base_scorer, "LLMDocument", Mock(return_value=base_scorer.LLMDocument(Data=b"%PDF-1.4\n%stub"))
+    )
+
+    results = base_scorer.evaluate_section_batched(
+        caller,
+        "plan.pdf",
+        "Bias",
+        section.criteria,
+        resource_type="lesson_plan_numeracy",
+        requires_justification=True,
+    )
+
+    assert caller.call.call_count == 2
+    assert [r.justification for r in results] == ["Clear."] * len(ids)
+
+
+def test_invalid_section_response_fails_after_retries(monkeypatch):
+    import json
+    from types import SimpleNamespace
+
+    from pydantic import ValidationError
+
+    monkeypatch.setattr(base_scorer.time, "sleep", lambda _: None)
+    section = CRITERIA_LOADERS["lesson_plan_numeracy"]()["Bias"]
+    caller = Mock()
+    caller.call.return_value = SimpleNamespace(Message=json.dumps({}))
+    monkeypatch.setattr(
+        base_scorer, "LLMDocument", Mock(return_value=base_scorer.LLMDocument(Data=b"%PDF-1.4\n%stub"))
+    )
+
+    with pytest.raises(ValidationError):
+        base_scorer.evaluate_section_batched(
+            caller, "plan.pdf", "Bias", section.criteria, requires_justification=True
+        )
+    assert caller.call.call_count == 3
+
+
+@pytest.mark.parametrize(
+    "section_name",
+    [
+        "Literacy Subject-Specific Checks - Phonics Decoding Phonological Awareness",
+        "Pédagogie et Évaluation des Élèves",
+        "x" * 200,
+        "---",
+    ],
+)
+def test_section_response_model_name_is_valid_for_openai(section_name):
+    import re
+
+    name = base_scorer._section_response_model_name(section_name)
+    assert re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", name), name
+    assert name.endswith("Response")
