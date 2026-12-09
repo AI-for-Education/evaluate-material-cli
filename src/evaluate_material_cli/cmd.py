@@ -3,18 +3,18 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated
 
 import typer
 
+from .base_scorer import MATERIAL_CONFIGS
+from .criteria import MaterialType
 from .runner import evaluate_batch, evaluate_one, load_config
 
 app = typer.Typer(
     no_args_is_help=True,
     help="Run storybook, textbook, or lesson-plan evaluations on PDF files.",
 )
-MaterialType = Literal["storybook", "textbook", "lesson_plan"]
-MATERIAL_TYPES = {"storybook", "textbook", "lesson_plan"}
 
 
 @app.command("run-one")
@@ -26,7 +26,7 @@ def run_one(
         typer.Option(
             "--material-type",
             "--rubric-name",
-            help="Material type: storybook, textbook, or lesson_plan",
+            help="Material type selects the rubric",
         ),
     ],
     output_dir: Annotated[
@@ -42,6 +42,10 @@ def run_one(
         str | None,
         typer.Option("--document-context", help="Extra context prepended to every section prompt"),
     ] = None,
+    country_context: Annotated[
+        str | None,
+        typer.Option("--country-context", help="Selected country for country-dependent rubrics"),
+    ] = None,
 ) -> None:
     """Run one PDF against one model."""
     if not pdf_path.exists():
@@ -55,6 +59,7 @@ def run_one(
         verbose=verbose,
         overwrite=overwrite,
         document_context=document_context,
+        country_context=country_context,
     )
 
     if outcome.payload.get("status") == "skipped":
@@ -79,7 +84,7 @@ def run_batch(
         typer.Option(
             "--material-type",
             "--rubric-name",
-            help="Material type: storybook, textbook, or lesson_plan",
+            help="Material type selects the rubric",
         ),
     ],
     output_dir: Annotated[
@@ -98,6 +103,10 @@ def run_batch(
         str | None,
         typer.Option("--document-context", help="Extra context prepended to every section prompt"),
     ] = None,
+    country_context: Annotated[
+        str | None,
+        typer.Option("--country-context", help="Selected country for country-dependent rubrics"),
+    ] = None,
 ) -> None:
     """Run all matching PDFs in a directory against one or more models."""
     if not input_dir.exists():
@@ -114,6 +123,7 @@ def run_batch(
         verbose=verbose,
         overwrite=overwrite,
         document_context=document_context,
+        country_context=country_context,
     )
 
     typer.echo("\nSummary")
@@ -133,8 +143,11 @@ def run_from_config(
     material_type = config.get("material_type", config.get("rubric_name"))
     if material_type is None:
         raise typer.BadParameter("Config must include 'material_type'")
-    if material_type not in MATERIAL_TYPES:
-        raise typer.BadParameter("Config 'material_type' must be 'storybook', 'textbook', or 'lesson_plan'")
+    if not isinstance(material_type, str) or material_type not in MATERIAL_CONFIGS:
+        raise typer.BadParameter(f"Config 'material_type' must be one of: {', '.join(MATERIAL_CONFIGS)}")
+    country_context = config.get("country_context")
+    if country_context is not None and not isinstance(country_context, str):
+        raise typer.BadParameter("Config 'country_context' must be a string or null")
 
     if mode == "one":
         run_one(
@@ -145,6 +158,7 @@ def run_from_config(
             overwrite=bool(config.get("overwrite", False)),
             verbose=bool(config.get("verbose", True)),
             document_context=config.get("document_context"),
+            country_context=country_context,
         )
         return
 
@@ -158,6 +172,7 @@ def run_from_config(
             overwrite=bool(config.get("overwrite", False)),
             verbose=bool(config.get("verbose", True)),
             document_context=config.get("document_context"),
+            country_context=country_context,
         )
         return
 

@@ -10,6 +10,8 @@ COPY pyproject.toml uv.lock README.md ./
 
 # Copy source code (required for building the package)
 COPY src ./src
+COPY rubrics ./rubrics
+COPY custom_models.yaml supported_models.yaml ./
 
 # Install dependencies
 RUN uv sync --frozen --no-dev

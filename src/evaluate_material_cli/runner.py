@@ -5,16 +5,19 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
 import yaml
 from pypdf import PdfReader
 
-from .base_scorer import MATERIAL_CONFIGS, MaterialType, evaluate_resource
+from ._resources import RESOURCE_ROOT
+from .base_scorer import MATERIAL_CONFIGS, evaluate_resource
+from .criteria import LEGACY_MATERIAL_TYPES, SELECTED_COUNTRY_CONTEXT_TYPES, MaterialType
 from .score_calculator import calculate_scores_from_results, scores_to_dict
 
-SUPPORTED_MODELS_PATH = Path(__file__).parent.parent.parent / "supported_models.yaml"
+SUPPORTED_MODELS_PATH = RESOURCE_ROOT / "supported_models.yaml"
 
 
 @dataclass
@@ -70,17 +73,53 @@ def output_path_for(
     return output_dir / f"{pdf_path.stem}_{material_type}_{_safe_model_name(model_name)}.json"
 
 
-def is_successful_result(path: Path) -> bool:
-    if not path.exists():
-        return False
+def _result_context(
+    material_type: MaterialType, country_context: str | None, document_context: str | None
+) -> dict[str, str | None]:
+    if material_type in LEGACY_MATERIAL_TYPES:
+        return {}
 
+    effective_country = None
+    if country_context and material_type in SELECTED_COUNTRY_CONTEXT_TYPES:
+        effective_country = country_context.strip() or None
+    document_hash = sha256(document_context.encode("utf-8")).hexdigest() if document_context else None
+    return {
+        "country_context": effective_country,
+        "document_context_hash": document_hash,
+    }
+
+
+def is_successful_result(path: Path, *, context: dict[str, str | None] | None = None) -> bool:
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-    except (json.JSONDecodeError, OSError):
+    except (ValueError, OSError):
         return False
 
-    return "error" not in data and "sections" in data
+    if not isinstance(data, dict) or "error" in data or data.get("failed_sections"):
+        return False
+    sections = data.get("sections")
+    if not isinstance(sections, dict) or not sections:
+        return False
+    for rows in sections.values():
+        if not isinstance(rows, list) or not rows:
+            return False
+        for row in rows:
+            if not isinstance(row, dict):
+                return False
+            justification = row.get("justification")
+            if not isinstance(justification, str) or not justification.strip():
+                return False
+    if not context:
+        return True
+
+    scores = data.get("scores")
+    return (
+        isinstance(scores, dict)
+        and "final_score" in scores
+        and data.get("failed_sections") == []
+        and all(key in data and data[key] == value for key, value in context.items())
+    )
 
 
 def evaluate_one(
@@ -92,11 +131,13 @@ def evaluate_one(
     verbose: bool,
     overwrite: bool,
     document_context: str | None = None,
+    country_context: str | None = None,
 ) -> EvaluationOutcome:
     output_dir.mkdir(parents=True, exist_ok=True)
     out_path = output_path_for(pdf_path, model_name, material_type, output_dir)
+    context = _result_context(material_type, country_context, document_context)
 
-    if not overwrite and is_successful_result(out_path):
+    if not overwrite and is_successful_result(out_path, context=context):
         return EvaluationOutcome(
             success=True,
             output_path=out_path,
@@ -112,9 +153,9 @@ def evaluate_one(
             model_name=model_name,
             verbose=verbose,
             document_context=document_context,
+            country_context=context.get("country_context"),
             **config,
         )
-
         criteria_defs = config["criteria_loader"]()
         question_map = {
             criterion.id: criterion.question
@@ -131,6 +172,7 @@ def evaluate_one(
         score_data = scores_to_dict(calculate_scores_from_results(result, material_type))
         payload = {
             **result,
+            **context,
             "material_type": material_type,
             # Kept as an output alias for consumers of earlier CLI results.
             "rubric_name": material_type,
@@ -140,6 +182,7 @@ def evaluate_one(
         success = True
     except Exception as exc:
         payload = {
+            **context,
             "pdf_path": str(pdf_path),
             "model": model_name,
             "material_type": material_type,
@@ -166,6 +209,7 @@ def evaluate_batch(
     verbose: bool,
     overwrite: bool,
     document_context: str | None = None,
+    country_context: str | None = None,
 ) -> dict[str, dict[str, int]]:
     pdf_paths = sorted(input_dir.glob(glob_pattern))
     if not pdf_paths:
@@ -191,11 +235,13 @@ def evaluate_batch(
                     verbose=verbose,
                     overwrite=overwrite,
                     document_context=document_context,
+                    country_context=country_context,
                 )
             except Exception as exc:  # pragma: no cover - defensive guard against future regressions
                 out_path = output_path_for(pdf_path, model_name, material_type, output_dir)
                 output_dir.mkdir(parents=True, exist_ok=True)
                 payload = {
+                    **_result_context(material_type, country_context, document_context),
                     "pdf_path": str(pdf_path),
                     "model": model_name,
                     "material_type": material_type,

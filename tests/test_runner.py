@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
 
 from evaluate_material_cli import runner
+from evaluate_material_cli.criteria import MaterialType
 
 
 class _FakePdfReader:
@@ -73,7 +75,22 @@ def test_is_successful_result_variants(tmp_path: Path) -> None:
     assert runner.is_successful_result(error_result) is False
 
     good = tmp_path / "ok.json"
-    good.write_text(json.dumps({"sections": {"A": []}}), encoding="utf-8")
+    good.write_text(
+        json.dumps(
+            {
+                "sections": {
+                    "A": [
+                        {
+                            "criterion_id": "a_1",
+                            "response": "Yes",
+                            "justification": "The activity supports this criterion.",
+                        }
+                    ]
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
     assert runner.is_successful_result(good) is True
 
 
@@ -81,7 +98,7 @@ def test_evaluate_one_skips_existing(monkeypatch: pytest.MonkeyPatch, tmp_path: 
     pdf = tmp_path / "book.pdf"
     pdf.write_text("x", encoding="utf-8")
 
-    monkeypatch.setattr(runner, "is_successful_result", lambda _path: True)
+    monkeypatch.setattr(runner, "is_successful_result", lambda _path, **_kwargs: True)
 
     outcome = runner.evaluate_one(
         pdf_path=pdf,
@@ -94,6 +111,122 @@ def test_evaluate_one_skips_existing(monkeypatch: pytest.MonkeyPatch, tmp_path: 
 
     assert outcome.success is True
     assert outcome.payload["status"] == "skipped"
+
+
+@pytest.mark.parametrize("justification", [None, "", "   ", 7])
+@pytest.mark.parametrize("context", [None, {"country_context": None, "document_context_hash": None}])
+def test_saved_result_without_usable_justification_is_evaluated_again(
+    justification, context, tmp_path: Path
+) -> None:
+    report_path = tmp_path / "report.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "sections": {
+                    "Objectives": [
+                        {
+                            "criterion_id": "objectives_1",
+                            "response": "Yes",
+                            "justification": justification,
+                        }
+                    ]
+                },
+                "scores": {"final_score": 100.0},
+                "failed_sections": [],
+                "country_context": None,
+                "document_context_hash": None,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert runner.is_successful_result(report_path, context=context) is False
+
+
+@pytest.mark.parametrize(
+    ("material_type", "country_context", "expected_country"),
+    [
+        ("lesson_plan_literacy_handwriting", " Kenya ", "Kenya"),
+        ("lesson_plan_literacy_handwriting", "  ", None),
+        ("storybook_decodable", "Kenya", None),
+    ],
+)
+def test_modern_batch_result_reuse_checks_effective_context(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    material_type: MaterialType,
+    country_context: str,
+    expected_country: str | None,
+) -> None:
+    pdf = tmp_path / "book.pdf"
+    pdf.write_bytes(b"%PDF-1.4\n%stub")
+    out_dir = tmp_path / "out"
+    calls: list[tuple[str | None, str | None]] = []
+
+    def fake_eval_resource(**kwargs):
+        calls.append((kwargs["country_context"], kwargs["document_context"]))
+        return {
+            "pdf_path": str(pdf),
+            "model": "model",
+            "sections": {
+                "Objectives": [
+                    {
+                        "criterion_id": "objectives_1",
+                        "response": "Yes",
+                        "justification": "The lesson states a measurable objective.",
+                    }
+                ]
+            },
+            "failed_sections": [],
+        }
+
+    monkeypatch.setattr(runner, "evaluate_resource", fake_eval_resource)
+
+    def run(country: str | None, document: str | None, *, overwrite: bool = False):
+        return runner.evaluate_batch(
+            input_dir=tmp_path,
+            models=["model"],
+            material_type=material_type,
+            output_dir=out_dir,
+            glob_pattern="*.pdf",
+            verbose=False,
+            overwrite=overwrite,
+            country_context=country,
+            document_context=document,
+        )["model"]
+
+    document = " Teacher guide.\n"
+    assert run(country_context, document)["success"] == 1
+    assert calls == [(expected_country, document)]
+    result_path = runner.output_path_for(pdf, "model", material_type, out_dir)
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    assert result["country_context"] == expected_country
+    assert result["document_context_hash"] == sha256(document.encode("utf-8")).hexdigest()
+    assert run(expected_country, document)["skipped"] == 1
+    assert len(calls) == 1
+
+    document = document.strip()
+    assert run(country_context, document)["success"] == 1
+    assert calls[-1] == (expected_country, document)
+    assert len(calls) == 2
+
+    if material_type == "storybook_decodable":
+        assert run("Tanzania", document)["skipped"] == 1
+    else:
+        assert run("Tanzania", document)["success"] == 1
+        assert calls[-1] == ("Tanzania", document)
+
+    for field in ("country_context", "document_context_hash", "failed_sections", "scores"):
+        result = json.loads(result_path.read_text(encoding="utf-8"))
+        del result[field]
+        result_path.write_text(json.dumps(result), encoding="utf-8")
+        assert run("Tanzania", document)["success"] == 1
+
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    result["failed_sections"] = ["Objectives"]
+    result_path.write_text(json.dumps(result), encoding="utf-8")
+    assert run("Tanzania", document)["success"] == 1
+    assert run("Tanzania", document, overwrite=True)["success"] == 1
 
 
 def test_evaluate_one_success_writes_file(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:

@@ -1,11 +1,7 @@
 """Parity tests for legacy material behavior in evaluation-api's Evaluate pathway."""
 
 from evaluate_material_cli.base_scorer import MATERIAL_CONFIGS, build_section_prompt
-from evaluate_material_cli.criteria import (
-    load_lesson_plan_criteria,
-    load_storybook_criteria,
-    load_textbook_criteria,
-)
+from evaluate_material_cli.criteria import CRITERIA_LOADERS, load_criteria
 from evaluate_material_cli.score_calculator import calculate_scores_from_results
 
 
@@ -14,9 +10,9 @@ def _criterion_count(sections) -> int:
 
 
 def test_legacy_rubric_composition_matches_evaluation_api() -> None:
-    storybook = load_storybook_criteria()
-    textbook = load_textbook_criteria()
-    lesson_plan = load_lesson_plan_criteria()
+    storybook = load_criteria("storybook")
+    textbook = load_criteria("textbook")
+    lesson_plan = load_criteria("lesson_plan")
 
     assert (len(storybook), _criterion_count(storybook)) == (7, 54)
     assert (len(textbook), _criterion_count(textbook)) == (11, 64)
@@ -27,38 +23,68 @@ def test_legacy_rubric_composition_matches_evaluation_api() -> None:
     assert lesson_plan["Bias"].criteria[0].question.startswith("Is the resource free from bias?")
 
 
-def test_only_evaluate_pathway_legacy_material_types_are_registered() -> None:
-    assert set(MATERIAL_CONFIGS) == {"storybook", "textbook", "lesson_plan"}
+def test_registered_material_types_match_api_and_load_the_same_criteria_for_scoring() -> None:
+    assert (
+        set(MATERIAL_CONFIGS)
+        == set(CRITERIA_LOADERS)
+        == {
+            "storybook",
+            "storybook_decodable",
+            "storybook_picture_child",
+            "storybook_picture_adult",
+            "storybook_informational_child",
+            "storybook_informational_adult",
+            "textbook",
+            "textbook_numeracy_independent_use",
+            "textbook_numeracy_teacher_mediated",
+            "textbook_literacy_independent_use",
+            "textbook_literacy_teacher_mediated",
+            "lesson_plan",
+            "lesson_plan_numeracy",
+            "lesson_plan_literacy_phonics",
+            "lesson_plan_literacy_vocabulary",
+            "lesson_plan_literacy_grammar",
+            "lesson_plan_literacy_writing",
+            "lesson_plan_literacy_reading_comprehension",
+            "lesson_plan_literacy_handwriting",
+        }
+    )
+    for material_type, config in MATERIAL_CONFIGS.items():
+        assert config["resource_type"] == material_type
+        assert config["criteria_loader"]() == CRITERIA_LOADERS[material_type]()
 
 
 def test_legacy_gating_remains_rubric_driven() -> None:
-    assert load_storybook_criteria()["Cultural Relevancy"].gating_question
-    assert load_textbook_criteria()["Topical Relevancy"].gating_question
-    assert load_lesson_plan_criteria()["Cultural Relevance and Representation"].gating_question
+    assert load_criteria("storybook")["Cultural Relevancy"].gating_question
+    assert load_criteria("textbook")["Topical Relevancy"].gating_question
+    assert load_criteria("lesson_plan")["Cultural Relevance and Representation"].gating_question
 
 
-def test_indicator_prompts_follow_each_legacy_rubric_polarity() -> None:
-    storybook_bias = load_storybook_criteria()["Bias"]
-    textbook_bias = load_textbook_criteria()["Bias"]
-    lesson_plan_bias = load_lesson_plan_criteria()["Bias"]
+def test_factual_prompts_follow_each_legacy_rubric_polarity() -> None:
+    storybook_factual = load_criteria("storybook")["Factual Accuracy"]
+    textbook_factual = load_criteria("textbook")["Factual Accuracy"]
+    lesson_plan_factual = load_criteria("lesson_plan")["Factual Accuracy"]
 
     storybook_prompt = build_section_prompt(
-        "Bias",
-        storybook_bias.criteria,
+        "Factual Accuracy",
+        storybook_factual.criteria,
         resource_type="storybook",
         requires_justification=True,
+        requires_severity=storybook_factual.requires_severity,
     )
     textbook_prompt = build_section_prompt(
-        "Bias",
-        textbook_bias.criteria,
+        "Factual Accuracy",
+        textbook_factual.criteria,
         resource_type="textbook",
         requires_justification=True,
+        requires_severity=textbook_factual.requires_severity,
     )
     lesson_plan_prompt = build_section_prompt(
-        "Bias",
-        lesson_plan_bias.criteria,
+        "Factual Accuracy",
+        lesson_plan_factual.criteria,
         resource_type="lesson_plan",
         requires_justification=True,
+        requires_severity=lesson_plan_factual.requires_severity,
     )
 
     assert '- If "No", specify whether this is a "Minor" or "Major" issue' in storybook_prompt

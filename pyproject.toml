@@ -52,7 +52,6 @@ source = ["evaluate_material_cli"]
 show_missing = true
 fail_under = 90
 omit = [
-    "src/evaluate_material_cli/base_scorer.py",
     "src/evaluate_material_cli/criteria.py",
     "src/evaluate_material_cli/score_calculator.py",
 ]
@@ -80,3 +79,11 @@ addopts = "--cov=evaluate_material_cli --cov-report=term-missing"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel.force-include]
+"rubrics" = "evaluate_material_cli/rubrics"
+"custom_models.yaml" = "evaluate_material_cli/custom_models.yaml"
+"supported_models.yaml" = "evaluate_material_cli/supported_models.yaml"
+
+[tool.hatch.metadata]
+allow-direct-references = true
