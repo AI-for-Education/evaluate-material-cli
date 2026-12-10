@@ -24,6 +24,7 @@ from fdllm.sysutils import register_models
 from pydantic import BaseModel, StringConstraints, ValidationError, create_model
 
 from ._resources import RESOURCE_ROOT
+from .batch import get_batching_caller
 from .criteria import (
     CRITERIA_LOADERS,
     INDICATOR_SECTIONS,
@@ -670,6 +671,7 @@ def evaluate_resource(
     document_context: str | None = None,
     country_context: str | None = None,
     on_section_complete: Callable[[str, int, int], None] | None = None,
+    batch: bool = False,
 ) -> dict:
     """Evaluate a resource against all criteria.
 
@@ -686,11 +688,13 @@ def evaluate_resource(
         document_context: Optional context about the document.
         country_context: Optional selected country context for updated rubrics.
         on_section_complete: Optional callback after each section completes.
+        batch: If True, send requests through the provider's batch API (cheaper, slower).
+            Concurrent evaluations of the same model share batches.
 
     Returns:
         Dictionary with all criterion results, organized by section.
     """
-    caller = get_caller(model_name)
+    caller = get_batching_caller(model_name) if batch else get_caller(model_name)
     sections = criteria_loader()
     country_context = (country_context or "").strip() or None
     prompt_country_context = country_context if resource_type in SELECTED_COUNTRY_CONTEXT_TYPES else None

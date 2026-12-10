@@ -113,6 +113,17 @@ uv run evaluate-material-cli run-batch data/textbooks \
   --glob "*.PDF"
 ```
 
+#### Provider batch API (lower cost)
+
+Add `--batch` to `run-one` or `run-batch` (or `"batch": true` in a config file) to send requests
+through the provider's batch API instead of live calls. Batch requests cost about half as much but
+can take from minutes up to 24 hours. Prompts, retries and scoring are unchanged.
+
+- Supported for Anthropic, OpenAI and Google GenAI models.
+- In `run-batch`, all PDF/model pairs are evaluated at once so their requests share batches.
+- Keep the process running until it finishes. If it is stopped, rerunning skips PDFs that already
+  have a successful result.
+
 ### 3. Run from config file
 
 ```bash

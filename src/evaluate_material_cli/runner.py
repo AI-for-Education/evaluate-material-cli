@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from hashlib import sha256
@@ -18,6 +19,8 @@ from .criteria import LEGACY_MATERIAL_TYPES, SELECTED_COUNTRY_CONTEXT_TYPES, Mat
 from .score_calculator import calculate_scores_from_results, scores_to_dict
 
 SUPPORTED_MODELS_PATH = RESOURCE_ROOT / "supported_models.yaml"
+# Evaluations in batch mode mostly wait on the provider, so many can run at once.
+BATCH_MAX_CONCURRENT_EVALUATIONS = 256
 
 
 @dataclass
@@ -132,6 +135,7 @@ def evaluate_one(
     overwrite: bool,
     document_context: str | None = None,
     country_context: str | None = None,
+    batch: bool = False,
 ) -> EvaluationOutcome:
     output_dir.mkdir(parents=True, exist_ok=True)
     out_path = output_path_for(pdf_path, model_name, material_type, output_dir)
@@ -154,6 +158,7 @@ def evaluate_one(
             verbose=verbose,
             document_context=document_context,
             country_context=context.get("country_context"),
+            batch=batch,
             **config,
         )
         criteria_defs = config["criteria_loader"]()
@@ -210,6 +215,7 @@ def evaluate_batch(
     overwrite: bool,
     document_context: str | None = None,
     country_context: str | None = None,
+    batch: bool = False,
 ) -> dict[str, dict[str, int]]:
     pdf_paths = sorted(input_dir.glob(glob_pattern))
     if not pdf_paths:
@@ -220,49 +226,65 @@ def evaluate_batch(
     total = len(pdf_paths) * len(models)
     completed = 0
 
+    def run_pair(pdf_path: Path, model_name: str) -> EvaluationOutcome:
+        try:
+            return evaluate_one(
+                pdf_path=pdf_path,
+                model_name=model_name,
+                material_type=material_type,
+                output_dir=output_dir,
+                verbose=verbose,
+                overwrite=overwrite,
+                document_context=document_context,
+                country_context=country_context,
+                batch=batch,
+            )
+        except Exception as exc:  # pragma: no cover - defensive guard against future regressions
+            out_path = output_path_for(pdf_path, model_name, material_type, output_dir)
+            output_dir.mkdir(parents=True, exist_ok=True)
+            payload = {
+                **_result_context(material_type, country_context, document_context),
+                "pdf_path": str(pdf_path),
+                "model": model_name,
+                "material_type": material_type,
+                "rubric_name": material_type,
+                "error": str(exc),
+                "error_type": type(exc).__name__,
+                "evaluated_at": datetime.now(UTC).isoformat(),
+            }
+            with open(out_path, "w", encoding="utf-8") as f:
+                json.dump(payload, f, indent=2)
+            return EvaluationOutcome(success=False, output_path=out_path, payload=payload)
+
+    def record(pdf_path: Path, model_name: str, outcome: EvaluationOutcome) -> None:
+        nonlocal completed
+        completed += 1
+        progress = f"[{completed}/{total}]"
+        label = f"{pdf_path.name} / {model_name}" if batch else model_name
+        if outcome.payload.get("status") == "skipped":
+            print(f"  {progress} {label}: SKIPPED")
+            stats[model_name]["skipped"] += 1
+        elif outcome.success:
+            print(f"  {progress} {label}: SUCCESS")
+            stats[model_name]["success"] += 1
+        else:
+            print(f"  {progress} {label}: FAILED ({outcome.payload.get('error_type')})")
+            stats[model_name]["failed"] += 1
+
+    if batch:
+        # Run every PDF/model pair at once so their requests share provider batches.
+        pairs = [(pdf_path, model_name) for pdf_path in pdf_paths for model_name in models]
+        print(f"\nBatch mode: submitting {len(pairs)} evaluations; this can take minutes to hours.")
+        with ThreadPoolExecutor(max_workers=min(len(pairs), BATCH_MAX_CONCURRENT_EVALUATIONS)) as pool:
+            futures = {pool.submit(run_pair, *pair): pair for pair in pairs}
+            for future in as_completed(futures):
+                record(*futures[future], future.result())
+        return stats
+
     for pdf_path in pdf_paths:
         print(f"\nPDF: {pdf_path.name}")
-
         for model_name in models:
-            completed += 1
-            progress = f"[{completed}/{total}]"
-            try:
-                outcome = evaluate_one(
-                    pdf_path=pdf_path,
-                    model_name=model_name,
-                    material_type=material_type,
-                    output_dir=output_dir,
-                    verbose=verbose,
-                    overwrite=overwrite,
-                    document_context=document_context,
-                    country_context=country_context,
-                )
-            except Exception as exc:  # pragma: no cover - defensive guard against future regressions
-                out_path = output_path_for(pdf_path, model_name, material_type, output_dir)
-                output_dir.mkdir(parents=True, exist_ok=True)
-                payload = {
-                    **_result_context(material_type, country_context, document_context),
-                    "pdf_path": str(pdf_path),
-                    "model": model_name,
-                    "material_type": material_type,
-                    "rubric_name": material_type,
-                    "error": str(exc),
-                    "error_type": type(exc).__name__,
-                    "evaluated_at": datetime.now(UTC).isoformat(),
-                }
-                with open(out_path, "w", encoding="utf-8") as f:
-                    json.dump(payload, f, indent=2)
-                outcome = EvaluationOutcome(success=False, output_path=out_path, payload=payload)
-
-            if outcome.payload.get("status") == "skipped":
-                print(f"  {progress} {model_name}: SKIPPED")
-                stats[model_name]["skipped"] += 1
-            elif outcome.success:
-                print(f"  {progress} {model_name}: SUCCESS")
-                stats[model_name]["success"] += 1
-            else:
-                print(f"  {progress} {model_name}: FAILED ({outcome.payload.get('error_type')})")
-                stats[model_name]["failed"] += 1
+            record(pdf_path, model_name, run_pair(pdf_path, model_name))
 
     return stats
 

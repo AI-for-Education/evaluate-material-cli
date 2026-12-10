@@ -11,6 +11,11 @@ from .base_scorer import MATERIAL_CONFIGS
 from .criteria import MaterialType
 from .runner import evaluate_batch, evaluate_one, load_config
 
+BATCH_HELP = (
+    "Use the provider's batch API (about half the cost; results can take minutes to hours). "
+    "Supported for Anthropic, OpenAI and Google GenAI models."
+)
+
 app = typer.Typer(
     no_args_is_help=True,
     help="Run storybook, textbook, or lesson-plan evaluations on PDF files.",
@@ -46,6 +51,7 @@ def run_one(
         str | None,
         typer.Option("--country-context", help="Selected country for country-dependent rubrics"),
     ] = None,
+    batch: Annotated[bool, typer.Option("--batch", help=BATCH_HELP)] = False,
 ) -> None:
     """Run one PDF against one model."""
     if not pdf_path.exists():
@@ -60,6 +66,7 @@ def run_one(
         overwrite=overwrite,
         document_context=document_context,
         country_context=country_context,
+        batch=batch,
     )
 
     if outcome.payload.get("status") == "skipped":
@@ -107,6 +114,7 @@ def run_batch(
         str | None,
         typer.Option("--country-context", help="Selected country for country-dependent rubrics"),
     ] = None,
+    batch: Annotated[bool, typer.Option("--batch", help=BATCH_HELP)] = False,
 ) -> None:
     """Run all matching PDFs in a directory against one or more models."""
     if not input_dir.exists():
@@ -124,6 +132,7 @@ def run_batch(
         overwrite=overwrite,
         document_context=document_context,
         country_context=country_context,
+        batch=batch,
     )
 
     typer.echo("\nSummary")
@@ -159,6 +168,7 @@ def run_from_config(
             verbose=bool(config.get("verbose", True)),
             document_context=config.get("document_context"),
             country_context=country_context,
+            batch=bool(config.get("batch", False)),
         )
         return
 
@@ -173,6 +183,7 @@ def run_from_config(
             verbose=bool(config.get("verbose", True)),
             document_context=config.get("document_context"),
             country_context=country_context,
+            batch=bool(config.get("batch", False)),
         )
         return
 
